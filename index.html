@@ -479,6 +479,27 @@
     font-size:11px; padding:3px 10px; border-radius:999px; background:rgba(255,255,255,.1); color:var(--dim);
   }
 
+  .mm-show{margin:8px 0 14px;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.35);background:#fff8ec}
+  .mm-show img{display:block;width:100%;height:auto}
+  #panel.jy-mode .mm-show{display:none !important}
+  .mm-zoom{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);overflow:auto;-webkit-overflow-scrolling:touch}
+  .mm-zoom img{width:220vw;max-width:none;display:block;margin:60px auto 20px}
+  .mm-zoom b{position:fixed;top:12px;right:12px;background:#fff;color:#000;border-radius:20px;padding:8px 16px;font:700 15px Tajawal,sans-serif}
+  .mm-show{cursor:zoom-in}
+
+  .prof-btn{font:inherit;font-weight:700;font-size:16px;padding:11px 18px;border-radius:30px;border:2px solid #7bd88f;background:rgba(123,216,143,.15);color:#c9ffd6;cursor:pointer;margin-inline-start:8px}
+  .prof-ov{position:fixed;inset:0;z-index:9000;background:rgba(5,5,30,.85);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+  .prof-ov.open{display:flex}
+  .prof-box{width:100%;max-width:560px;background:#171a5e;border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:18px;color:#fff;margin:auto}
+  .prof-box h2{text-align:center;margin:4px 0 10px;font-size:24px}.prof-box h3{margin:16px 0 8px;font-size:17px;color:var(--gold)}
+  .prof-warn{background:rgba(255,201,76,.15);border-radius:12px;padding:8px 12px;font-size:14px}
+  .prof-tree{text-align:center;background:linear-gradient(#1d2a6e,#14502f);border-radius:20px;padding:14px}
+  .pt-e{font-size:96px;line-height:1.1}.pt-f{font-size:22px;min-height:28px;word-break:break-all}.pt-t{font-weight:700;margin-top:6px}.pt-c{font-size:14px;opacity:.9;margin-top:4px}
+  .prof-kids{display:flex;flex-wrap:wrap;gap:8px}.pk{font:inherit;padding:8px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}.pk.on{background:var(--gold);color:#222;font-weight:700}.pk.add{border-style:dashed}
+  .prof-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px;max-height:260px;overflow:auto}
+  .ps{font:inherit;font-size:13px;padding:7px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}.ps.ok{background:rgba(80,200,120,.28);border-color:#7bd88f}
+  .prof-note{font-size:13px;opacity:.85;margin:0 0 8px}.prof-acts{display:flex;gap:8px;flex-wrap:wrap}.prof-acts button{font:inherit;flex:1;padding:10px;border-radius:14px;border:1px solid var(--teal);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
+  .prof-msg{min-height:20px;font-size:14px;text-align:center}.prof-close{font:inherit;width:100%;margin-top:6px;padding:12px;border-radius:16px;border:0;background:var(--gold);color:#222;font-weight:800;cursor:pointer}
   /* Orbit mind map */
   .orbit-wrap{
     position:relative; width:100%; max-width:560px; aspect-ratio:1/1; margin:26px auto 10px;
@@ -723,11 +744,12 @@
   .jy-sec-h{font-family:'Lalezar',sans-serif; font-size:24px; color:#2a1500; text-align:center; margin:26px 0 10px; padding:8px 12px; border-radius:14px; background:linear-gradient(90deg,#ffc94c,#ff9f5a); box-shadow:0 0 16px rgba(255,201,76,.4);}
 
 
+  .mindmap-img-btn{border-color:var(--teal) !important;}
   .journey-start-btn{display:block; width:100%; max-width:280px; margin:14px auto 0; padding:12px 18px; border:none; border-radius:999px; cursor:pointer;
     font-family:'Tajawal',sans-serif; font-weight:800; font-size:17px; color:#2a1500; background:linear-gradient(90deg,#ffc94c,#ff9f5a);
     box-shadow:0 0 20px rgba(255,201,76,.55); animation:active-pulse 2.4s ease-in-out infinite;}
   #panel:not(.jy-mode) #journeyPanel, #panel:not(.jy-mode) .jy-sec-h{display:none;}
-  #panel.jy-mode .mindmap-note, #panel.jy-mode .orbit-wrap, #panel.jy-mode #celebrateInlineBtn, #panel.jy-mode #journeyStartBtn, #panel.jy-mode #teacherModeBtn{display:none;}
+  #panel.jy-mode .mindmap-note, #panel.jy-mode .orbit-wrap, #panel.jy-mode #celebrateInlineBtn, #panel.jy-mode #journeyStartBtn, #panel.jy-mode #teacherModeBtn, #panel.jy-mode #mindmapImgBtn{display:none;}
   .jy-back{display:block; margin:0 auto 10px; padding:8px 18px; border-radius:999px; cursor:pointer; font-family:'Tajawal',sans-serif; font-weight:700; font-size:14px;
     color:var(--ink); background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.3);}
   #panel.jy-mode:not(.jy-s1) #jyH1, #panel.jy-mode:not(.jy-s1) #jyBody{display:none !important;}
@@ -1115,6 +1137,7 @@
   <div class="name-row">
     <label for="playerNameInput">👋 اسمي:</label>
     <input type="text" id="playerNameInput" placeholder="اكتب اسمك هنا..." maxlength="20">
+    <button class="prof-btn" id="profBtn" type="button">🌳 صفحتي</button>
   </div>
 </header>
 
@@ -1244,6 +1267,7 @@
     </div>
 
     <p class="mindmap-note">هذه الخريطة تلخيص مبسّط بأسلوب اجتهادي لأهم موضوعات السورة، وليست تفسيراً معتمداً — يُنصح بمراجعتها مع تفسير موثوق كـ"الميسّر" أو "السعدي" 📚</p>
+    <div class="mm-show" id="mmShow" style="display:none"><img id="mmShownImg" alt="الخريطة الذهنية للسورة"></div>
     <div class="orbit-wrap" id="orbitWrap">
       <div class="orbit-ring"></div>
       <div class="orbit-ring inner"></div>
@@ -1260,6 +1284,7 @@
     <button class="treasure-btn" id="treasureBtn">🗺️ رحلة البحث عن الكنز</button>
     <button class="surahgames-btn" id="surahGamesBtn">🎲 ألعاب عن هذه السورة</button>
     <button class="teacher-mode-btn" id="teacherModeBtn">🖥️ وضع المعلمة</button>
+    <button class="teacher-mode-btn mindmap-img-btn" id="mindmapImgBtn">🖼️ حمّلي الخريطة الذهنية كصورة</button>
     <button class="play-btn" id="playBtn">🎮 ابدأ اللعبة واجمع النجوم</button>
 
     <div class="jy-sec-h" id="jyH2">📖 المحطة 2: تفسير الآيات</div>
@@ -1564,6 +1589,7 @@
   </div>
 </div>
 
+<div class="prof-ov" id="profOv"><div class="prof-box"><div class="prof-body"></div></div></div>
 <script>
 /* ---------------- Data: 37 surahs of Juz Amma ---------------- */
 const surahsAmma = [
@@ -2303,6 +2329,259 @@ async function downloadSessionReportImage(){
     btn.textContent = '⚠️ تعذّر إنشاء الصورة';
     setTimeout(()=>{ btn.textContent = originalLabel; btn.disabled = false; }, 2200);
   }
+}
+
+
+/* =================================================================
+   صورة الخريطة الذهنية لكل سورة (PNG للتحميل)
+   ================================================================= */
+/* ---- محتوى إضافي للخريطة المصوّرة: سبب النزول والفضل (بحذر: لا نذكر سبباً غير معروف) ---- */
+const MM_REASONS = {
+  78:"قيل: كان المشركون يتساءلون عن البعث والقيامة وعن القرآن، فنزلت السورة تُجيبهم وتُبيّن عظمة اليوم الآخر وآيات قدرة الله.",
+  80:"جاء رجل أعمى اسمه عبد الله بن أم مكتوم يسأل النبي ﷺ وهو مشغول بدعوة كبار قريش، فنزلت السورة تعلّمنا ألا نُهمل من جاء يطلب العلم والخير.",
+  111:"قال أبو لهب للنبي ﷺ حين دعا قومه: «تبّاً لك! ألهذا جمعتنا؟» فنزلت السورة تبيّن عاقبته وعاقبة زوجته.",
+  112:"طلب المشركون من النبي ﷺ أن يصف لهم ربّه، فنزلت السورة تعرّفنا بالله الواحد الأحد.",
+  93:"تأخّر الوحي عن النبي ﷺ أياماً فحزن، وقال بعض المشركين: «ودّعه ربه»، فنزلت السورة تُطمئنه أن الله لم يتركه.",
+  109:"ذكر المفسّرون أن بعض زعماء قريش طلبوا منه ﷺ أن يعبد آلهتهم مدة ويعبدوا إلهه مدة، فنزلت السورة تفصل بين الإيمان والكفر.",
+  105:"نزلت تذكّر بنعمة الله حين أهلك أبرهة وجيشه الذين جاؤوا لهدم الكعبة، في العام الذي وُلد فيه النبي ﷺ.",
+  106:"نزلت تذكّر قريشاً بنعمة الله عليهم في رحلتي الشتاء والصيف وأمنهم في البلد الحرام.",
+  108:"ذكر المفسّرون أن بعض المشركين عيّر النبي ﷺ بأنه «أبتر»، فنزلت السورة تبشّره بالخير الكثير.",
+  110:"نزلت قُبيل فتح مكة تبشّر النبي ﷺ بنصر الله وفتح مكة ودخول الناس في دين الله أفواجاً.",
+  113:"أمر الله نبيّه ﷺ أن يستعيذ به من الشرور، فنزلت هذه السورة مع سورة الناس لتكونا حصناً للمسلم.",
+  114:"أمر الله نبيّه ﷺ أن يستعيذ به من وسوسة الشيطان، فنزلت هذه السورة مع سورة الفلق لتكونا حصناً للمسلم.",
+  96:"هي أول ما نزل من القرآن: جاء جبريل عليه السلام للنبي ﷺ في غار حراء وقال له: «اقرأ».",
+  74:"بعد انقطاع الوحي رأى النبي ﷺ جبريل فخاف، وقال: «زمّلوني، دثّروني»، فنزل قوله تعالى: ﴿يا أيها المدثر﴾.",
+  58:"اشتكت خولة بنت ثعلبة إلى النبي ﷺ ظلم زوجها لها، فسمع الله شكواها ونزلت السورة ببيان الحكم.",
+  60:"كتب الصحابي حاطب بن أبي بلتعة رسالة لقريش يخبرهم بخروج النبي ﷺ، فنزلت السورة تنهى عن موالاة أعداء الله.",
+  62:"بينما النبي ﷺ يخطب يوم الجمعة جاءت قافلة تجارة فخرج بعض الناس إليها، فنزلت السورة تأمر بالإقبال على ذكر الله.",
+  63:"قال رأس المنافقين عبد الله بن أُبيّ كلاماً يسيء به للنبي ﷺ وللمؤمنين، فنزلت السورة تكشف صفات المنافقين.",
+  66:"حلف النبي ﷺ ألا يأكل شيئاً أحلّه الله له إرضاءً لبعض أزواجه، فنزلت السورة تعلّمنا أن الحلال ما أحلّ الله.",
+  49:"رفع بعض الناس أصواتهم عند النبي ﷺ وتقدّموا بين يديه، فنزلت السورة تعلّمنا الأدب مع النبي ﷺ ومع الناس.",
+  48:"نزلت بعد صلح الحديبية وهو ﷺ عائد إلى المدينة، وسمّاه الله «فتحاً مبيناً».",
+  72:"استمعت جماعة من الجن إلى القرآن فآمنوا به، فنزلت السورة تحكي ما قالوه لقومهم.",
+  83:"قدم النبي ﷺ المدينة وكان بعض أهلها يُنقصون الكيل والميزان، فنزلت السورة تحذّر المطففين.",
+};
+const MM_VIRTUES = {
+  112:"تعدل ثلث القرآن؛ قال النبي ﷺ: «قل هو الله أحد تعدل ثلث القرآن».",
+  113:"قال النبي ﷺ عن المعوّذتين: «ما تعوّذ المتعوّذون بمثلهما»، وكان يقرؤهما قبل النوم.",
+  114:"قال النبي ﷺ عن المعوّذتين: «ما تعوّذ المتعوّذون بمثلهما»، وكان يقرؤهما قبل النوم.",
+  67:"جاء أن سورة من ثلاثين آية شفعت لصاحبها حتى غُفر له، وهي «تبارك الذي بيده الملك».",
+  98:"أمر الله نبيّه ﷺ أن يقرأها على الصحابي أُبيّ بن كعب، وفي هذا شرف عظيم لها.",
+  87:"كان النبي ﷺ يقرأ بها في صلاة العيد وصلاة الجمعة.", 88:"كان النبي ﷺ يقرأ بها في صلاة العيد وصلاة الجمعة.",
+  91:"أرشد النبي ﷺ معاذاً أن يقرأ في الصلاة بـ«سبّح اسم ربك» و«الشمس وضحاها» و«الليل إذا يغشى».",
+  92:"أرشد النبي ﷺ معاذاً أن يقرأ في الصلاة بـ«سبّح اسم ربك» و«الشمس وضحاها» و«الليل إذا يغشى».",
+  50:"كان النبي ﷺ يقرأ بها في خطبة الجمعة وفي صلاة العيد.", 54:"كان النبي ﷺ يقرأ بها في صلاة العيد.",
+  62:"كان النبي ﷺ يقرأ بها في صلاة الجمعة.", 63:"كان النبي ﷺ يقرأ بها في صلاة الجمعة.",
+  52:"قرأ النبي ﷺ بها في صلاة المغرب.", 77:"قرأ النبي ﷺ بها في صلاة المغرب.",
+  76:"كان النبي ﷺ يقرأ بها في فجر يوم الجمعة.",
+  96:"افتتح الله بها الوحي، فهي أول ما نزل من القرآن الكريم.",
+};
+const MM_VIRTUE_DEFAULT = "كل حرف تقرؤه منها بحسنة، والحسنة بعشر أمثالها، فاقرأها بتدبّر وتأمّل.";
+
+async function buildMindmapCanvas(sr, opts){
+  opts = opts || {};
+  if(document.fonts && document.fonts.load){
+    try{ await document.fonts.load('400 40px Lalezar'); await document.fonts.load('700 26px Tajawal'); await document.fonts.load('800 26px Tajawal'); await document.fonts.load('400 22px Tajawal'); await document.fonts.ready; }catch(e){}
+  }
+  const W=1920, H=1080;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const ctx=cv.getContext('2d');
+  ctx.direction='rtl'; ctx.textBaseline='middle';
+  const HF="'Lalezar','Tajawal',sans-serif", TF="'Tajawal',sans-serif";
+  const rr=(x,y,w,h,r)=>{ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); };
+  const wrap=(text,font,maxW)=>{ ctx.font=font; const words=String(text).split(' '); const out=[]; let cur=''; for(const w of words){ const t=cur?cur+' '+w:w; if(ctx.measureText(t).width>maxW && cur){ out.push(cur); cur=w; } else cur=t; } if(cur) out.push(cur); return out; };
+
+  // ---- background ----
+  const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#fffdf6'); bg.addColorStop(1,'#fdf1dc');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,201,76,.12)';
+  for(let i=0;i<40;i++){ const x=(i*197)%W, y=(i*331)%H; ctx.beginPath(); ctx.arc(x,y,6+(i%4)*4,0,6.283); ctx.fill(); }
+
+  const cx=W/2;
+  const P={ // panels
+    reason :{x:28,  y:28,  w:570,h:284,c:'#9b6bd6',f:'#f6eeff',hc:'#e3caff',ic:'📜',t:'سبب نزولها'},
+    virtue :{x:28,  y:352, w:570,h:300,c:'#e4609f',f:'#ffeaf4',hc:'#ffc9e2',ic:'⭐',t:'فضائلها'},
+    lesson :{x:28,  y:676, w:570,h:376,c:'#3db4d8',f:'#e6f9ff',hc:'#bfeaf7',ic:'💡',t:'ماذا نتعلّم من السورة'},
+    info   :{x:1322,y:28,  w:570,h:218,c:'#ff9f2e',f:'#fff2e0',hc:'#ffd9a0',ic:'📘',t:'معلومات عامة'},
+    theme  :{x:1322,y:282, w:570,h:250,c:'#4da3ea',f:'#e8f4ff',hc:'#c3e0fb',ic:'🎯',t:'موضوع السورة'},
+    words  :{x:1322,y:556, w:570,h:496,c:'#58b94c',f:'#eaf8e4',hc:'#c9ecbf',ic:'🔎',t:'أهم الكلمات ومعانيها'},
+    gist   :{x:640, y:792, w:640,h:246,c:'#b06be0',f:'#f5ecff',hc:'#e0c8f7',ic:'🌙',t:'معنى السورة باختصار'},
+  };
+  // connectors (behind panels)
+  const hubX=cx, hubY=330;
+  [['reason',P.reason.x+P.reason.w,P.reason.y+P.reason.h*.55],['virtue',P.virtue.x+P.virtue.w,P.virtue.y+P.virtue.h*.4],['lesson',P.lesson.x+P.lesson.w,P.lesson.y+P.lesson.h*.3],
+   ['info',P.info.x,P.info.y+P.info.h*.55],['theme',P.theme.x,P.theme.y+P.theme.h*.5],['words',P.words.x,P.words.y+P.words.h*.25],['gist',cx,P.gist.y+10]].forEach(([k,x,y])=>{
+    ctx.strokeStyle=P[k].c; ctx.lineWidth=16; ctx.lineCap='round'; ctx.globalAlpha=.75;
+    ctx.beginPath(); ctx.moveTo(hubX,hubY); ctx.bezierCurveTo((hubX+x)/2,hubY,(hubX+x)/2,y,x,y); ctx.stroke(); ctx.globalAlpha=1;
+  });
+
+  // fit text into box; items: [{t, bullet}]
+  function fit(items, x, y, w, h, color, maxS, minS, bulletColor){
+    const padR=26, xr=x+w-padR, innerW=w-padR-22;
+    let size=maxS, laid=null;
+    for(; size>=minS; size-=2){
+      const font=`700 ${size}px ${TF}`, lh=size*1.5, gap=size*.35;
+      const lines=items.map(it=>wrap(it.t,font,innerW-(it.bullet?size*1.2:0)));
+      const tot=lines.reduce((a,l)=>a+l.length*lh,0)+gap*(items.length-1);
+      if(tot<=h){ laid={lines,lh,gap,size,font,tot}; break; }
+    }
+    if(!laid){ size=minS; const font=`700 ${size}px ${TF}`, lh=size*1.5, gap=size*.35; laid={lines:items.map(it=>wrap(it.t,font,innerW-(it.bullet?size*1.2:0))),lh,gap,size,font,tot:0}; laid.tot=laid.lines.reduce((a,l)=>a+l.length*lh,0)+gap*(items.length-1); }
+    let cy=y+(h-laid.tot)/2+laid.lh/2;
+    ctx.textAlign='right'; ctx.font=laid.font; ctx.fillStyle=color;
+    items.forEach((it,i)=>{
+      if(it.bullet){ ctx.fillStyle=bulletColor||'#8a4b00'; ctx.beginPath(); ctx.arc(xr-laid.size*.35, cy+laid.size*.02, laid.size*.28, 0, 6.283); ctx.fill(); }
+      ctx.fillStyle=color; ctx.font=laid.font;
+      laid.lines[i].forEach(l=>{ ctx.fillText(l, xr-(it.bullet?laid.size*1.1:0), cy); cy+=laid.lh; });
+      cy+=laid.gap;
+    });
+  }
+  function panel(p){
+    ctx.save(); ctx.shadowColor='rgba(0,0,0,.14)'; ctx.shadowBlur=18; ctx.shadowOffsetY=6;
+    ctx.fillStyle=p.f; rr(p.x,p.y,p.w,p.h,52); ctx.fill(); ctx.restore();
+    ctx.lineWidth=6; ctx.strokeStyle=p.c; rr(p.x,p.y,p.w,p.h,52); ctx.stroke();
+    // header pill
+    const hh=64; ctx.font=`400 38px ${HF}`; const tw=ctx.measureText(p.t).width; const pw=tw+110, px=p.x+p.w-pw-26, py=p.y-hh/2+4;
+    ctx.fillStyle=p.hc; rr(px,py,pw,hh,32); ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle=p.c; rr(px,py,pw,hh,32); ctx.stroke();
+    ctx.fillStyle='#1c2a6b'; ctx.textAlign='right'; ctx.fillText(p.t, px+pw-24, py+hh/2+3);
+    ctx.font='40px serif'; ctx.textAlign='center'; ctx.fillText(p.ic, px+34, py+hh/2+2);
+  }
+  Object.values(P).forEach(panel);
+
+  // ---- content ----
+  const reason = MM_REASONS[sr.n] || ('لم يرد لها سبب نزول خاص، بل نزلت هداية وبياناً لـ: '+sr.theme+'.');
+  const virtue = MM_VIRTUES[sr.n] || MM_VIRTUE_DEFAULT;
+  fit([{t:reason}], P.reason.x,P.reason.y+26,P.reason.w,P.reason.h-26,'#2c1a52',30,18);
+  fit([{t:virtue,bullet:true},{t:'كل حرف منها بحسنة، والحسنة بعشر أمثالها.',bullet:true}].slice(0, MM_VIRTUES[sr.n]?2:1), P.virtue.x,P.virtue.y+26,P.virtue.w,P.virtue.h-26,'#5a1737',30,18,'#a2255f');
+  fit(sr.benefits.map(b=>({t:b,bullet:true})), P.lesson.x,P.lesson.y+28,P.lesson.w,P.lesson.h-28,'#0e3a4d',30,18,'#1fa34a');
+  // general info (coloured values)
+  (function(){
+    const p=P.info, items=[['ترتيبها في المصحف',String(sr.n)],['عدد آياتها',String(sr.verses)],['نوعها',sr.type]];
+    const rowH=(p.h-52)/3; items.forEach(([k,v],i)=>{ const y=p.y+36+rowH*(i+.5)+8; ctx.textAlign='right'; ctx.font=`700 34px ${TF}`; ctx.fillStyle='#4a2c00'; const kw=ctx.measureText(k+': ').width; ctx.fillText(k+': ', p.x+p.w-34, y); ctx.fillStyle='#d4570b'; ctx.font=`800 38px ${TF}`; ctx.fillText(v, p.x+p.w-34-kw, y); });
+  })();
+  fit([{t:sr.theme}], P.theme.x,P.theme.y+24,P.theme.w,P.theme.h-24,'#0f2f57',32,18);
+  // words table
+  (function(){
+    const p=P.words, rows=sr.vocab.slice(0,5), top=p.y+46, hAll=p.h-62, rh=hAll/rows.length, wCol=190, innerX=p.x+22, innerW=p.w-44;
+    ctx.strokeStyle='#58b94c'; ctx.lineWidth=2.5;
+    rows.forEach((r,i)=>{
+      const y=top+rh*i;
+      if(i>0){ ctx.beginPath(); ctx.moveTo(innerX,y); ctx.lineTo(innerX+innerW,y); ctx.stroke(); }
+      // word cell (right)
+      ctx.textAlign='center'; ctx.fillStyle='#1d5a16'; let fs=36; ctx.font=`800 ${fs}px ${TF}`; while(ctx.measureText(r[0]).width>wCol-20 && fs>18){ fs-=2; ctx.font=`800 ${fs}px ${TF}`; }
+      const wl=wrap(r[0],ctx.font,wCol-16); wl.forEach((l,k)=>ctx.fillText(l, innerX+innerW-wCol/2, y+rh/2+(k-(wl.length-1)/2)*fs*1.3));
+      // meaning cell (left)
+      const mW=innerW-wCol-30; let ms=28, ml; for(; ms>=16; ms-=2){ ml=wrap(r[1],`700 ${ms}px ${TF}`,mW); if(ml.length*ms*1.35<=rh-10) break; }
+      ctx.textAlign='right'; ctx.fillStyle='#173d12'; ctx.font=`700 ${ms}px ${TF}`; ml.forEach((l,k)=>ctx.fillText(l, innerX+innerW-wCol-14, y+rh/2+(k-(ml.length-1)/2)*ms*1.35));
+    });
+    ctx.beginPath(); ctx.moveTo(innerX+innerW-wCol,top+4); ctx.lineTo(innerX+innerW-wCol,top+hAll-4); ctx.stroke();
+  })();
+  fit([{t:'أتعلّم في سورة '+sr.name+': '+sr.branches.slice(0,4).join('، ')+'.'}], P.gist.x,P.gist.y+30,P.gist.w,P.gist.h-30,'#3a1360',32,18);
+
+  // ---- centre: arch + title ----
+  (function(){
+    const ax=cx-320, ay=20, aw=640, ah=372;
+    ctx.save(); ctx.shadowColor='rgba(255,170,40,.55)'; ctx.shadowBlur=30;
+    ctx.beginPath(); ctx.moveTo(ax+40,ay+ah); ctx.lineTo(ax+40,ay+190);
+    ctx.bezierCurveTo(ax-10,ay+160,ax+30,ay+80,ax+110,ay+110); ctx.bezierCurveTo(ax+160,ay+120,ax+190,ay+60,cx,ay);
+    ctx.bezierCurveTo(ax+aw-190,ay+60,ax+aw-160,ay+120,ax+aw-110,ay+110); ctx.bezierCurveTo(ax+aw-30,ay+80,ax+aw+10,ay+160,ax+aw-40,ay+190);
+    ctx.lineTo(ax+aw-40,ay+ah); ctx.closePath();
+    const g=ctx.createLinearGradient(0,ay,0,ay+ah); g.addColorStop(0,'#fff3c9'); g.addColorStop(1,'#fffaf0'); ctx.fillStyle=g; ctx.fill(); ctx.restore();
+    ctx.lineWidth=8; ctx.strokeStyle='#f2b73a'; ctx.stroke();
+    // night window with crescent
+    ctx.save(); ctx.beginPath(); ctx.moveTo(cx-120,ay+175); ctx.bezierCurveTo(cx-120,ay+90,cx-50,ay+50,cx,ay+36); ctx.bezierCurveTo(cx+50,ay+50,cx+120,ay+90,cx+120,ay+175); ctx.closePath(); ctx.clip();
+    const ng=ctx.createLinearGradient(0,ay+30,0,ay+180); ng.addColorStop(0,'#2b2f8f'); ng.addColorStop(1,'#5c4fc2'); ctx.fillStyle=ng; ctx.fillRect(cx-130,ay+30,260,160);
+    ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.arc(cx-12,ay+118,46,0,6.283); ctx.fill(); ctx.fillStyle='#4b43b5'; ctx.beginPath(); ctx.arc(cx+8,ay+108,42,0,6.283); ctx.fill();
+    const star=(sx,sy,r)=>{ ctx.fillStyle='#ffe27a'; ctx.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rad=i%2?r*.45:r; ctx.lineTo(sx+rad*Math.cos(a), sy+rad*Math.sin(a)); } ctx.closePath(); ctx.fill(); };
+    star(cx+52,ay+104,15); star(cx+78,ay+150,8); star(cx-66,ay+68,8);
+    ctx.restore(); ctx.lineWidth=5; ctx.strokeStyle='#f2b73a'; ctx.beginPath(); ctx.moveTo(cx-120,ay+175); ctx.bezierCurveTo(cx-120,ay+90,cx-50,ay+50,cx,ay+36); ctx.bezierCurveTo(cx+50,ay+50,cx+120,ay+90,cx+120,ay+175); ctx.stroke();
+    ctx.textAlign='center';
+    ctx.font=`400 56px ${HF}`; ctx.fillStyle='#2a3a8c'; ctx.fillText('خريطة ذهنية لسورة', cx, ay+222);
+    let ns=100; ctx.font=`400 ${ns}px ${HF}`; while(ctx.measureText(sr.name).width>470 && ns>50){ ns-=4; ctx.font=`400 ${ns}px ${HF}`; }
+    ctx.fillStyle='#1f2f86'; ctx.fillText(sr.name, cx, ay+288);
+    ctx.font=`700 26px ${TF}`; ctx.fillStyle='#b27a00'; ctx.fillText('تصميم: ماجدة علي', cx, ay+348);
+  })();
+
+  // ---- characters (original drawings) ----
+  function book(x,y,w,h,rot){ ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.fillStyle='#1f7a3a'; rr(-w/2,-h/2,w,h,10); ctx.fill(); ctx.strokeStyle='#ffd23f'; ctx.lineWidth=4; rr(-w/2+8,-h/2+8,w-16,h-16,6); ctx.stroke(); ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.arc(0,0,w*.2,0,6.283); ctx.fill(); ctx.fillStyle='#1f7a3a'; ctx.beginPath(); ctx.arc(0,0,w*.12,0,6.283); ctx.fill(); ctx.restore(); }
+  function face(x,y,r,skin){
+    ctx.fillStyle=skin; ctx.beginPath(); ctx.arc(x,y,r,0,6.283); ctx.fill();
+    ctx.fillStyle='#fff'; [-1,1].forEach(s=>{ ctx.beginPath(); ctx.ellipse(x+s*r*.36,y-r*.05,r*.17,r*.22,0,0,6.283); ctx.fill(); });
+    ctx.fillStyle='#2b1a10'; [-1,1].forEach(s=>{ ctx.beginPath(); ctx.ellipse(x+s*r*.36,y-r*.02,r*.12,r*.17,0,0,6.283); ctx.fill(); });
+    ctx.fillStyle='#fff'; [-1,1].forEach(s=>{ ctx.beginPath(); ctx.arc(x+s*r*.36+r*.04,y-r*.09,r*.045,0,6.283); ctx.fill(); });
+    ctx.strokeStyle='#5a3a22'; ctx.lineWidth=r*.05; ctx.lineCap='round'; [-1,1].forEach(s=>{ ctx.beginPath(); ctx.arc(x+s*r*.36,y-r*.32,r*.2,Math.PI*1.15,Math.PI*1.85); ctx.stroke(); });
+    ctx.fillStyle='rgba(255,105,130,.45)'; [-1,1].forEach(s=>{ ctx.beginPath(); ctx.ellipse(x+s*r*.58,y+r*.3,r*.15,r*.1,0,0,6.283); ctx.fill(); });
+    ctx.fillStyle='#8a2f2f'; ctx.beginPath(); ctx.arc(x,y+r*.34,r*.26,0.1*Math.PI,0.9*Math.PI); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#ff8c8c'; ctx.beginPath(); ctx.ellipse(x,y+r*.52,r*.1,r*.06,0,0,6.283); ctx.fill();
+    ctx.strokeStyle='rgba(120,70,40,.5)'; ctx.lineWidth=r*.035; ctx.beginPath(); ctx.arc(x,y+r*.12,r*.07,0.2*Math.PI,0.8*Math.PI); ctx.stroke();
+  }
+  function boy(x,y){ // y = ground
+    ctx.fillStyle='#fff'; ctx.strokeStyle='#cfd6e6'; ctx.lineWidth=4; rr(x-90,y-210,180,210,60); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#e9eef8'; ctx.fillRect(x-4,y-205,8,150);
+    ctx.fillStyle='#ffd7b0'; ctx.beginPath(); ctx.ellipse(x-100,y-130,26,22,.4,0,6.283); ctx.fill(); ctx.beginPath(); ctx.ellipse(x+100,y-130,26,22,-.4,0,6.283); ctx.fill();
+    book(x+8,y-120,100,130,-.08);
+    ctx.fillStyle='#2b1a10'; ctx.beginPath(); ctx.arc(x,y-270,100,Math.PI*.9,Math.PI*2.1); ctx.fill();
+    face(x,y-262,92,'#ffd7b0');
+    ctx.fillStyle='#fff'; ctx.strokeStyle='#cfd6e6'; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(x,y-300,86,Math.PI*1.02,Math.PI*1.98); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle='#b9c3dd'; ctx.lineWidth=3; for(let i=-2;i<=2;i++){ ctx.beginPath(); ctx.moveTo(x+i*28,y-300); ctx.lineTo(x+i*22,y-376); ctx.stroke(); }
+  }
+  function girl(x,y){
+    ctx.fillStyle='#ff8fb5'; ctx.beginPath(); ctx.moveTo(x-125,y); ctx.bezierCurveTo(x-140,y-170,x-95,y-250,x,y-262); ctx.bezierCurveTo(x+95,y-250,x+140,y-170,x+125,y); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#35b6a8'; rr(x-72,y-170,144,170,50); ctx.fill();
+    ctx.fillStyle='#ffd7b0'; ctx.beginPath(); ctx.ellipse(x-86,y-110,24,20,.4,0,6.283); ctx.fill(); ctx.beginPath(); ctx.ellipse(x+86,y-110,24,20,-.4,0,6.283); ctx.fill();
+    book(x-4,y-100,96,122,.08);
+    ctx.fillStyle='#ff6f9f'; ctx.beginPath(); ctx.arc(x,y-262,112,0,6.283); ctx.fill();
+    face(x,y-258,90,'#ffd7b0');
+    ctx.strokeStyle='#ff6f9f'; ctx.lineWidth=18; ctx.beginPath(); ctx.arc(x,y-258,96,Math.PI*.98,Math.PI*2.02); ctx.stroke();
+  }
+  function stand(x,y){
+    ctx.strokeStyle='#8a5a2b'; ctx.lineWidth=18; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(x-90,y+10); ctx.lineTo(x+60,y-100); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x+90,y+10); ctx.lineTo(x-60,y-100); ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.strokeStyle='#d8b878'; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(x,y-80); ctx.lineTo(x-95,y-120); ctx.lineTo(x-95,y-30); ctx.lineTo(x,y-5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x,y-80); ctx.lineTo(x+95,y-120); ctx.lineTo(x+95,y-30); ctx.lineTo(x,y-5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle='#9bb59a'; ctx.lineWidth=3; [-1,1].forEach(s=>{ for(let k=0;k<4;k++){ ctx.beginPath(); ctx.moveTo(x+s*14,y-70+k*14); ctx.lineTo(x+s*80,y-100+k*16); ctx.stroke(); } });
+    ctx.strokeStyle='#1f7a3a'; ctx.lineWidth=8; ctx.beginPath(); ctx.moveTo(x-96,y-24); ctx.lineTo(x,y+2); ctx.lineTo(x+96,y-24); ctx.stroke();
+    // sparkles
+    ctx.fillStyle='#ffd23f'; [[x-130,y-150,10],[x+130,y-160,12],[x,y-170,8]].forEach(([sx,sy,r])=>{ ctx.beginPath(); for(let i=0;i<8;i++){ const a=i*Math.PI/4, rad=i%2?r*.4:r; ctx.lineTo(sx+rad*Math.cos(a), sy+rad*Math.sin(a)); } ctx.closePath(); ctx.fill(); });
+  }
+  stand(cx,770); boy(cx-205,775); girl(cx+215,775);
+
+  ctx.font=`700 20px ${TF}`; ctx.fillStyle='rgba(120,90,20,.8)'; ctx.textAlign='center';
+  ctx.fillText('رحلة بين نجوم القرآن  🌙⭐', cx, H-18);
+  return cv;
+}
+
+async function downloadMindmapImage(){
+  const btn=document.getElementById('mindmapImgBtn'), label=btn.textContent;
+  btn.textContent='⏳ جاري إنشاء الصورة...'; btn.disabled=true;
+  try{
+    const sr=currentSurah, cv=await buildMindmapCanvas(sr);
+    await new Promise(res=>cv.toBlob(blob=>{
+      if(!blob){ btn.textContent='⚠️ تعذّر إنشاء الصورة'; res(); return; }
+      const url=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=url; a.download='mindmap-surah-'+sr.n+'.png'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),2000); btn.textContent='✅ تم تنزيل الصورة'; res();
+    },'image/png'));
+  }catch(e){ btn.textContent='⚠️ تعذّر إنشاء الصورة'; }
+  setTimeout(()=>{ btn.textContent=label; btn.disabled=false; },2200);
+}
+document.getElementById('mindmapImgBtn').addEventListener('click', downloadMindmapImage);
+document.getElementById('mmShow').addEventListener('click',()=>{
+  const z=document.createElement('div'); z.className='mm-zoom';
+  z.innerHTML='<b>✕ إغلاق</b><img src="'+document.getElementById('mmShownImg').src+'">';
+  z.addEventListener('click',e=>{ if(e.target.tagName==='B') z.remove(); });
+  document.body.appendChild(z);
+});
+let _mmTok=0;
+async function showInlineMindmap(sr){
+  const tok=++_mmTok, box=document.getElementById('mmShow'), img=document.getElementById('mmShownImg'), orb=document.getElementById('orbitWrap');
+  box.style.display='none'; orb.style.display='';
+  try{
+    const cv=await buildMindmapCanvas(sr);
+    if(tok!==_mmTok) return;
+    img.src=cv.toDataURL('image/png');
+    box.style.display='block'; orb.style.display='none';
+  }catch(e){ /* keep the simple orbit map as fallback */ }
 }
 
 const nameInput = document.getElementById('playerNameInput');
@@ -3637,6 +3916,7 @@ function openSurah(n){
     orbitWrap.appendChild(node);
   });
 
+  showInlineMindmap(currentSurah);
   resetQuizUI();
   overlay.classList.add('open');
   document.body.style.overflow='hidden';
@@ -4447,6 +4727,82 @@ if('serviceWorker' in navigator){
     });
   });
 }
+
+/* ================= صفحة كل طفلة: شجرتي + حفظ البيانات ================= */
+const KIDS_KEY='quranStars_kids_v1', LAST_KEY='quranStars_lastKid_v1';
+function kidsList(){ try{ return JSON.parse(localStorage.getItem(KIDS_KEY))||[]; }catch(e){ return []; } }
+function kidsAdd(nm){ if(!nm) return; try{ const l=kidsList(); if(!l.includes(nm)){ l.push(nm); localStorage.setItem(KIDS_KEY, JSON.stringify(l)); } localStorage.setItem(LAST_KEY, nm); }catch(e){} }
+function setKid(nm){
+  nameInput.value = nm; nameInput.dispatchEvent(new Event('input')); kidsAdd(nm);
+  if(typeof renderGrid==='function') renderGrid();
+}
+nameInput.addEventListener('change', ()=>{ kidsAdd(playerName); renderGrid(); });
+nameInput.addEventListener('input', ()=>{ if(typeof renderGrid==='function') renderGrid(); });
+try{ const last=localStorage.getItem(LAST_KEY); if(last){ setKid(last); } }catch(e){}
+
+function kidDoneList(){
+  return ALL_SURAHS.filter(s=>{ try{ return !!jyData(s.n).g; }catch(e){ return false; } });
+}
+function treeStage(c){
+  if(c===0) return {e:'🌱',t:'بذرة صغيرة… أتمّي أول سورة لتنبت!'};
+  if(c<3)  return {e:'🌿',t:'نبتة صغيرة بدأت تكبر!'};
+  if(c<8)  return {e:'🪴',t:'شجيرة جميلة، استمري!'};
+  if(c<16) return {e:'🌳',t:'شجرة قوية تظلّلنا!'};
+  if(c<30) return {e:'🌳',t:'شجرة كبيرة مثمرة! ما شاء الله'};
+  return {e:'🌲',t:'شجرة عظيمة مباركة! بارك الله فيكِ'};
+}
+function openProfile(){
+  const done=kidDoneList(), c=done.length, st=treeStage(c), nm=playerName||'';
+  const fruits=Array.from({length:Math.min(c,24)},(_,i)=>['🍎','🍊','🍇','🍋','🍐'][i%5]).join('');
+  const kids=kidsList();
+  const o=document.getElementById('profOv'); if(!o) return;
+  o.querySelector('.prof-body').innerHTML=`
+    <h2>🌳 صفحة ${nm?nm:'طفلتي'}</h2>
+    ${nm?'':'<p class="prof-warn">اكتبي اسم الطفلة في خانة «اسمي» أولاً، ثم افتحي صفحتها 💛</p>'}
+    <div class="prof-tree"><div class="pt-e">${st.e}</div><div class="pt-f">${fruits||'&nbsp;'}</div><div class="pt-t">${st.t}</div><div class="pt-c">أتمّت <b>${c}</b> من ${ALL_SURAHS.length} سورة ✅</div></div>
+    <h3>🧒 الطفلات</h3>
+    <div class="prof-kids">${kids.map(k=>`<button class="pk ${k===nm?'on':''}" data-k="${k.replace(/"/g,'&quot;')}">${k}</button>`).join('')}<button class="pk add" id="pkAdd">➕ طفلة جديدة</button></div>
+    <h3>📖 السور</h3>
+    <div class="prof-grid">${ALL_SURAHS.map(s=>{const d=done.includes(s);return `<button class="ps ${d?'ok':''}" data-n="${s.n}">${d?'✅':'○'} ${s.name}</button>`;}).join('')}</div>
+    <h3>💾 حفظ البيانات</h3>
+    <p class="prof-note">التقدّم يُحفظ تلقائياً في هذا الجهاز والمتصفح. لنقله إلى جهاز آخر أو الاحتفاظ به: احفظي نسخة ثم استرجعيها هناك.</p>
+    <div class="prof-acts"><button id="pbSave">💾 حفظ نسخة احتياطية</button><button id="pbLoad">📂 استرجاع نسخة</button><input type="file" id="pbFile" accept=".json,application/json" hidden></div>
+    <p class="prof-msg" id="pbMsg"></p>
+    <button class="prof-close" id="pcClose">إغلاق</button>`;
+  o.classList.add('open');
+  o.querySelectorAll('.pk[data-k]').forEach(b=>b.onclick=()=>{ setKid(b.dataset.k); openProfile(); });
+  o.querySelector('#pkAdd').onclick=()=>{ o.classList.remove('open'); nameInput.value=''; nameInput.dispatchEvent(new Event('input')); renderGrid(); nameInput.focus(); try{nameInput.scrollIntoView({block:'center'});}catch(e){} };
+  o.querySelectorAll('.ps').forEach(b=>b.onclick=()=>{ o.classList.remove('open'); openSurah(+b.dataset.n); });
+  o.querySelector('#pcClose').onclick=()=>o.classList.remove('open');
+  o.querySelector('#pbSave').onclick=backupSave;
+  o.querySelector('#pbLoad').onclick=()=>o.querySelector('#pbFile').click();
+  o.querySelector('#pbFile').onchange=backupLoad;
+}
+const BK_KEYS=[JY_KEY,TQ_KEY,LEADERBOARD_KEY,KIDS_KEY,LAST_KEY];
+function backupSave(){
+  const msg=document.getElementById('pbMsg');
+  try{
+    const data={app:'quranStars',v:1,when:new Date().toISOString(),store:{}};
+    BK_KEYS.forEach(k=>{ const v=localStorage.getItem(k); if(v!==null) data.store[k]=v; });
+    const blob=new Blob([JSON.stringify(data)],{type:'application/json'}), url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download='quran-stars-backup.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+    msg.textContent='✅ تم حفظ النسخة الاحتياطية';
+  }catch(e){ msg.textContent='⚠️ تعذّر الحفظ'; }
+}
+function backupLoad(ev){
+  const f=ev.target.files[0], msg=document.getElementById('pbMsg'); if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{
+    const d=JSON.parse(r.result); if(d.app!=='quranStars'||!d.store) throw 0;
+    BK_KEYS.forEach(k=>{ if(d.store[k]!==undefined) localStorage.setItem(k,d.store[k]); });
+    Object.keys(jyMemo).forEach(k=>delete jyMemo[k]);
+    const last=localStorage.getItem(LAST_KEY); if(last) setKid(last); else renderGrid();
+    openProfile(); document.getElementById('pbMsg').textContent='✅ تم استرجاع البيانات';
+  }catch(e){ msg.textContent='⚠️ الملف غير صالح'; } };
+  r.readAsText(f);
+}
+document.getElementById('profBtn').addEventListener('click', openProfile);
+document.getElementById('profOv').addEventListener('click', e=>{ if(e.target.id==='profOv') e.target.classList.remove('open'); });
 </script>
 </body>
 </html>

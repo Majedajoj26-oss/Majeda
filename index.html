@@ -513,26 +513,15 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
   border-radius:999px;padding:9px 18px;min-height:44px;font-weight:800;font-size:1rem;white-space:nowrap;
   box-shadow:0 6px 18px rgba(255,181,46,.45);transition:transform .15s}
 .home-btn:active{transform:scale(.96)}
-.home-fab{position:fixed;z-index:62;inset-inline-start:14px;
-  bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  display:none;align-items:center;gap:6px;
-  background:linear-gradient(180deg,var(--gold),var(--gold2));color:#3a2400;
-  border:2px solid #fff0b3;border-radius:999px;padding:13px 22px;min-height:52px;
-  font-weight:800;font-size:1.08rem;white-space:nowrap;
-  box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 22px rgba(255,215,94,.45);transition:transform .15s}
-.home-fab.show{display:inline-flex;animation:fabIn .3s ease both}
-.home-fab:active{transform:scale(.96)}
-@keyframes fabIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.home-fab.show{animation:none}.home-btn,.home-fab{transition:none}}
+@media (prefers-reduced-motion:reduce){.home-btn{transition:none}}
 @media (max-width:640px){
   .appbar{gap:7px;padding:9px 10px}
   .appbar .brand{width:auto;font-size:1.35rem}
   .brand-txt{display:none}
   .home-btn{padding:8px 14px;font-size:.95rem}
   .star-pill{padding:6px 10px}
-  .home-fab{inset-inline-start:10px;padding:12px 18px;font-size:1rem}
 }
-@media print{.home-fab,.home-btn{display:none!important}}
+@media print{.home-btn{display:none!important}}
 
 /* ===== قائمة رئيسية منظمة ===== */
 .primary-card{border:2px solid var(--line);background:linear-gradient(150deg,rgba(255,215,94,.22),rgba(94,234,212,.1));
@@ -572,6 +561,58 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
   .menu-tile .nm{font-size:1.02rem}.menu-tile .ds{font-size:.83rem}}
 @media print{.home-group{display:none!important}}
 
+/* ===== كبسة الاحتفالات الذهبية وصفحة الاحتفالات ===== */
+.celeb-tile{width:100%;margin-top:16px;padding:24px 22px;min-height:122px;color:#3a2400;border:2px solid #ffe9a3;
+  background:linear-gradient(135deg,#ffe27a,#ffb52e 55%,#ff8a3d);
+  box-shadow:0 14px 34px rgba(255,181,46,.45);animation:celebTilePulse 2.2s ease-in-out infinite}
+.celeb-tile .mic{width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.7);font-size:2.6rem}
+.celeb-tile .nm{font-size:1.7rem}
+.celeb-tile .ds{color:#6b4200;font-weight:700;font-size:1.02rem}
+.celeb-tile .chev{color:#7a4a00}
+@keyframes celebTilePulse{0%,100%{box-shadow:0 14px 34px rgba(255,181,46,.4)}
+  50%{box-shadow:0 14px 46px rgba(255,181,46,.8)}}
+@media (prefers-reduced-motion:reduce){.celeb-tile{animation:none}}
+.celeb-hero{text-align:center;padding:30px 18px 24px;border:2px solid rgba(255,215,94,.55);
+  background:linear-gradient(160deg,rgba(255,181,46,.22),rgba(124,58,237,.25))}
+.celeb-hero .big-ic{font-size:4.2rem;line-height:1.1;filter:drop-shadow(0 0 22px rgba(255,215,94,.8))}
+.celeb-hero h2{font-size:2rem;margin:.15em 0 .1em}
+.celeb-now{font-size:1.5rem;padding:18px 44px;min-height:68px;margin-top:14px;width:min(100%,440px)}
+.celeb-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+@media (min-width:700px){.celeb-stats{grid-template-columns:repeat(4,1fr)}}
+.celeb-stat{text-align:center;background:rgba(0,0,0,.3);border:1px solid var(--line);
+  border-radius:18px;padding:16px 8px}
+.celeb-stat .ic{font-size:2rem;line-height:1.2}
+.celeb-stat b{display:block;font-size:1.5rem;color:var(--gold)}
+.celeb-stat span{color:var(--muted);font-size:.92rem;font-weight:700}
+.lit-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lit-chip{background:rgba(255,215,94,.16);border:1px solid var(--line);
+  border-radius:999px;padding:7px 14px;font-weight:700}
+/* كبسة الاحتفال الأصلية من النسخة القديمة: عائمة أسفل اليسار في كل الشاشات */
+.fireworks-fab{position:fixed;left:22px;z-index:200;padding:12px 20px;min-height:48px;
+  bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border:0;border-radius:999px;font-weight:700;font-size:1.05rem;color:#3a2400;cursor:pointer;
+  background:linear-gradient(90deg,gold,pink);
+  box-shadow:0 10px 26px rgba(255,150,180,.45),0 4px 12px rgba(0,0,0,.35);
+  animation:fireworksFloat 2.6s ease-in-out infinite}
+@media (min-width:1100px){.fireworks-fab{bottom:22px}}
+@keyframes fireworksFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.fireworks-fab:active{transform:scale(.96)}
+body:has(.mm-overlay.on) .fireworks-fab,
+body:has(#view-worksheets.on) .fireworks-fab{display:none}
+@media (prefers-reduced-motion:reduce){.fireworks-fab{animation:none}}
+@media print{.fireworks-fab{display:none!important}}
+/* وكبسة «احتفل الآن» الأصلية داخل صفحة السورة بين أزرارها */
+.btn.fireworks-inline{border:0;border-radius:999px;padding:12px 20px;font-weight:700;color:#3a2400;
+  background:linear-gradient(90deg,gold,pink);
+  box-shadow:0 8px 20px rgba(255,150,180,.4),0 3px 10px rgba(0,0,0,.3)}
+.btn.fireworks-inline:active{transform:scale(.96)}
+/* الاحتفال اليدوي: يملأ الشاشة فوق الصفحة الشفافة، بلا بطاقة ولا رسالة ولا أزرار */
+.party-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:250;
+  pointer-events:none;opacity:0;transition:opacity .65s ease}
+.party-canvas.on{pointer-events:auto;opacity:1;cursor:pointer}
+.party-canvas.fade{opacity:0}
+@media print{.party-canvas{display:none!important}}
+
 /* ===== بطاقة الدخول: الاسم والرقم السري ===== */
 .welcome{position:relative;overflow:hidden;border-radius:28px;padding:34px 22px 28px;margin:22px auto 16px;
   max-width:560px;text-align:center;
@@ -590,6 +631,17 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
   border-radius:18px;border:1.5px solid rgba(255,215,94,.45);background:rgba(0,0,0,.42)}
 .welcome input::placeholder{color:#9d92d6;font-weight:600}
 .welcome #homePin{letter-spacing:14px;font-size:1.5rem}
+.start-pick{border:1.5px dashed rgba(255,215,94,.55);border-radius:20px;padding:14px;background:rgba(0,0,0,.25)}
+.start-pick .sp-title{font-weight:800;font-size:1.12rem;color:var(--gold);margin:0 0 4px}
+.start-pick .sp-hint{color:var(--muted);font-size:.92rem;line-height:1.85;margin:0 0 12px}
+.start-pick .sp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.start-pick label.f{font-size:.98rem;margin-bottom:6px}
+.welcome .start-pick select,.start-pick select{width:100%;min-height:54px;font-size:1.05rem;font-weight:800;
+  text-align:center;border-radius:16px;border:1.5px solid rgba(255,215,94,.45);background:rgba(0,0,0,.42);color:var(--ink);padding:10px 6px}
+@media (max-width:430px){.start-pick .sp-row{grid-template-columns:1fr}}
+.btn.pin-btn{border:1.5px solid rgba(255,215,94,.6);border-radius:999px;padding:12px 20px;font-weight:800;
+  color:var(--gold);background:rgba(255,215,94,.12)}
+.btn.pin-btn.pinned{background:linear-gradient(90deg,#ffd75e,#ffb52e);color:#3a2400;border-color:transparent}
 .welcome .enter-btn{width:100%;font-size:1.45rem;padding:16px;min-height:66px;border-radius:20px;margin-top:4px}
 .login-msg{min-height:1.8em;font-weight:800;font-size:1.05rem;margin:12px 0 0;line-height:1.8}
 .login-msg.err{color:#fda4af}
@@ -610,6 +662,74 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
 .welcome.shake{animation:shakeX .32s ease 2}
 @media (prefers-reduced-motion:reduce){.welcome.shake{animation:none}}
 @media print{.welcome{display:none!important}}
+/* ===== شاشة الاحتفالات: أهم شاشة في الرحلة ===== */
+.celeb{position:fixed;inset:0;z-index:300;display:none;place-items:center;overflow-y:auto;
+  padding:18px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:radial-gradient(900px 560px at 50% 18%,rgba(124,58,237,.55),transparent 65%),
+             radial-gradient(700px 500px at 85% 90%,rgba(255,181,46,.22),transparent 60%),
+             rgba(6,2,34,.86);backdrop-filter:blur(6px)}
+.celeb.on{display:grid}
+#celebCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.celeb-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.celeb-fall{position:absolute;top:-48px;line-height:1;animation:celebFall linear forwards;will-change:transform}
+.celeb-piece{position:absolute;top:-24px;border-radius:3px;animation:celebFall linear forwards;will-change:transform}
+@keyframes celebFall{0%{transform:translate(0,-6vh) rotate(0deg);opacity:0}
+  8%{opacity:1}55%{transform:translate(var(--sway,30px),55vh) rotate(200deg)}
+  100%{transform:translate(calc(var(--sway,30px)*-.6),112vh) rotate(380deg);opacity:.9}}
+.celeb-balloon{position:absolute;bottom:-90px;line-height:1;animation:celebRise linear forwards;will-change:transform;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+@keyframes celebRise{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(var(--sway,26px),-58vh) rotate(5deg)}
+  100%{transform:translate(calc(var(--sway,26px)*-.7),-118vh) rotate(-5deg)}}
+.celeb-card{position:relative;width:min(580px,100%);text-align:center;border-radius:34px;
+  padding:26px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(165deg,rgba(76,29,149,.92),rgba(29,13,99,.95) 55%,rgba(16,7,64,.97));
+  border:2px solid rgba(255,215,94,.65);
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,215,94,.28),inset 0 1px 0 rgba(255,255,255,.25);
+  animation:celebIn .55s cubic-bezier(.2,1.45,.4,1) both}
+@keyframes celebIn{from{opacity:0;transform:translateY(46px) scale(.9)}to{opacity:1;transform:none}}
+.celeb-card::before{content:"✦ ✧ ⭐ ✧ ✦";position:absolute;top:12px;inset-inline:0;color:rgba(255,215,94,.75);
+  letter-spacing:10px;font-size:.95rem}
+.celeb-close,.celeb-mute{position:absolute;top:14px;width:44px;height:44px;border-radius:50%;z-index:2;
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);color:var(--ink);font-size:1.05rem}
+.celeb-close{inset-inline-end:14px}.celeb-mute{inset-inline-start:14px}
+.celeb-close:active,.celeb-mute:active{transform:scale(.93)}
+.celeb-trophy-wrap{position:relative;width:190px;height:190px;margin:14px auto 2px;display:grid;place-items:center}
+.celeb-rays{position:absolute;inset:-26px;border-radius:50%;opacity:.55;
+  background:repeating-conic-gradient(from 0deg,rgba(255,215,94,.5) 0deg 7deg,transparent 7deg 16deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0%,transparent 68%);mask-image:radial-gradient(circle,#000 0%,transparent 68%);
+  animation:celebRays 14s linear infinite}
+@keyframes celebRays{to{transform:rotate(360deg)}}
+.celeb-trophy{position:relative;font-size:clamp(5rem,20vw,7rem);line-height:1.15;
+  filter:drop-shadow(0 14px 26px rgba(255,181,46,.55));
+  animation:celebBounce 1.15s ease-in-out infinite alternate}
+@keyframes celebBounce{from{transform:translateY(4px) rotate(-3deg) scale(1)}
+  to{transform:translateY(-14px) rotate(3deg) scale(1.06)}}
+.celeb-stars{display:flex;justify-content:center;gap:6px;min-height:2.6rem;font-size:2.3rem;line-height:1.2}
+.celeb-stars span{display:inline-block;animation:celebPop .5s cubic-bezier(.2,1.6,.4,1) both;
+  filter:drop-shadow(0 4px 10px rgba(255,215,94,.65))}
+.celeb-stars span.off{filter:grayscale(1);opacity:.32;animation:none}
+@keyframes celebPop{from{opacity:0;transform:scale(0) rotate(-50deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.celeb-title{margin:.08em 0 .05em;font-size:clamp(1.9rem,7.5vw,2.9rem);font-weight:800;line-height:1.3;
+  background:linear-gradient(90deg,var(--gold),#fff3c4 45%,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.celeb-name{font-size:clamp(1.35rem,5.5vw,1.8rem);font-weight:800;color:#fff;line-height:1.35}
+.celeb-phrase{margin:.25em auto .1em;font-size:clamp(1.1rem,4.6vw,1.35rem);font-weight:700;color:var(--teal);
+  animation:celebUp .6s .25s ease both}
+.celeb-detail{margin:.35em auto;color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:460px;
+  animation:celebUp .6s .4s ease both}
+@keyframes celebUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.celeb-counter{display:inline-flex;align-items:center;gap:10px;margin:14px auto 4px;padding:8px 26px;
+  background:rgba(255,215,94,.14);border:2px solid var(--line);border-radius:999px;
+  animation:celebPop .55s .55s cubic-bezier(.2,1.6,.4,1) both}
+.celeb-counter b{font-size:2.3rem;color:var(--gold);line-height:1.1;min-width:1.4em}
+.celeb-counter .cst{font-size:1.9rem}
+.celeb-counter-label{display:block;color:var(--muted);font-weight:700;font-size:.98rem;margin-top:2px}
+.celeb-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.celeb-btns .btn{min-height:54px;font-size:1.12rem;padding:13px 28px}
+@media (max-width:480px){.celeb-card{padding-inline:16px}.celeb-trophy-wrap{width:150px;height:150px}
+  .celeb-btns .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.celeb-card,.celeb-trophy,.celeb-rays,.celeb-stars span,
+  .celeb-phrase,.celeb-detail,.celeb-counter,.celeb-fall,.celeb-piece,.celeb-balloon{animation:none}}
+@media print{.celeb{display:none!important}}
 </style>
 </head>
 <body>
@@ -640,6 +760,16 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
         <label class="f" for="homePin">🔢 رقمي السرّي (٤ أرقام)</label>
         <input type="password" id="homePin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-describedby="homeLoginMsg">
       </div>
+      <div class="start-pick">
+        <p class="sp-title">📌 من أين نبدأ الحفظ؟</p>
+        <p class="sp-hint">اختر الجزء والسورة التي تحفظها الآن، وسنثبّتها لك في بطاقة «مواصلة الحفظ» فتظهر لك كل مرة تفتح التطبيق. وتستطيع تغييرها متى شئت من قسم «تقدّمي» أو بزر 📌 داخل صفحة أي سورة.</p>
+        <div class="sp-row">
+          <div><label class="f" for="homeStartJuz">الجزء الذي نبدأ فيه</label>
+            <select id="homeStartJuz" aria-label="اختر جزء البداية"></select></div>
+          <div><label class="f" for="homeStartSurah">السورة التي نبدأ فيها</label>
+            <select id="homeStartSurah" aria-label="اختر سورة البداية"></select></div>
+        </div>
+      </div>
       <button class="btn enter-btn" type="submit" id="homeEnter">أهلاً 👋</button>
     </form>
     <p class="login-msg" id="homeLoginMsg" role="status" aria-live="polite"></p>
@@ -656,7 +786,7 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
     <div class="greet-row">
       <div class="greet-txt">
         <h1 id="greetTitle">أهلاً يا بطل النجوم 🌙</h1>
-        <p class="sub">استمع وكرّر والعب، وأضئ نجمة كل سورة تحفظها ⭐ نبدأ من جزء عمّ.</p>
+        <p class="sub" id="greetSub">استمع وكرّر والعب، وأضئ نجمة كل سورة تحفظها ⭐</p>
         <div class="greet-badges">
           <span class="badge gold" id="levelBadge">🌱 بداية الرحلة</span>
           <span class="badge" id="greetStars">⭐ ٠ نجمة</span>
@@ -689,6 +819,8 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
     </div>
     <button class="btn primary-btn" id="continueBtn">▶️ مواصلة الحفظ</button>
   </div>
+
+  <button class="menu-tile wide celeb-tile no-print" id="homeCeleb"><span class="mic">🎉</span><span class="mtxt"><span class="nm">الاحتفالات 🎉</span><span class="ds">ميدالياتك ونجومك وسورك المُضاءة — واحتفل الآن!</span></span><span class="chev" aria-hidden="true">‹</span></button>
 
   <div class="home-group no-print">
     <h2 class="group-head">📖 احفظ</h2>
@@ -779,6 +911,8 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
       <button class="btn ghost small" id="backSurahs">→ كل السور</button>
       <button class="btn ghost small" id="prevSurah">السورة السابقة</button>
       <button class="btn ghost small" id="nextSurah">السورة التالية</button>
+      <button class="btn pin-btn" id="pinSurahBtn">📌 ثبّت هذه السورة</button>
+      <button class="btn fireworks-inline" id="surahCelebrateBtn">🎆 احتفل الآن</button>
     </div>
     <h2 id="surahTitle" style="text-align:center;font-size:2rem;margin-top:14px"></h2>
     <p style="text-align:center" id="surahMeta"></p>
@@ -1034,6 +1168,31 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
 </section>
 
 <!-- ===== التقدم ===== -->
+<!-- ===== الاحتفالات ===== -->
+<section class="view" id="view-celebrations">
+  <div class="card celeb-hero">
+    <div class="big-ic" aria-hidden="true">🎉</div>
+    <h2>الاحتفالات 🎉</h2>
+    <p class="muted" id="celebHeroSub">هنا تجتمع كل إنجازاتك يا بطل!</p>
+    <button class="btn celeb-now" id="celebNowBtn">احتفل الآن 🎉</button>
+    <div class="celeb-stats">
+      <div class="celeb-stat"><div class="ic">⭐</div><b id="csStars">٠</b><span>نجمة جمعتها</span></div>
+      <div class="celeb-stat"><div class="ic">🌌</div><b id="csLit">٠</b><span>سورة مُضاءة</span></div>
+      <div class="celeb-stat"><div class="ic">🏅</div><b id="csMedals">٠</b><span>ميدالية فتحتها</span></div>
+      <div class="celeb-stat"><div class="ic">👑</div><b id="csAjza">٠</b><span>جزء أكملته</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>🏅 ميدالياتي</h2>
+    <p class="muted" id="celebNextMedal"></p>
+    <div class="medals" id="celebMedals"></div>
+  </div>
+  <div class="card">
+    <h2>🌌 سوري المُضاءة</h2>
+    <div id="celebLitList"></div>
+  </div>
+</section>
+
 <section class="view" id="view-progress">
   <div class="card" id="profileCard">
     <h2>👋 أهلاً يا بطل!</h2>
@@ -1045,6 +1204,16 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
       <button class="btn" id="saveProfile">ابدأ الرحلة 🚀</button>
     </div>
     <p class="muted small" id="profileMsg">اسمك ورمزك يفتحان تقدّمك ونجومك وشهاداتك. في نهاية اللعب انسخ «رمز التقدّم» من قسم تقدّمي واحفظه عند ماما، فهو مفتاحك على أي جهاز.</p>
+    <h3>📌 سورة البداية المثبّتة</h3>
+    <p class="muted small" id="pinnedInfo">اختر الجزء والسورة التي تحفظها الآن، وستظهر لك مثبّتة في بطاقة «مواصلة الحفظ» كل مرة تفتح التطبيق، حتى تغيّرها بنفسك.</p>
+    <div class="start-pick">
+      <div class="sp-row">
+        <div><label class="f" for="profStartJuz">الجزء الذي نبدأ فيه</label>
+          <select id="profStartJuz" aria-label="اختر جزء البداية"></select></div>
+        <div><label class="f" for="profStartSurah">السورة التي نبدأ فيها</label>
+          <select id="profStartSurah" aria-label="اختر سورة البداية"></select></div>
+      </div>
+    </div>
     <h3>🎂 كم عمرك؟ نضبط صعوبة الألعاب على عمرك</h3>
     <div class="seg" id="ageSeg" role="group" aria-label="المستوى حسب العمر">
       <button data-age="1">٤ – ٦ سنوات 🌱</button>
@@ -1113,7 +1282,7 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
     <button class="bnav-btn" data-view="family"><span class="ic">👩‍🏫</span>للأم والمعلمة</button>
   </div>
 </nav>
-<button class="home-fab no-print" id="homeFab" aria-label="رجوع للقائمة الرئيسية">🏠 القائمة الرئيسية</button>
+<button class="fireworks-fab no-print" id="fireworksFab" aria-label="احتفل الآن">🎆 احتفال!</button>
 <div class="mm-overlay no-print" id="mmOverlay" role="dialog" aria-label="الخريطة الذهنية على الشاشة كاملة">
   <div class="mm-overlay-bar">
     <button class="btn small" id="mmOvClose">✖ إغلاق</button>
@@ -1128,6 +1297,25 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
   <div class="mm-stage" id="mmStage"><img id="mmOverlayImg" alt="" draggable="false"></div>
   <p class="mm-hint">قرّب بإصبعين أو بعجلة الفأرة، واسحب لتحريك الخريطة أثناء الشرح 👆</p>
 </div>
+<div class="celeb no-print" id="celeb" role="dialog" aria-modal="true" aria-labelledby="celebTitle" hidden>
+  <canvas id="celebCanvas" aria-hidden="true"></canvas>
+  <div class="celeb-fx" id="celebFx" aria-hidden="true"></div>
+  <div class="celeb-card">
+    <button class="celeb-mute" id="celebMute" aria-label="كتم أو تشغيل صوت الاحتفال">🔊</button>
+    <button class="celeb-close" id="celebClose" aria-label="إغلاق الاحتفال">✕</button>
+    <div class="celeb-trophy-wrap" aria-hidden="true"><div class="celeb-rays"></div>
+      <div class="celeb-trophy" id="celebIcon">🏆</div></div>
+    <div class="celeb-stars" id="celebStars" aria-hidden="true"></div>
+    <h2 class="celeb-title" id="celebTitle">مبارك!</h2>
+    <div class="celeb-name" id="celebName"></div>
+    <p class="celeb-phrase" id="celebPhrase"></p>
+    <p class="celeb-detail" id="celebDetail"></p>
+    <div><span class="celeb-counter"><span class="cst" aria-hidden="true">⭐</span><b id="celebCounter">٠</b></span>
+    <span class="celeb-counter-label" id="celebCounterLabel"></span></div>
+    <div class="celeb-btns" id="celebBtns"></div>
+  </div>
+</div>
+<canvas class="party-canvas no-print" id="partyCanvas" aria-hidden="true" hidden></canvas>
 <div class="toast" id="toast" role="status"></div>
 <script>
 "use strict";
@@ -1286,7 +1474,7 @@ function ensureTafsirLoaded(n){const s=surahByN(n);
 
 const stripMarks=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"").replace(/ٱ/g,"ا");
 let S={name:"",pin:"",age:2,gameLevel:2,surahGames:{},stars:0,done:{},track:{},ramadan:{},stats:{games:{},surahs:{}},
-  reciter:"ar.minshawi",review:{},lastSurah:0,juz:30};
+  reciter:"ar.minshawi",review:{},lastSurah:0,pinnedSurah:0,startJuz:30,juz:30};
 const RECITERS=[
  {id:"ar.minshawi",br:128,name:"محمد صديق المنشاوي",tag:"التلاوة المعلِّمة الواضحة للأطفال"},
  {id:"ar.husary",br:128,name:"محمود خليل الحصري",tag:"مخارج حروف دقيقة وبطيئة"},
@@ -1297,6 +1485,43 @@ let profiles=[]; // أبطال الجلسة للوحة الأبطال
 let entered=false; // هل دخل طفل باسمه ورقمه السرّي في هذه الجلسة؟
 const sessionKids={}; // اسم الطفل ← {name,pin,data} تقدّم كل طفل على هذا الجهاز في الجلسة
 let currentSurah=112, repeatCount=1, audio=new Audio(), playToken=0;
+/* آخر سورة فتحها الطفل تُحفظ في ملفه ورمز تقدّمه (lastSurah/lastOpenedSurah) عند كل فتح لسورة.
+   أما «مواصلة الحفظ» فتُظهر السورة المثبّتة 📌 التي اختارها الطفل عند كتابة اسمه (pinnedSurah
+   مع جزء البداية startJuz)، وتبقى ثابتة كل مرة يفتح التطبيق حتى يغيّرها بنفسه؛ وفتح سورة أخرى
+   يحدّث «آخر سورة مفتوحة» فقط ولا يغيّر المثبّتة. ومن لا مثبّتة له بعد تظهر له آخر سورة فتحها. */
+function lastOpenedSurah(){return (S.lastSurah&&surahByN(S.lastSurah))?surahByN(S.lastSurah):null}
+function pinnedSurahObj(){return (S.pinnedSurah&&surahByN(S.pinnedSurah))?surahByN(S.pinnedSurah):null}
+function continueSurah(){return pinnedSurahObj()||lastOpenedSurah()}
+function pinSurah(n,juz){const s=surahByN(n);if(!s)return;
+  S.pinnedSurah=n;
+  S.startJuz=(juz>=1&&juz<=30&&ajzaForSurah(n).includes(juz))?juz:ajzaForSurah(n)[0];
+  S.juz=S.startJuz;currentJuz=S.startJuz;
+  syncSurahDefaults();syncStartPickers();syncExport();renderHome();updatePinBtn()}
+function fillStartSurahs(sel,juz,keep){const el=$(sel);if(!el)return;
+  const entries=surahsInJuz(juz);
+  el.innerHTML=entries.map(e=>'<option value="'+e.s.n+'">سورة '+e.s.name+
+    ((e.partialStart||e.partialEnd)?' (الآيات '+arNum(e.from)+'–'+arNum(e.to)+')':'')+'</option>').join("");
+  el.value=String(entries.some(e=>e.s.n===keep)?keep:entries[0].s.n)}
+function fillStartPicker(juzSel,surahSel,juz,surah){const jEl=$(juzSel);if(!jEl)return;
+  if(!jEl.options.length)jEl.innerHTML=Array.from({length:30},(_,i)=>
+    '<option value="'+(i+1)+'">'+juzLabel(i+1)+'</option>').join("");
+  jEl.value=String(juz);fillStartSurahs(surahSel,juz,surah)}
+/* مزامنة منتقيَي البداية (عند الاسم وفي «تقدّمي») مع السورة المثبّتة الحالية */
+function syncStartPickers(){const p=pinnedSurahObj()||lastOpenedSurah();
+  const juz=p?(ajzaForSurah(p.n).includes(S.startJuz)?S.startJuz:ajzaForSurah(p.n)[0]):30;
+  fillStartPicker("#homeStartJuz","#homeStartSurah",juz,p?p.n:0);
+  fillStartPicker("#profStartJuz","#profStartSurah",juz,p?p.n:0);
+  const info=$("#pinnedInfo");
+  if(info)info.textContent=pinnedSurahObj()?
+    "سورة "+pinnedSurahObj().name+" ("+juzLabel(S.startJuz)+") مثبّتة لك 📌 تظهر في بطاقة «مواصلة الحفظ» كل مرة تفتح التطبيق. غيّرها من هنا متى انتقلت لسورة جديدة.":
+    "اختر الجزء والسورة التي تحفظها الآن، وستظهر لك مثبّتة في بطاقة «مواصلة الحفظ» كل مرة تفتح التطبيق، حتى تغيّرها بنفسك."}
+function updatePinBtn(){const b=$("#pinSurahBtn");if(!b)return;
+  const on=S.pinnedSurah===currentSurah;
+  b.textContent=on?"📌 مثبّتة في «مواصلة الحفظ» ✓":"📌 ثبّت هذه السورة";
+  b.classList.toggle("pinned",on)}
+function syncSurahDefaults(){const c=continueSurah();const d=String(c?c.n:112);
+  ["#repSurah","#certSurah","#wsSurah"].forEach(sel=>{const el=$(sel);
+    if(el&&el.options&&el.options.length)el.value=d})}
 
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200)}
@@ -1305,8 +1530,159 @@ function confetti(){const icons=["⭐","🌟","✨","🌙","🎉"];
     e.textContent=icons[i%icons.length];e.style.left=Math.random()*96+"vw";
     e.style.animationDuration=(1.6+Math.random()*1.6)+"s";document.body.appendChild(e);
     setTimeout(()=>e.remove(),3400)}}
-function award(n,why){if(n<=0)return;S.stars+=n;refreshStars();renderHome();renderJuzGrids();
-  toast("+"+arNum(n)+" ⭐ "+why);if(n>=5)confetti();syncExport();renderLeaderboard()}
+/* ===== شاشة الاحتفالات: تُفتح عند كل إنجاز في كل الأقسام =====
+   celebrate({intensity:"small|medium|grand",icon,title,detail,stars,starRow,starRowTotal,
+              buttons:[{label,cls,fn,keepOpen}]}) — والاحتفالات تتتابع في طابور. */
+const CELEB_PHRASES=["أحسنت يا بطل/بطلة! 🌟","ما شاء الله، تبارك الله! ✨",
+  "نجمة جديدة أضاءت في سمائك ⭐","بارك الله فيك يا بطل القرآن 💛",
+  "رائع! قلبك يمتلئ بنور القرآن 🌙","واصل يا بطل، أنت تقترب من القمة 🏆",
+  "الله أكبر! إنجاز يستحق الاحتفال 🎉"];
+const CELEB_COLORS=["#ffd75e","#5eead4","#ff8fb2","#a78bfa","#4ade80","#ffb52e","#7dd3fc"];
+let celebQueue=[],celebOpen=false,celebAudio=null,celebRaf=0,celebTimers=[];
+const celebReduced=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function celebSound(intensity){if(S.muted)return;try{
+  celebAudio=celebAudio||new (window.AudioContext||window.webkitAudioContext)();
+  if(celebAudio.state==="suspended")celebAudio.resume();
+  const t0=celebAudio.currentTime+.02;
+  const wave=(f,t,dur,vol,type)=>{const o=celebAudio.createOscillator(),g=celebAudio.createGain();
+    o.type=type||"triangle";o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);
+    g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g);g.connect(celebAudio.destination);o.start(t);o.stop(t+dur+.05)};
+  const arp=[523,659,784,1046,1318,1568];
+  arp.forEach((f,i)=>{wave(f,t0+i*.11,.55,.14);wave(f*2,t0+i*.11,.3,.035,"sine")});
+  if(intensity!=="small"){ /* موجة ثانية ووميض نجوم */
+    arp.forEach((f,i)=>wave(f*1.5,t0+.75+i*.1,.6,.1));
+    for(let i=0;i<10;i++)wave(1800+Math.random()*1600,t0+.5+Math.random()*1.4,.35,.03,"sine")}
+  if(intensity==="grand"){ /* خاتمة دافئة كبيرة */
+    [262,330,392,523].forEach(f=>wave(f,t0+1.55,1.5,.09,"sine"));
+    arp.forEach((f,i)=>wave(f*2,t0+1.55+i*.09,.7,.07));
+    for(let i=0;i<14;i++)wave(2000+Math.random()*2000,t0+1.5+Math.random()*1.6,.4,.028,"sine")}
+}catch(e){}}
+function celebFx(intensity){
+  const fx=$("#celebFx");fx.innerHTML="";
+  if(celebReduced())return;
+  const falls=intensity==="grand"?64:intensity==="medium"?38:20;
+  const icons=["⭐","🌟","✨","🌙","🎉","💛"];
+  for(let i=0;i<falls;i++){
+    let e;
+    if(i%5<2){e=document.createElement("i");e.className="celeb-piece";
+      e.style.width=(7+Math.random()*7)+"px";e.style.height=(11+Math.random()*9)+"px";
+      e.style.background=CELEB_COLORS[i%CELEB_COLORS.length]}
+    else{e=document.createElement("div");e.className="celeb-fall";
+      e.textContent=icons[i%icons.length];
+      e.style.fontSize=(1.1+Math.random()*1.5)+"rem"}
+    e.style.left=Math.random()*97+"%";
+    e.style.setProperty("--sway",(Math.random()*90-45)+"px");
+    e.style.animationDuration=(2.4+Math.random()*2.2)+"s";
+    e.style.animationDelay=(Math.random()*(intensity==="grand"?1.6:.8))+"s";
+    fx.appendChild(e)}
+  const balloons=intensity==="grand"?10:intensity==="medium"?5:2;
+  for(let i=0;i<balloons;i++){const b=document.createElement("div");
+    b.className="celeb-balloon";b.textContent="🎈";
+    b.style.left=(3+Math.random()*92)+"%";
+    b.style.fontSize=(2.2+Math.random()*1.6)+"rem";
+    b.style.filter="hue-rotate("+Math.floor(Math.random()*360)+"deg) drop-shadow(0 8px 14px rgba(0,0,0,.35))";
+    b.style.setProperty("--sway",(Math.random()*70-35)+"px");
+    b.style.animationDuration=(3.6+Math.random()*2)+"s";
+    b.style.animationDelay=(Math.random()*1.1)+"s";
+    fx.appendChild(b)}
+}
+function celebFireworks(intensity){
+  const cv=$("#celebCanvas");if(!cv||celebReduced())return;
+  const box=$("#celeb"),dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=box.clientWidth*dpr;cv.height=box.clientHeight*dpr;
+  const x=cv.getContext("2d");x.scale(dpr,dpr);
+  const W=box.clientWidth,H=box.clientHeight;
+  let parts=[],burstsLeft=intensity==="grand"?11:intensity==="medium"?6:3;
+  const burst=()=>{const cx=W*(.12+Math.random()*.76),cy=H*(.1+Math.random()*.42);
+    const col=CELEB_COLORS[Math.floor(Math.random()*CELEB_COLORS.length)];
+    const n=42+Math.floor(Math.random()*30);
+    for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=1.2+Math.random()*4.4;
+      parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.1,life:1,
+        decay:.008+Math.random()*.012,r:1.4+Math.random()*2.4,
+        c:Math.random()<.25?"#fff3c4":col})}};
+  burst();if(intensity!=="small")burst();
+  const iv=setInterval(()=>{if(--burstsLeft>0)burst();else clearInterval(iv)},
+    intensity==="grand"?380:480);
+  celebTimers.push(iv);
+  const tick=()=>{x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";
+    parts=parts.filter(p=>p.life>0);
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=p.decay;
+      x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.c;
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
+    x.globalAlpha=1;
+    if(celebOpen&&(parts.length||burstsLeft>0))celebRaf=requestAnimationFrame(tick);
+    else x.clearRect(0,0,W,H)};
+  cancelAnimationFrame(celebRaf);celebRaf=requestAnimationFrame(tick);
+}
+function celebrate(opts){opts=opts||{};
+  if(celebOpen){celebQueue.push(opts);return}
+  celebOpen=true;
+  const intensity=opts.intensity||"medium";
+  const earned=Math.max(0,opts.stars||0),total=S.stars||0;
+  $("#celebIcon").textContent=opts.icon||(intensity==="grand"?"🏆":"🌟");
+  $("#celebTitle").textContent=opts.title||(intensity==="grand"?"احتفال كبير! 🎉":"مبارك يا بطل!");
+  $("#celebName").textContent=S.name?("🌟 "+S.name+" 🌟"):"";
+  $("#celebPhrase").textContent=opts.phrase||CELEB_PHRASES[Math.floor(Math.random()*CELEB_PHRASES.length)];
+  $("#celebDetail").textContent=opts.detail||"";
+  $("#celebDetail").style.display=opts.detail?"":"none";
+  const rowTotal=opts.starRowTotal||5;
+  const rowOn=opts.starRow!=null?opts.starRow:
+    (earned>=9?5:earned>=6?4:earned>=3?3:earned>=1?2:intensity==="grand"?5:3);
+  $("#celebStars").innerHTML=Array.from({length:rowTotal},(_,i)=>
+    '<span class="'+(i<rowOn?"":"off")+'" style="animation-delay:'+(.15+i*.16)+'s">⭐</span>').join("");
+  $("#celebCounterLabel").textContent=earned>0?
+    ("+"+arNum(earned)+" نجمة جديدة! مجموع نجومك الآن"):"مجموع نجومك الآن";
+  const counter=$("#celebCounter"),from=Math.max(0,total-earned);
+  if(celebReduced()||from===total)counter.textContent=arNum(total);
+  else{const t0=performance.now(),dur=1050;
+    const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+      counter.textContent=arNum(Math.round(from+(total-from)*e));
+      if(k<1&&celebOpen)requestAnimationFrame(step)};
+    counter.textContent=arNum(from);requestAnimationFrame(step)}
+  const btns=opts.buttons&&opts.buttons.length?opts.buttons:[{label:"تابع يا بطل ⭐"}];
+  const wrap=$("#celebBtns");wrap.innerHTML="";
+  btns.forEach(b=>{const el=document.createElement("button");
+    el.className="btn"+(b.cls?" "+b.cls:"");el.textContent=b.label;
+    el.addEventListener("click",()=>{if(!b.keepOpen)closeCeleb();
+      if(typeof b.fn==="function")setTimeout(b.fn,60)});
+    wrap.appendChild(el)});
+  $("#celebMute").textContent=S.muted?"🔇":"🔊";
+  const ov=$("#celeb");ov.hidden=false;
+  requestAnimationFrame(()=>ov.classList.add("on"));
+  document.body.style.overflow="hidden";
+  celebFx(intensity);celebFireworks(intensity);celebSound(intensity);
+  setTimeout(()=>{const f=wrap.querySelector(".btn");if(f)f.focus()},350);
+}
+function closeCeleb(){
+  const ov=$("#celeb");ov.classList.remove("on");ov.hidden=true;
+  celebOpen=false;document.body.style.overflow="";
+  cancelAnimationFrame(celebRaf);
+  celebTimers.forEach(t=>{clearInterval(t);clearTimeout(t)});celebTimers=[];
+  $("#celebFx").innerHTML="";
+  const next=celebQueue.shift();
+  if(next)setTimeout(()=>celebrate(next),220);
+}
+$("#celebClose").addEventListener("click",closeCeleb);
+$("#celebMute").addEventListener("click",()=>{S.muted=!S.muted;
+  $("#celebMute").textContent=S.muted?"🔇":"🔊";syncExport();
+  toast(S.muted?"كُتم صوت الاحتفالات 🔇":"صوت الاحتفالات يعمل 🔊")});
+$("#celeb").addEventListener("click",e=>{if(e.target.id==="celeb")closeCeleb()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&celebOpen)closeCeleb()});
+function award(n,why,co){if(n<=0)return;const before=S.stars;S.stars+=n;
+  refreshStars();renderHome();renderJuzGrids();syncExport();renderLeaderboard();
+  const medal=MEDALS.find(m=>before<m[0]&&S.stars>=m[0]);
+  if(co!==false){const o=Object.assign({stars:n,detail:why,
+      intensity:n>=10?"grand":n>=5?"medium":"small"},co||{});
+    o.stars=n;celebrate(o)}
+  else toast("+"+arNum(n)+" ⭐ "+why);
+  if(medal)celebrate({intensity:"grand",icon:medal[1],title:"ميدالية جديدة! "+medal[1],
+    detail:"فتحت ميدالية «"+medal[2]+"» بجمعك "+arNum(medal[0])+" نجمة في رحلة بين نجوم القرآن",
+    stars:0,starRow:5,
+    buttons:[{label:"شاهد ميدالياتي 🏅",fn:()=>showView("progress")},
+             {label:"تابع يا بطل ⭐",cls:"ghost"}]});
+}
 function refreshStars(){$("#starPill").textContent="⭐ "+arNum(S.stars);
   $("#starsLabel").textContent=arNum(S.stars)+" نجمة";
   const next=MEDALS.find(m=>S.stars<m[0]);
@@ -1319,16 +1695,18 @@ function refreshStars(){$("#starPill").textContent="⭐ "+arNum(S.stars);
   const litAmma=AMMA_LIST.filter(s=>S.done[s.n]).length;
   $("#mapCount").textContent="أضأت "+arNum(litAmma)+" من "+arNum(AMMA_LIST.length)+" نجمة في جزء عمّ · و"+arNum(lit)+" من "+arNum(SURAHS.length)+" سورة في القرآن كاملاً";
   const ac=$("#ajzaCount");if(ac)ac.textContent="أجزاء مكتملة: "+arNum(completedAjza())+" من ٣٠";
+  const cv=$("#view-celebrations");
+  if(cv&&cv.classList.contains("on"))renderCelebrations();
 }
 function showView(v){$$(".view").forEach(e=>e.classList.toggle("on",e.id==="view-"+v));
-  const navFor={surah:"surahs",worksheets:"family",ramadan:"home"}[v]||v;
+  const navFor={surah:"surahs",worksheets:"family",ramadan:"home",celebrations:"home"}[v]||v;
   $$(".bnav-btn").forEach(b=>b.classList.toggle("on",b.dataset.view===navFor));
-  const fab=$("#homeFab");if(fab)fab.classList.toggle("show",v!=="home");
   stopAudio();
   window.scrollTo({top:0,behavior:"instant"});document.documentElement.scrollTop=0;document.body.scrollTop=0;
   if(v==="home"){renderHome();renderReview()}
   if(v==="family"){renderTrack();fillReport()}
   if(v==="progress"){syncExport();renderLeaderboard();renderStats()}
+  if(v==="celebrations")renderCelebrations();
   if(v==="ramadan")renderRamadan();
   if(v==="surahs"){renderJuzGrids();renderSurahGrid();renderReview()}
   if(v==="worksheets"){if(S.name&&!$("#wsName").value)$("#wsName").value=S.name;renderSheet()}
@@ -1336,7 +1714,6 @@ function showView(v){$$(".view").forEach(e=>e.classList.toggle("on",e.id==="view
 $$(".bnav-btn[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 function goHome(){showView("home")}
 $("#homeBtn").addEventListener("click",goHome);
-$("#homeFab").addEventListener("click",goHome);
 function goTo(v,sel){showView(v);
   if(sel)setTimeout(()=>{const e=$(sel);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},90)}
 function goReview(){goTo("surahs","#reviewCard")}
@@ -1406,6 +1783,7 @@ let ayahPage=0,tafsirOpen=new Set();
 function pageCount(s){return Math.max(1,Math.ceil(surahCount(s)/PAGE_SIZE))}
 function openSurah(n,focusAyah){currentSurah=n;const s=surahByN(n);S.lastSurah=n;
   S.stats.surahs[s.name]=(S.stats.surahs[s.name]||0)+1;
+  syncSurahDefaults();updatePinBtn();syncExport(); /* تُحفظ آخر سورة مفتوحة فوراً في ملف الطفل ورمز التقدّم، والمثبّتة 📌 لا تتغيّر بفتح سورة أخرى */
   ayahPage=focusAyah?Math.floor((focusAyah-1)/PAGE_SIZE):0;
   tafsirOpen=new Set();
   document.title="سورة "+s.name+" للأطفال — حفظ وتلاوة وتفسير | رحلة بين نجوم القرآن";
@@ -1947,6 +2325,18 @@ $("#stopAudio").addEventListener("click",stopAudio);
 $$("#repeatSeg button").forEach(b=>b.addEventListener("click",()=>{
   $$("#repeatSeg button").forEach(x=>x.classList.toggle("on",x===b));repeatCount=+b.dataset.r;
   toast(repeatCount===1?"التلاوة مرة واحدة":"وضع «كرّر معي»: كل آية "+arNum(repeatCount)+" مرات 🔁")}));
+$("#pinSurahBtn").addEventListener("click",()=>{const s=surahByN(currentSurah);if(!s)return;
+  if(S.pinnedSurah===currentSurah){
+    toast("سورة "+s.name+" مثبّتة لك 📌 تظهر في «مواصلة الحفظ» كل مرة تفتح التطبيق");return}
+  pinSurah(currentSurah);
+  toast("ثبّتنا سورة "+s.name+" 📌 ستظهر لك في «مواصلة الحفظ» كل مرة تفتح التطبيق")});
+$("#profStartJuz").addEventListener("change",e=>{profStartTouched=true;
+  fillStartSurahs("#profStartSurah",+e.target.value,0);
+  pinSurah(+$("#profStartSurah").value,+e.target.value)});
+$("#profStartSurah").addEventListener("change",e=>{profStartTouched=true;
+  pinSurah(+e.target.value,+$("#profStartJuz").value);
+  const s=surahByN(+e.target.value);
+  toast("ثبّتنا سورة "+(s?s.name:"")+" 📌 ستظهر في «مواصلة الحفظ» كل مرة تفتح التطبيق")});
 $("#backSurahs").addEventListener("click",()=>showView("surahs"));
 $("#prevSurah").addEventListener("click",()=>openSurah(Math.max(1,currentSurah-1)));
 $("#nextSurah").addEventListener("click",()=>openSurah(Math.min(114,currentSurah+1)));
@@ -1957,7 +2347,8 @@ $$("#ageSeg button").forEach(b=>b.addEventListener("click",()=>{
   const cs=surahByN(currentSurah);if(cs)renderSurahGames(cs)}));
 $("#childPin").addEventListener("input",e=>{e.target.value=normPin(e.target.value)});
 $("#saveProfile").addEventListener("click",()=>{
-  const r=enterProfile($("#childName").value,$("#childPin").value);
+  const r=enterProfile($("#childName").value,$("#childPin").value,
+    {juz:+$("#profStartJuz").value,surah:+$("#profStartSurah").value,touched:profStartTouched});
   if(!r.ok){$("#profileMsg").textContent="⚠️ "+r.msg;toast(r.msg);return}
   $("#profileMsg").textContent=r.msg+" نجومك وسورك المُضاءة تُجمع في رمز تقدّمك، انسخه من قسم «تقدّمي» قبل إغلاق الصفحة لتحفظه عند ماما.";
   toast(r.msg);
@@ -2062,6 +2453,7 @@ $("#startQuiz").addEventListener("click",async()=>{
     if(i<steps.length){const st=steps[i++];st(next)}
     else{const stars=score===3?3:score===2?2:1;
       const prev=S.done[s.n]||0;
+      const juzWasComplete=ajzaForSurah(s.n).filter(j=>juzProgress(j).complete);
       if(stars>prev)S.done[s.n]=stars;
       if(!S.review[s.n])scheduleReview(s.n);
       renderReview();renderHome();
@@ -2072,8 +2464,20 @@ $("#startQuiz").addEventListener("click",async()=>{
         '<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="quizCert">🎓 عرض الشهادة وتحميلها</button>'+
         '<button class="btn ghost" id="quizAgain">🔄 اختبار جديد</button>'+
         '<button class="btn ghost" id="quizNext">السورة التالية ←</button></div></div>';
-      award(stars*3,"من اختبار سورة "+s.name);
-      confetti();if(typeof sgSound==="function")sgSound("win");
+      const juzNew=ajzaForSurah(s.n).find(j=>juzProgress(j).complete&&!juzWasComplete.includes(j));
+      award(stars*3,"من اختبار سورة "+s.name,{intensity:"grand",
+        icon:juzNew?"👑":"🌟",
+        title:juzNew?("أكملت "+juzLabel(juzNew)+"! 👑"):
+              (prev?"مبارك! أنهيت سورة "+s.name:"أُضيئت نجمة سورة "+s.name+"! ⭐"),
+        detail:juzNew?("وأُضيئت نجمة سورة "+s.name+" على خريطة الرحلة، فاكتمل الجزء كاملاً ما شاء الله!")
+                     :"أُضيئت نجمتها على خريطة الرحلة 🗺️ وشهادة إتمامها جاهزة باسمك",
+        starRow:stars,starRowTotal:3,
+        buttons:[{label:"💬 إرسال شهادتي واتساب",cls:"wa",fn:()=>sendSurahCertWhatsApp(s)},
+                 {label:"🎓 شهادتي",cls:"ghost",fn:()=>{
+                    $("#certName").value=S.name||$("#certName").value;
+                    $("#certSurah").value=String(s.n);$("#certType").value="surah";
+                    showView("family");makeCertificate()}},
+                 {label:"تابع يا بطل ⭐"}]});
       renderMap();renderSurahGrid();refreshStars();renderHome();
       $("#quizCertWa").addEventListener("click",()=>sendSurahCertWhatsApp(s));
       $("#quizCert").addEventListener("click",()=>{
@@ -2197,8 +2601,15 @@ function surahGameDone(box,s,stars,msg,label,gameId){
     '<button class="btn" id="sgAgain">🔄 العب من جديد</button>'+
     '<button class="btn ghost" id="sgQuiz">✏️ اختبار الحفظ</button>'+
     '<button class="btn ghost" id="sgNextSurah">السورة التالية ←</button></div></div>';
-  award(Math.max(1,stars),"من لعبة "+label+" في سورة "+s.name);
-  sgSound("win");confetti();syncExport();renderSurahGridOnly(s);
+  award(Math.max(1,stars),"من لعبة "+label+" في سورة "+s.name,{
+    intensity:allDone?"grand":"small",icon:allDone?"🏆":"🎉",
+    title:allDone?("بطل سورة "+s.name+"! 🏆"):("أنهيت لعبة "+label+"!"),
+    detail:allDone?("أنهيت كل ألعاب عمرك في سورة "+s.name+"، أنت بطل السورة 🌟")
+                  :("في سورة "+s.name+" · أنهيت "+arNum(doneCount)+" من "+arNum(set.length)+" ألعاب لعمرك، واصل!"),
+    buttons:[{label:"💬 إرسال شهادتي واتساب",cls:"wa",fn:()=>sendSurahCertWhatsApp(s)},
+             {label:"🔄 العب من جديد",cls:"ghost",fn:()=>startSurahGame(currentSurahGame)},
+             {label:"تابع يا بطل ⭐"}]});
+  syncExport();renderSurahGridOnly(s);
   box.querySelector("#sgCertWa").addEventListener("click",()=>sendSurahCertWhatsApp(s));
   box.querySelector("#sgAgain").addEventListener("click",()=>startSurahGame(currentSurahGame));
   box.querySelector("#sgQuiz").addEventListener("click",()=>{
@@ -2816,7 +3227,14 @@ function shortSurahs(){return AMMA_LIST.filter(s=>s.a&&s.a.length<=11)}
 function gameDone(box,stars,msg){box.innerHTML='<div class="q-box" style="text-align:center">'+
   '<div style="font-size:2.6rem">🎉</div><div class="q-text">'+msg+'</div>'+
   '<button class="btn" onclick="startGame(currentGame)">🔄 العب مرة أخرى</button></div>';
-  sgSound("win");award(stars,"من لعبة "+GAMES.concat(FUN_GAMES).find(g=>g.id===currentGame).nm)}
+  const g=GAMES.concat(FUN_GAMES).find(x=>x.id===currentGame);
+  const draw=msg.indexOf("تعادل")>=0;
+  const co={intensity:stars>=10?"medium":"small",icon:draw?"🤝":(g?g.ic:"🎉"),
+    title:draw?"تعادل جميل! 🤝":(stars>0?"أنهيت اللعبة! 🎉":"محاولة شجاعة! 🌱"),
+    detail:msg,buttons:[{label:"🔄 العب مرة أخرى",cls:"ghost",fn:()=>startGame(currentGame)},
+                        {label:"تابع يا بطل ⭐"}]};
+  if(stars>0)award(stars,"من لعبة "+(g?g.nm:""),co);
+  else celebrate(Object.assign({stars:0},co))}
 function roundsMCQ(box,total,makeQ,starsPer){
   let round=0,score=0;
   const step=()=>{if(round>=total){gameDone(box,score*starsPer,
@@ -3309,7 +3727,7 @@ const GAME_FN={
 };
 
 /* ===== الأم والمعلمة ===== */
-const PLAN_ORDER=[108,110,103,112,106,105,111,113,114,109,107,104,102,101,97,94,95,93,99,100,96,98,92,91,90];
+const PLAN_ORDER=[112,113,114,108,110,103,106,105,111,109,107,104,102,101,97,94,95,93,99,100,96,98,92,91,90];
 function planRows(){return PLAN_ORDER.map((n,i)=>{const s=surahByN(n);
   return {week:i+1,surah:s,
     days:"السبت–الاثنين: استماع وتكرار آية آية · الثلاثاء: لعبة ترتيب الآيات · الأربعاء: اختبار الحفظ · الخميس: مراجعة + شهادة · الجمعة: تسميع على ماما"}})}
@@ -3348,7 +3766,28 @@ function renderTrack(){fillJuzSelects();
    ((e.partialStart||e.partialEnd)?' · في هذا الجزء الآيات '+arNum(e.from)+'–'+arNum(e.to):"")+
    (S.done[s.n]?" · أُضيئت في الرحلة ⭐":"")+')</span></span></label>'}).join("");
   $$("#trackList input").forEach(c=>c.addEventListener("change",()=>{
-    S.track[c.dataset.track]=c.checked;renderTrack();syncExport()}));
+    S.track[c.dataset.track]=c.checked;renderTrack();syncExport();
+    if(c.checked){const sn=surahByN(+c.dataset.track);
+      const allTracked=SURAHS.every(x=>S.track[x.n]);
+      const juzDone=entries.every(e=>S.track[e.s.n]);
+      if(allTracked)celebrate({intensity:"grand",icon:"🌌",
+        title:"أتقنت القرآن كاملاً! 🌌",
+        detail:"سور القرآن الـ١١٤ كلها مُتقنة، ما شاء الله تبارك الله، شهادة إتمام القرآن بانتظارك",
+        stars:0,starRow:5,
+        buttons:[{label:"🎓 شهادة إتمام القرآن",fn:()=>{
+                    $("#certName").value=S.name||$("#certName").value;
+                    $("#certType").value="quran";showView("family");makeCertificate()}},
+                 {label:"تابع يا بطل ⭐",cls:"ghost"}]});
+      else if(juzDone)celebrate({intensity:"grand",icon:"👑",
+        title:"أتقنت سور "+juzLabel(j)+"! 👑",
+        detail:"كل سور هذا الجزء مُتقنة ومُسجّلة عند الأم والمعلمة، بارك الله فيك",
+        stars:0,starRow:5,
+        buttons:[{label:"🎓 شهادة إتمام الجزء",fn:()=>{
+                    $("#certName").value=S.name||$("#certName").value;
+                    $("#certType").value="juz";$("#certJuz").value=String(j);
+                    showView("family");makeCertificate()}},
+                 {label:"تابع يا بطل ⭐",cls:"ghost"}]});
+      else toast("أتقن سورة "+(sn?sn.name:"")+" ⭐ ما شاء الله")}}));
   const doneJuz=entries.filter(e=>S.track[e.s.n]).length;
   const doneAll=SURAHS.filter(s=>S.track[s.n]).length;
   $("#trackCount").textContent="أتقن "+arNum(doneJuz)+" من "+arNum(entries.length)+" سورة في "+juzLabel(j)+
@@ -3359,7 +3798,7 @@ $("#trackJuz").addEventListener("change",renderTrack);
 /* تقرير المعلمة */
 function fillSurahSelects(){const opts=SURAHS.map(s=>'<option value="'+s.n+'">'+arNum(s.n)+'. سورة '+s.name+' ('+arNum(surahCount(s))+' آيات)</option>').join("");
   $("#repSurah").innerHTML=opts;$("#certSurah").innerHTML=opts;
-  $("#repSurah").value="112";$("#certSurah").value="112";fillJuzSelects()}
+  syncSurahDefaults();fillJuzSelects()}
 function reportText(){const name=S.name||"بطلنا الصغير";
   const s=surahByN(+$("#repSurah").value),level=$("#repLevel").value;
   const lit=Object.keys(S.done).length;
@@ -3388,7 +3827,10 @@ $("#repWa").addEventListener("click",()=>{
   const url=phone.length>=9?"https://wa.me/"+phone+"?text="+text
                            :"https://wa.me/?text="+text;
   window.open(url,"_blank","noopener");
-  toast("فُتح واتساب والتقرير جاهز، اضغطي إرسال 💬")});
+  toast("فُتح واتساب والتقرير جاهز، اضغطي إرسال 💬");
+  celebrate({intensity:"small",icon:"📝",title:"تقرير الحصة في طريقه! 💬",
+    detail:"فُتح واتساب وتقرير "+(S.name||"بطلنا")+" جاهز، اضغطي إرسال ليصل إلى الأم",
+    stars:0})});
 $("#repShareImage").addEventListener("click",async()=>{
   const c=textCardImage("📝 تقرير الحصة",$("#repText").value.split("\n"),"تقرير");
   try{const blob=await new Promise(r=>c.toBlob(r,"image/png"));
@@ -3509,11 +3951,19 @@ function makeCertificate(opts){const info=certInfo(),name=info.name,s=info.s;
   c.className="cert";
   $("#certArea").innerHTML="";$("#certArea").appendChild(c);
   $("#certActions").hidden=false;
-  if(!(opts&&opts.quiet)){
+  if(opts&&opts.celebrate){
     $("#certArea").scrollIntoView({behavior:"smooth",block:"center"});
-    confetti();toast("شهادة "+name+" جاهزة 🎓")}
+    celebrate({intensity:"medium",icon:"🎓",title:"شهادتك جاهزة يا بطل! 🎓",
+      detail:info.title+" باسم "+name+"، حمّلها أو أرسلها واتساب لتفرح ماما والمعلمة",
+      stars:0,starRow:info.stars,starRowTotal:5,
+      buttons:[{label:"⬇️ تحميل الشهادة",fn:()=>$("#certDownload").click()},
+               {label:"💬 إرسال واتساب",cls:"wa",fn:()=>$("#certShare").click()},
+               {label:"تابع يا بطل ⭐",cls:"ghost"}]})}
+  else if(!(opts&&opts.quiet)){
+    $("#certArea").scrollIntoView({behavior:"smooth",block:"center"});
+    toast("شهادة "+name+" جاهزة 🎓")}
 }
-$("#makeCert").addEventListener("click",makeCertificate);
+$("#makeCert").addEventListener("click",()=>makeCertificate({celebrate:true}));
 $("#certType").addEventListener("change",e=>{
   $("#certSurah").disabled=(e.target.value==="juz"||e.target.value==="quran"||e.target.value==="stars");
   $("#certJuz").disabled=(e.target.value!=="juz");
@@ -3557,7 +4007,9 @@ $$("#dhikrSeg button").forEach(b=>b.addEventListener("click",()=>{
   $("#dhikrCount").textContent="٠"}));
 $("#dhikrTap").addEventListener("click",()=>{dhikr++;
   $("#dhikrCount").textContent=arNum(dhikr);
-  if(dhikr%33===0)award(1,"من سبحة النجوم 📿")});
+  if(dhikr%33===0)award(1,"من سبحة النجوم 📿",{intensity:"small",icon:"📿",
+    title:"أكملت "+arNum(dhikr)+" تسبيحة!",
+    detail:"سبحة النجوم تلمع بذكر الله، تقبّل الله منك يا بطل"})});
 $("#dhikrReset").addEventListener("click",()=>{dhikr=0;$("#dhikrCount").textContent="٠"});
 const RAMADAN_TASKS=["سورة قصيرة جديدة","١٠٠ تسبيحة","صدقة أو هدية","مساعدة ماما في الإفطار","دعاء لشخص تحبه","لعبة قرآنية","مراجعة سورة محفوظة"];
 function renderRamadan(){$("#ramadanDays").innerHTML=
@@ -3565,7 +4017,15 @@ function renderRamadan(){$("#ramadanDays").innerHTML=
   return '<label class="check-item'+(S.ramadan[i]?" done":"")+'"><input type="checkbox" data-day="'+i+'"'+(S.ramadan[i]?" checked":"")+'>'+
    '<span>اليوم '+arNum(i+1)+' من رمضان: '+task+'</span></label>'}).join("");
  $$("#ramadanDays input").forEach(c=>c.addEventListener("change",()=>{
-   S.ramadan[c.dataset.day]=c.checked;renderRamadan();syncExport()}));
+   S.ramadan[c.dataset.day]=c.checked;renderRamadan();syncExport();
+   if(c.checked){const day=+c.dataset.day;
+     const done=Object.values(S.ramadan).filter(Boolean).length;
+     if(done>=30)celebrate({intensity:"grand",icon:"🌙",title:"أكملت تحدي رمضان كاملاً! 🌙",
+       detail:"أنجزت أيام رمضان الثلاثين كلها، تقبّل الله منك يا بطل",stars:0,starRow:5});
+     else celebrate({intensity:"small",icon:"🌙",
+       title:"أنجزت اليوم "+arNum(day+1)+" من رمضان!",
+       detail:RAMADAN_TASKS[day%RAMADAN_TASKS.length]+" · أنجزت "+arNum(done)+" من ٣٠ يوماً، واصل يا بطل",
+       stars:0})}}));
  const done=Object.values(S.ramadan).filter(Boolean).length;
  $("#ramadanCount").textContent="أنجزت "+arNum(done)+" من ٣٠ يوماً 🌙";
 }
@@ -3576,13 +4036,18 @@ const normPin=t=>String(t||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".inde
 const kidKey=name=>name.trim().replace(/\s+/g," ");
 function snapshotState(){return JSON.parse(JSON.stringify({name:S.name,pin:S.pin,age:S.age,gameLevel:S.gameLevel,surahGames:S.surahGames,
   stars:S.stars,done:S.done,track:S.track,ramadan:S.ramadan,stats:S.stats,
-  reciter:S.reciter,review:S.review,lastSurah:S.lastSurah,juz:currentJuz}))}
+  reciter:S.reciter,review:S.review,lastSurah:S.lastSurah,lastOpenedSurah:S.lastSurah,pinnedSurah:S.pinnedSurah,startJuz:S.startJuz,juz:currentJuz,muted:!!S.muted}))}
 function saveActiveKid(){if(!entered||!S.name)return;
   sessionKids[kidKey(S.name)]={name:S.name,pin:S.pin,data:snapshotState()};
   let p=profiles.find(x=>x.name===S.name);
   if(!p){p={name:S.name};profiles.push(p)}
   p.stars=S.stars;p.lit=Object.keys(S.done).length}
 function refreshProfileUI(){ensureReviewEntries();fillReciters();
+  S.lastSurah=lastOpenedSurah()?S.lastSurah:(surahByN(S.lastOpenedSurah)?S.lastOpenedSurah:0);
+  if(!surahByN(S.pinnedSurah))S.pinnedSurah=0;
+  if(!(S.startJuz>=1&&S.startJuz<=30))S.startJuz=pinnedSurahObj()?ajzaForSurah(S.pinnedSurah)[0]:30;
+  const cont0=continueSurah();if(cont0)currentSurah=cont0.n;
+  syncSurahDefaults();syncStartPickers();updatePinBtn();
   $("#childName").value=S.name||"";$("#childPin").value=S.pin||"";
   $("#certName").value=S.name||"";
   if(S.name)$("#wsName").value=S.name;
@@ -3606,11 +4071,12 @@ function renderKnownKids(){const box=$("#knownKids");if(!box)return;
     kids.map(k=>'<button type="button" class="kid-chip" data-kid="'+escapeHtml(k.name)+'">⭐ '+escapeHtml(k.name)+'</button>').join(""):"";
   box.querySelectorAll("[data-kid]").forEach(b=>b.addEventListener("click",()=>{
     $("#homeName").value=b.dataset.kid;$("#homePin").value="";
+    $("#homeName").dispatchEvent(new Event("input"));
     setLoginMsg("أهلاً "+b.dataset.kid+"! اكتب رقمك السرّي ثم اضغط «أهلاً» 🔢","");
     $("#homePin").focus()}))}
 function setLoginMsg(txt,cls){const m=$("#homeLoginMsg");m.textContent=txt;m.className="login-msg "+(cls||"")}
 /* يُرجع {ok,msg,isNew} — يفتح تقدّم الطفل أو ينشئه، ويتحقق من الرقم السرّي */
-function enterProfile(rawName,rawPin){
+function enterProfile(rawName,rawPin,choice){
   const name=kidKey(rawName||""),pin=normPin(rawPin);
   if(!name)return{ok:false,msg:"اكتب اسمك أولاً يا بطل ✏️",focus:"#homeName"};
   if(!/^\d{4}$/.test(pin))return{ok:false,msg:"رقمك السرّي ٤ أرقام بالضبط 🔢 اختر أربعة أرقام تتذكّرها",focus:"#homePin"};
@@ -3621,26 +4087,46 @@ function enterProfile(rawName,rawPin){
   const isNew=!known;
   if(known){ /* طفل معروف: نعيد تقدّمه كما تركه */
     S=Object.assign({name:"",pin:"",age:2,gameLevel:2,surahGames:{},stars:0,done:{},track:{},ramadan:{},
-      stats:{games:{},surahs:{}},reciter:"ar.minshawi",review:{},lastSurah:0,juz:30},
+      stats:{games:{},surahs:{}},reciter:"ar.minshawi",review:{},lastSurah:0,pinnedSurah:0,startJuz:30,juz:30},
       JSON.parse(JSON.stringify(known.data)));
     S.name=name;S.pin=pin;
   }else if(!entered&&!S.name&&(S.stars>0||Object.keys(S.done).length)){
     /* لعب قبل أن يسجّل اسمه: نجومه تبقى له ولا تضيع */
     S.name=name;S.pin=pin;
-  }else{ /* طفل جديد يبدأ رحلته */
-    const keepReciter=S.reciter;
+  }else{ /* طفل جديد يبدأ رحلته، وتبقى آخر سورة فتحها قبل تسجيل اسمه */
+    const keepReciter=S.reciter,keepLast=lastOpenedSurah()?S.lastSurah:0;
+    const keepPin=pinnedSurahObj()?S.pinnedSurah:0,keepStartJuz=S.startJuz;
     S={name:name,pin:pin,age:2,gameLevel:2,surahGames:{},stars:0,done:{},track:{},ramadan:{},
       stats:{games:{},surahs:{}},reciter:keepReciter||"ar.minshawi",
-      review:{},lastSurah:0,juz:30};
+      review:{},lastSurah:keepLast,pinnedSurah:keepPin,startJuz:keepStartJuz||30,juz:30};
   }
-  currentJuz=(S.juz>=1&&S.juz<=30)?S.juz:30;
+  /* سورة البداية المختارة عند الاسم تُثبَّت 📌: للطفل الجديد دائماً، وللمعروف إذا غيّرها بنفسه
+     أو لم تكن له سورة مثبّتة ولا آخر سورة مفتوحة؛ وإلا تبقى مثبّتته كما تركها. */
+  if(choice&&surahByN(choice.surah)&&(choice.touched||!(pinnedSurahObj()||lastOpenedSurah()))){
+    S.pinnedSurah=choice.surah;
+    S.startJuz=(choice.juz>=1&&choice.juz<=30&&ajzaForSurah(choice.surah).includes(choice.juz))?
+      choice.juz:ajzaForSurah(choice.surah)[0];
+    S.juz=S.startJuz}
+  currentJuz=pinnedSurahObj()?S.startJuz:((S.juz>=1&&S.juz<=30)?S.juz:30);
   if(!RECITERS.find(r=>r.id===S.reciter))S.reciter="ar.minshawi";
   entered=true;saveActiveKid();refreshProfileUI();updateHomeGate();
   return{ok:true,isNew:isNew,
     msg:isNew?"أهلاً "+name+"! 🌟 بدأت رحلتك، احفظ رقمك السرّي جيداً"
              :"أهلاً بعودتك يا "+name+"! 🌟 هذا تقدّمك، واصل الحفظ من حيث توقفت"}}
+let homeStartTouched=false,profStartTouched=false;
+$("#homeStartJuz").addEventListener("change",e=>{homeStartTouched=true;
+  fillStartSurahs("#homeStartSurah",+e.target.value,0)});
+$("#homeStartSurah").addEventListener("change",()=>{homeStartTouched=true});
+/* طفل معروف كتب اسمه: نعرض سورته المثبّتة في المنتقي فلا تتغيّر إلا إذا غيّرها بنفسه */
+$("#homeName").addEventListener("input",e=>{const k=sessionKids[kidKey(e.target.value)];
+  if(k&&k.data&&(k.data.pinnedSurah||k.data.lastSurah)){
+    const n=k.data.pinnedSurah||k.data.lastSurah;
+    const j=(k.data.startJuz>=1&&ajzaForSurah(n).includes(k.data.startJuz))?
+      k.data.startJuz:ajzaForSurah(n)[0];
+    fillStartPicker("#homeStartJuz","#homeStartSurah",j,n);homeStartTouched=false}});
 $("#welcomeForm").addEventListener("submit",e=>{e.preventDefault();
-  const r=enterProfile($("#homeName").value,$("#homePin").value);
+  const r=enterProfile($("#homeName").value,$("#homePin").value,
+    {juz:+$("#homeStartJuz").value,surah:+$("#homeStartSurah").value,touched:homeStartTouched});
   if(!r.ok){setLoginMsg(r.msg,"err");
     if(r.wrongPin){const c=$("#welcomeCard");c.classList.remove("shake");
       void c.offsetWidth;c.classList.add("shake");
@@ -3648,6 +4134,7 @@ $("#welcomeForm").addEventListener("submit",e=>{e.preventDefault();
     else if(r.focus)$(r.focus).focus();
     return}
   setLoginMsg("","");
+  homeStartTouched=false;profStartTouched=false;
   $("#homePin").value="";
   toast(r.msg);confetti();
   window.scrollTo({top:0,behavior:"instant"})});
@@ -3655,11 +4142,12 @@ $("#homePin").addEventListener("input",e=>{e.target.value=normPin(e.target.value
 $("#switchChild").addEventListener("click",()=>{
   saveActiveKid();entered=false;updateHomeGate();
   $("#homeName").value="";$("#homePin").value="";
+  homeStartTouched=false;fillStartPicker("#homeStartJuz","#homeStartSurah",30,0);
   setLoginMsg("من البطل التالي؟ اكتب اسمه ورقمه السرّي 👋","");
   window.scrollTo({top:0,behavior:"instant"});
   setTimeout(()=>$("#homeName").focus(),60)});
 $("#cancelSwitch").addEventListener("click",()=>{
-  entered=true;updateHomeGate();renderHome();
+  entered=true;updateHomeGate();syncStartPickers();renderHome();
   toast("أهلاً بعودتك يا "+S.name+"! 🌟")});
 
 /* ===== الرئيسية: ترحيب وبلاطات ومتابعة ===== */
@@ -3685,13 +4173,27 @@ function renderHome(){
   $("#ringCap").textContent=arNum(lit)+" من "+arNum(total)+" سورة";
   $("#ringFill").style.strokeDashoffset=String(339.3*(1-lit/total));
   $("#avatarBtn").textContent=S.name?S.name.trim().charAt(0):"🌙";
-  const cont=(S.lastSurah&&surahByN(S.lastSurah))?surahByN(S.lastSurah):nextSurahToLearn();
+  const pin=pinnedSurahObj(),cont=pin||lastOpenedSurah();
   const nxt=nextSurahToLearn();
-  $("#continueIc").textContent=iconFor(cont.n);
-  $("#continueTitle").textContent=S.lastSurah?"مواصلة الحفظ: سورة "+cont.name:"ابدأ الحفظ: سورة "+cont.name;
-  $("#continueDesc").textContent=topicFor(cont.n)+" · "+arNum(surahCount(cont))+" آيات · "+ajzaForSurah(cont.n).map(juzLabel).join(" و")+
-    (S.done[cont.n]?" · أضأت نجمتها ⭐ راجعها أو تابع لسورة "+nxt.name:" · استمع وكرّر ثم اجتز الاختبار لتضيء نجمتها");
-  $("#continueBtn").onclick=()=>openSurah(cont.n);
+  $("#greetSub").textContent=cont?
+    "استمع وكرّر والعب، وأضئ نجمة كل سورة تحفظها ⭐ سورتك "+(pin?"المثبّتة 📌":"الحالية")+": سورة "+cont.name+" — "+ajzaForSurah(cont.n).map(juzLabel).join(" و"):
+    "استمع وكرّر والعب، وأضئ نجمة كل سورة تحفظها ⭐ اختر من أين تبدأ وسنثبّتها لك 📌";
+  if(cont){
+    $("#continueIc").textContent=iconFor(cont.n);
+    $("#continueTitle").textContent="مواصلة الحفظ: سورة "+cont.name;
+    $("#continueBtn").textContent="▶️ مواصلة الحفظ";
+    $("#continueDesc").textContent=topicFor(cont.n)+" · "+arNum(surahCount(cont))+" آيات · "+ajzaForSurah(cont.n).map(juzLabel).join(" و")+
+      (pin?" · 📌 مثبّتة لك هنا كل مرة تفتح التطبيق":
+           " · آخر سورة فتحتها، ثبّتها بزر 📌 داخل صفحتها لتبقى هنا دائماً")+
+      (S.done[cont.n]?" · أضأت نجمتها ⭐ راجعها أو ثبّت سورة "+nxt.name+" لتتابع":" · استمع وكرّر ثم اجتز الاختبار لتضيء نجمتها");
+    $("#continueBtn").onclick=()=>openSurah(cont.n);
+  }else{
+    $("#continueIc").textContent="📌";
+    $("#continueTitle").textContent="من أين نبدأ الحفظ؟";
+    $("#continueBtn").textContent="📌 اختر سورة البداية";
+    $("#continueDesc").textContent="اختر الجزء والسورة التي تحفظها الآن، وسنثبّتها لك في هذه البطاقة فتظهر كل مرة تفتح التطبيق 📌";
+    $("#continueBtn").onclick=()=>goTo("progress","#profileCard");
+  }
   const due=dueReviews().length;
   $("#tileReviewDs").textContent=due?arNum(due)+" سورة مستحقة اليوم":"ثبّت ما حفظته";
   const dot=$("#reviewDot");dot.textContent=arNum(due);dot.classList.toggle("show",due>0);
@@ -3701,7 +4203,7 @@ $("#homeReview").addEventListener("click",goReview);
 $("#homeMap").addEventListener("click",()=>goTo("surahs","#mapCard"));
 $("#homeSurahGames").addEventListener("click",()=>{
   pendingGamesScroll=true;
-  openSurah((S.lastSurah&&surahByN(S.lastSurah))?S.lastSurah:nextSurahToLearn().n)});
+  const c=continueSurah();openSurah(c?c.n:nextSurahToLearn().n)});
 $("#homeGames").addEventListener("click",()=>showView("games"));
 $("#homeStars").addEventListener("click",()=>goTo("progress","#medalsCard"));
 $("#homeCerts").addEventListener("click",()=>goTo("family","#certCard"));
@@ -3712,6 +4214,163 @@ $("#homeTrack").addEventListener("click",()=>goTo("family","#trackCard"));
 $("#homeReport").addEventListener("click",()=>goTo("family","#reportCard"));
 $("#homeWorksheets").addEventListener("click",()=>showView("worksheets"));
 $("#homeRamadan").addEventListener("click",()=>showView("ramadan"));
+
+/* ===== صفحة الاحتفالات: معرض الإنجازات واحتفال عند الطلب ===== */
+function renderCelebrations(){
+  const litNums=Object.keys(S.done).map(Number).sort((a,b)=>a-b);
+  const earnedMedals=MEDALS.filter(m=>S.stars>=m[0]);
+  $("#celebHeroSub").textContent=S.name?
+    ("هنا تجتمع كل إنجازاتك يا "+S.name+"! اضغط «احتفل الآن» وارفع رأسك فخراً 🌟"):
+    "هنا تجتمع كل إنجازاتك يا بطل! اضغط «احتفل الآن» وارفع رأسك فخراً 🌟";
+  $("#csStars").textContent=arNum(S.stars);
+  $("#csLit").textContent=arNum(litNums.length);
+  $("#csMedals").textContent=arNum(earnedMedals.length)+" من "+arNum(MEDALS.length);
+  $("#csAjza").textContent=arNum(completedAjza())+" من ٣٠";
+  const next=MEDALS.find(m=>S.stars<m[0]);
+  $("#celebNextMedal").textContent=next?
+    ("ميداليتك التالية "+next[1]+" «"+next[2]+"» عند "+arNum(next[0])+" نجمة — بقي لك "+arNum(next[0]-S.stars)+" نجمة فقط!"):
+    "جمعت كل الميداليات! أنت ملك/ملكة الحفظ 👑";
+  $("#celebMedals").innerHTML=MEDALS.map(m=>
+    '<div class="medal'+(S.stars>=m[0]?" on":"")+'"><div class="ic">'+m[1]+'</div><b>'+m[2]+'</b><div class="muted small">'+
+    (S.stars>=m[0]?"فتحتها 🎉":arNum(m[0])+" نجمة")+'</div></div>').join("");
+  $("#celebLitList").innerHTML=litNums.length?
+    '<div class="lit-chips">'+litNums.map(n=>{const s=surahByN(n);
+      return '<span class="lit-chip">⭐ سورة '+escapeHtml(s?s.name:arNum(n))+" "+"⭐".repeat(S.done[n]||1)+"</span>"}).join("")+"</div>":
+    '<p class="muted">لم تُضئ سورة بعد 🌱 اختر سورة قصيرة من جزء عمّ، استمع وكرّر واجتز اختبارها، فتظهر هنا مضيئة بالذهبي ونحتفل بك احتفالاً كبيراً 🎉</p>';
+}
+/* ===== الاحتفال اليدوي كما في النسخة القديمة وأجمل: الاحتفال نفسه يملأ الشاشة
+   فوق الصفحة الشفافة، بلا بطاقة ولا رسالة ولا أزرار. نمط مختلف كل ضغطة:
+   ألعاب نارية، قصاصات، نجوم، نافورة، بالونات، قوس قزح. يختفي وحده بعد ثوانٍ،
+   والضغط في أي مكان ينهيه. ===== */
+const PARTY_STYLES=["fireworks","confetti","stars","fountain","balloons","rainbow"];
+let partyIdx=Math.floor(Math.random()*PARTY_STYLES.length),
+    partyOn=false,partyRaf=0,partyCleanup=0;
+function stopParty(){const cv=$("#partyCanvas");
+  cancelAnimationFrame(partyRaf);clearTimeout(partyCleanup);
+  partyOn=false;cv.classList.remove("on","fade");cv.hidden=true;
+  const x=cv.getContext("2d");x&&x.clearRect(0,0,cv.width,cv.height)}
+function manualCelebration(){
+  if(partyOn)stopParty();
+  const style=PARTY_STYLES[partyIdx++%PARTY_STYLES.length];
+  const cv=$("#partyCanvas"),x=cv.getContext("2d");
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const W=window.innerWidth,H=window.innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  cv.hidden=false;partyOn=true;
+  requestAnimationFrame(()=>cv.classList.add("on"));
+  celebSound("small"); /* صوت لطيف، يحترم زر الكتم */
+  const reduced=celebReduced();
+  const cols=CELEB_COLORS.concat(["#ffffff","#fda4af","#86efac"]);
+  const pick=()=>cols[Math.floor(Math.random()*cols.length)];
+  let parts=[],lastSpawn=0,burstAt=0,ringAt=0;
+  const spark=(px,py,vx,vy,c,r,decay,grav)=>parts.push({k:"s",x:px,y:py,vx:vx,vy:vy,
+    c:c||pick(),r:r||(1.4+Math.random()*2.4),life:1,decay:decay||(.008+Math.random()*.012),
+    grav:grav==null?.045:grav});
+  const burst=(cx,cy)=>{const c=pick(),n=reduced?26:64+Math.floor(Math.random()*36);
+    for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=1.4+Math.random()*5.2;
+      spark(cx,cy,Math.cos(a)*sp,Math.sin(a)*sp-1.2,
+        Math.random()<.3?"#fff3c4":c)}
+    parts.push({k:"ring",x:cx,y:cy,r:6,vr:3.4,life:1,decay:.03,c:c,w:3})};
+  const spawnConfetti=n=>{for(let i=0;i<n;i++)parts.push({k:"c",
+    x:Math.random()*W,y:-24-Math.random()*H*.25,vx:(Math.random()-.5)*1.6,
+    vy:1.8+Math.random()*2.6,w:7+Math.random()*7,h:11+Math.random()*10,
+    rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.22,c:pick(),
+    phase:Math.random()*Math.PI*2,life:1,decay:0})};
+  const spawnStar=n=>{for(let i=0;i<n;i++)parts.push({k:"star",
+    x:Math.random()*W,y:-30-Math.random()*H*.3,vx:(Math.random()-.5)*.9,
+    vy:.9+Math.random()*1.9,r:9+Math.random()*17,rot:Math.random()*Math.PI,
+    vr:(Math.random()-.5)*.05,c:Math.random()<.6?"#ffd75e":pick(),
+    phase:Math.random()*Math.PI*2,life:1,decay:0})};
+  const spawnBalloon=n=>{for(let i=0;i<n;i++)parts.push({k:"b",
+    x:W*(.06+Math.random()*.88),y:H+70+Math.random()*H*.3,
+    vy:-(1.5+Math.random()*1.7),r:24+Math.random()*22,c:pick(),
+    phase:Math.random()*Math.PI*2,life:1,decay:0})};
+  const fountain=n=>{[.12,.5,.88].forEach(fx=>{for(let i=0;i<n;i++){
+    const a=-Math.PI/2+(fx-.5)*.9+(Math.random()-.5)*.55,sp=7+Math.random()*6;
+    spark(W*fx,H+6,Math.cos(a)*sp,Math.sin(a)*sp,pick(),
+      1.6+Math.random()*2.6,.006+Math.random()*.008,.16)}})};
+  const rainbow=()=>{parts.push({k:"bow",x:W/2,y:H*.96,r:20,vr:4.6,
+      life:1,decay:.0075});
+    for(let i=0;i<36;i++){const a=Math.PI+Math.random()*Math.PI;
+      spark(W/2,H*.96,Math.cos(a)*(2+Math.random()*4.5),
+        Math.sin(a)*(2+Math.random()*4.5),pick(),1.5+Math.random()*2.4,.01,.02)}};
+  /* بذرة أولى فورية حتى يبدأ الاحتفال من أول لحظة */
+  if(style==="fireworks"){burst(W*.3,H*.32);burst(W*.72,H*.24)}
+  else if(style==="confetti")spawnConfetti(reduced?40:130);
+  else if(style==="stars")spawnStar(reduced?22:56);
+  else if(style==="fountain")fountain(reduced?8:20);
+  else if(style==="balloons")spawnBalloon(reduced?7:18);
+  else rainbow();
+  const t0=performance.now(),spawnUntil=reduced?900:3000,endAt=reduced?2200:4600;
+  let fading=false;
+  const drawStar=p=>{x.save();x.translate(p.x,p.y);x.rotate(p.rot);
+    x.globalAlpha=.55+.45*Math.sin(p.phase);x.fillStyle=p.c;
+    x.shadowColor=p.c;x.shadowBlur=16;x.beginPath();
+    for(let i=0;i<10;i++){const rr=i%2?p.r*.45:p.r,a=i*Math.PI/5-Math.PI/2;
+      x[i?"lineTo":"moveTo"](Math.cos(a)*rr,Math.sin(a)*rr)}
+    x.closePath();x.fill();x.restore()};
+  const drawBalloon=p=>{x.save();x.translate(p.x,p.y);
+    x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.6;x.beginPath();
+    x.moveTo(0,p.r*1.18);x.quadraticCurveTo(7,p.r*1.55,-4,p.r*2.05);x.stroke();
+    x.fillStyle=p.c;x.beginPath();
+    x.ellipse(0,0,p.r*.82,p.r,0,0,7);x.fill();
+    x.beginPath();x.moveTo(-6,p.r*.98);x.lineTo(6,p.r*.98);
+    x.lineTo(0,p.r*1.22);x.closePath();x.fill();
+    x.globalAlpha=.5;x.fillStyle="#fff";x.beginPath();
+    x.ellipse(-p.r*.3,-p.r*.38,p.r*.2,p.r*.34,-.5,0,7);x.fill();x.restore()};
+  const tick=now=>{if(!partyOn)return;
+    const el=now-t0;
+    if(el<spawnUntil&&now-lastSpawn>90){lastSpawn=now;
+      if(style==="confetti")spawnConfetti(9);
+      else if(style==="stars")spawnStar(4);
+      else if(style==="fountain")fountain(7);
+      else if(style==="balloons"&&Math.random()<.5)spawnBalloon(1)}
+    if(style==="fireworks"&&el<spawnUntil&&now>burstAt){burstAt=now+420;
+      burst(W*(.1+Math.random()*.8),H*(.1+Math.random()*.45))}
+    if(style==="rainbow"&&el<spawnUntil&&now>ringAt){ringAt=now+780;rainbow()}
+    const trail=(style==="fireworks"||style==="fountain"||style==="rainbow");
+    if(trail){x.globalCompositeOperation="destination-out";
+      x.fillStyle="rgba(0,0,0,.17)";x.fillRect(0,0,W,H);
+      x.globalCompositeOperation="lighter"}
+    else{x.globalCompositeOperation="source-over";x.clearRect(0,0,W,H)}
+    parts=parts.filter(p=>p.life>0&&p.y<H+130&&p.y>-H*.6);
+    parts.forEach(p=>{
+      if(p.k==="s"){p.x+=p.vx;p.y+=p.vy;p.vy+=p.grav;p.vx*=.986;p.life-=p.decay;
+        x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.c;
+        x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+      else if(p.k==="ring"){p.r+=p.vr;p.life-=p.decay;
+        x.globalAlpha=Math.max(0,p.life)*.8;x.strokeStyle=p.c;x.lineWidth=p.w;
+        x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.stroke()}
+      else if(p.k==="bow"){p.r+=p.vr;p.life-=p.decay;
+        ["#ff6b81","#ffb52e","#ffd75e","#4ade80","#38bdf8","#a78bfa"]
+        .forEach((c,i)=>{x.globalAlpha=Math.max(0,p.life)*.85;
+          x.strokeStyle=c;x.lineWidth=13;x.beginPath();
+          x.arc(p.x,p.y,p.r+i*14,Math.PI,2*Math.PI);x.stroke()})}
+      else if(p.k==="c"){p.phase+=.06;p.x+=p.vx+Math.sin(p.phase)*1.7;
+        p.y+=p.vy;p.rot+=p.vr;
+        x.save();x.translate(p.x,p.y);x.rotate(p.rot);
+        x.globalAlpha=.95;x.fillStyle=p.c;
+        x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.sin(p.phase))+.6);
+        x.restore()}
+      else if(p.k==="star"){p.phase+=.09;p.x+=p.vx+Math.sin(p.phase)*.8;
+        p.y+=p.vy;p.rot+=p.vr;drawStar(p)}
+      else if(p.k==="b"){p.phase+=.045;p.x+=Math.sin(p.phase)*1.5;
+        p.y+=p.vy;drawBalloon(p)}});
+    x.globalAlpha=1;x.globalCompositeOperation="source-over";
+    if(el>spawnUntil&&!fading){fading=true;cv.classList.add("fade")}
+    if(el<endAt)partyRaf=requestAnimationFrame(tick);
+    else stopParty()};
+  partyRaf=requestAnimationFrame(tick);
+  partyCleanup=setTimeout(stopParty,endAt+400);
+}
+$("#partyCanvas").addEventListener("click",stopParty);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&partyOn)stopParty()});
+function celebrateNow(){manualCelebration()}
+$("#homeCeleb").addEventListener("click",()=>showView("celebrations"));
+$("#celebNowBtn").addEventListener("click",celebrateNow);
+/* كبستا الاحتفال الأصليتان من النسخة القديمة: تُطلقان الاحتفال نفسه ملء الشاشة */
+$("#fireworksFab").addEventListener("click",celebrateNow);
+$("#surahCelebrateBtn").addEventListener("click",celebrateNow);
 
 /* ===== المراجعة الذكية ===== */
 const REVIEW_STEPS=[1,3,7,14,30], DAY=86400000;
@@ -3767,7 +4426,10 @@ async function startReview(n){const s=surahByN(n),box=$("#reviewQuiz");
       inner.innerHTML='<div class="q-box" style="text-align:center"><div style="font-size:2.4rem">🌟</div>'+
         '<div class="q-text">ثبّتَّ سورة '+s.name+' في قلبك! مراجعتها القادمة بعد '+
         arNum(REVIEW_STEPS[entry.stage])+' أيام ('+fmtDate(entry.due)+')</div></div>';
-      award(3,"من مراجعة سورة "+s.name);
+      award(3,"من مراجعة سورة "+s.name,{intensity:"medium",icon:"🌟",
+        title:"ثبّتَّ سورة "+s.name+" في قلبك!",
+        detail:"أنهيت المراجعة الذكية، ومراجعتها القادمة بعد "+
+          arNum(REVIEW_STEPS[entry.stage])+" أيام ("+fmtDate(entry.due)+")"});
       renderReview();renderHome();syncExport();
     })});
 }
@@ -3775,7 +4437,7 @@ async function startReview(n){const s=surahByN(n),box=$("#reviewQuiz");
 /* ===== رمز التقدّم ولوحة الأبطال والإحصائيات ===== */
 function encodeProgress(){const payload=JSON.stringify({v:1,name:S.name,pin:S.pin,age:S.age,gameLevel:S.gameLevel,surahGames:S.surahGames,
   stars:S.stars,done:S.done,track:S.track,ramadan:S.ramadan,stats:S.stats,
-  reciter:S.reciter,review:S.review,lastSurah:S.lastSurah,juz:currentJuz});
+  reciter:S.reciter,review:S.review,lastSurah:S.lastSurah,lastOpenedSurah:S.lastSurah,pinnedSurah:S.pinnedSurah,startJuz:S.startJuz,juz:currentJuz,muted:!!S.muted});
   return "RQ1."+btoa(unescape(encodeURIComponent(payload)))}
 function syncExport(){$("#exportCode").value=encodeProgress();saveActiveKid()}
 $("#copyCode").addEventListener("click",async()=>{syncExport();
@@ -3793,12 +4455,15 @@ $("#doImport").addEventListener("click",()=>{
     const data=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));
     if(data.v!==1)throw 0;
     S=Object.assign({name:"",pin:"",age:2,gameLevel:2,surahGames:{},stars:0,done:{},track:{},ramadan:{},
-      stats:{games:{},surahs:{}},reciter:"ar.minshawi",review:{},lastSurah:0,juz:30},data);
+      stats:{games:{},surahs:{}},reciter:"ar.minshawi",review:{},lastSurah:0,pinnedSurah:0,startJuz:30,juz:30},data);
     currentJuz=(S.juz>=1&&S.juz<=30)?S.juz:30;
     if(!RECITERS.find(r=>r.id===S.reciter))S.reciter="ar.minshawi";
     entered=!!S.name;saveActiveKid();refreshProfileUI();
     $("#importMsg").textContent="✅ عاد تقدّم "+(S.name||"البطل")+" كاملاً: "+arNum(S.stars)+" نجمة و"+arNum(Object.keys(S.done).length)+" سورة مُضاءة";
-    confetti();toast("أهلاً بعودتك يا "+(S.name||"بطل")+"! 🌟");
+    celebrate({intensity:"medium",icon:"🔑",title:"عاد تقدّمك كاملاً! 🌟",
+      detail:"أهلاً بعودتك! "+arNum(S.stars)+" نجمة و"+
+        arNum(Object.keys(S.done).length)+" سورة مُضاءة بانتظارك لتكمل الرحلة",
+      stars:0});
   }catch(e){$("#importMsg").textContent="⚠️ هذا الرمز غير مكتمل، انسخه كاملاً من أوله RQ1 حتى آخره"}});
 function renderLeaderboard(){const rows=profiles.map(p=>({
     name:p.name,stars:p.name===S.name?S.stars:(p.stars||0),
@@ -3949,10 +4614,13 @@ $("#wsDownload").addEventListener("click",async()=>{await renderSheet();
    "<title>ورقة عمل سورة "+s.name+"</title><style>"+cssText+"</style></head><body>"+
    $("#sheetPreview").innerHTML+"</body></html>",
    "ورقة-عمل-سورة-"+s.name+".html","text/html;charset=utf-8");
-  toast("حُمّلت ورقة العمل، افتحيها واطبعيها 🖨️")});
+  toast("حُمّلت ورقة العمل، افتحيها واطبعيها 🖨️");
+  celebrate({intensity:"small",icon:"🖨️",title:"ورقة العمل جاهزة!",
+    detail:"ورقة عمل سورة "+s.name+" حُمّلت للطباعة، حلّها ولوّن نجومك بعد الانتهاء ⭐",
+    stars:0})});
 function fillWorksheets(){$("#wsSurah").innerHTML=SURAHS.map(s=>
   '<option value="'+s.n+'">'+arNum(s.n)+'. سورة '+s.name+' ('+arNum(surahCount(s))+' آيات · '+ajzaForSurah(s.n).map(j=>arNum(j)).join(" و")+')</option>').join("");
-  $("#wsSurah").value="112";renderSheet()}
+  syncSurahDefaults();renderSheet()}
 
 /* ===== التهيئة ===== */
 (function init(){
@@ -3962,7 +4630,7 @@ function fillWorksheets(){$("#wsSurah").innerHTML=SURAHS.map(s=>
     e.style.width=e.style.height=sz+"px";
     e.style.left=Math.random()*100+"%";e.style.top=Math.random()*100+"%";
     e.style.animationDelay=(Math.random()*3)+"s";bg.appendChild(e)}
-  fillSurahSelects();fillJuzSelects();fillReciters();renderMap();renderSurahGrid();renderPlan();renderTrack();
+  fillSurahSelects();fillJuzSelects();fillReciters();syncStartPickers();renderMap();renderSurahGrid();renderPlan();renderTrack();
   renderRamadan();refreshStars();syncExport();renderLeaderboard();renderStats();fillReport();
   renderHome();renderReview();fillWorksheets();
   const m=location.hash.match(/surah-(\d+)/);

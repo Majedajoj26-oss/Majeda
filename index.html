@@ -160,6 +160,27 @@ textarea{min-height:84px;resize:vertical}
 .timer-badge{font-size:1.25rem}
 .cert-cta{background:linear-gradient(160deg,rgba(37,211,102,.22),rgba(255,215,94,.14));
   border:1.5px solid rgba(37,211,102,.65);border-radius:16px;padding:16px;margin-top:14px;text-align:center}
+/* آيات الدرس: تحديد نطاق آيات داخل السورة */
+.lesson-card{background:linear-gradient(160deg,rgba(255,215,94,.16),rgba(94,234,212,.10));
+  border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:16px 0;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lesson-card h2{margin:.1em 0 .35em;color:var(--gold);font-size:1.4rem}
+.lesson-bar{background:linear-gradient(160deg,rgba(255,215,94,.13),rgba(94,234,212,.08));
+  border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;margin:12px 0}
+.lesson-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lesson-head h3{margin:0;color:var(--gold)}
+.lesson-presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lesson-selects{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.lesson-selects label{font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+select.lesson-sel{width:auto;min-width:118px}
+.lesson-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.ayah.in-lesson{border-color:var(--gold);background:rgba(255,215,94,.12);
+  box-shadow:0 0 16px rgba(255,215,94,.28)}
+.ayah.out-lesson{opacity:.52}
+.lesson-tag{display:inline-block;background:rgba(255,215,94,.18);color:var(--gold);
+  border:1px solid var(--line);border-radius:999px;padding:1px 10px;
+  font-size:.82rem;font-weight:800;margin-bottom:6px}
+@media (max-width:560px){select.lesson-sel{min-width:104px}.lesson-selects .btn{flex:1 1 auto}}
 
 .balloon-sky{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:26px 6px 8px}
 .balloon{position:relative;width:128px;height:148px;border:0;color:#fff;font-weight:800;
@@ -572,6 +593,25 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
 @keyframes celebTilePulse{0%,100%{box-shadow:0 14px 34px rgba(255,181,46,.4)}
   50%{box-shadow:0 14px 46px rgba(255,181,46,.8)}}
 @media (prefers-reduced-motion:reduce){.celeb-tile{animation:none}}
+/* كبسة أوراق الطباعة البارزة في أعلى القائمة الرئيسية حتى تُوجد بلا بحث */
+.ws-tile{width:100%;margin-top:14px;padding:22px;min-height:112px;color:#04332b;border:2px solid #a7f3d0;
+  background:linear-gradient(135deg,#ccfbf1,#5eead4 55%,#2dd4bf);
+  box-shadow:0 14px 34px rgba(45,212,191,.4)}
+.ws-tile .mic{width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.55);
+  border-color:rgba(255,255,255,.85);font-size:2.4rem}
+.ws-tile .nm{font-size:1.55rem}
+.ws-tile .ds{color:#065f52;font-weight:700;font-size:1rem}
+.ws-tile .chev{color:#065f52}
+@media (max-width:420px){.ws-tile{padding:16px;min-height:100px}
+  .ws-tile .nm{font-size:1.3rem}.ws-tile .mic{width:56px;height:56px;font-size:2rem}}
+/* مدخل أوراق الطباعة في بطاقة الدخول وقسم الأم والمعلمة وصفحة السورة */
+.welcome-ws{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.3)}
+.welcome-ws p{color:var(--muted);margin:0 0 10px;line-height:1.7}
+.welcome-ws .btn{font-size:1.15rem;padding:14px 34px;min-height:54px;width:min(100%,380px)}
+.ws-family-card{border:2px solid rgba(94,234,212,.55);
+  background:linear-gradient(150deg,rgba(94,234,212,.2),rgba(255,215,94,.1))}
+.ws-family-card .btn{font-size:1.12rem;padding:14px 30px;min-height:54px}
+.btn.ws-surah-btn{font-size:1.05rem;padding:12px 24px;box-shadow:0 8px 20px rgba(45,212,191,.4)}
 .celeb-hero{text-align:center;padding:30px 18px 24px;border:2px solid rgba(255,215,94,.55);
   background:linear-gradient(160deg,rgba(255,181,46,.22),rgba(124,58,237,.25))}
 .celeb-hero .big-ic{font-size:4.2rem;line-height:1.1;filter:drop-shadow(0 0 22px rgba(255,215,94,.8))}
@@ -779,6 +819,10 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
     <div class="switch-row" id="cancelSwitchRow" hidden>
       <button class="switch-btn" id="cancelSwitch" type="button"></button>
     </div>
+    <div class="welcome-ws no-print">
+      <p>للأم والمعلمة: أوراق عمل جاهزة للطباعة لكل سورة — تلوين وتتبّع حروف وتمارين، وتُفتح مباشرة بدون تسجيل دخول 🖨️</p>
+      <button class="btn teal" id="welcomeWorksheets" type="button">🖨️ أوراق عمل للطباعة</button>
+    </div>
   </div>
 
   <div id="homeMain" hidden>
@@ -822,6 +866,8 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
 
   <button class="menu-tile wide celeb-tile no-print" id="homeCeleb"><span class="mic">🎉</span><span class="mtxt"><span class="nm">الاحتفالات 🎉</span><span class="ds">ميدالياتك ونجومك وسورك المُضاءة — واحتفل الآن!</span></span><span class="chev" aria-hidden="true">‹</span></button>
 
+  <button class="menu-tile wide ws-tile no-print" id="homeWorksheetsTop"><span class="mic">🖨️</span><span class="mtxt"><span class="nm">أوراق عمل للطباعة</span><span class="ds">تلوين وتتبّع حروف وإكمال آيات لكل سورة — حمّلها واطبعها 🖨️</span></span><span class="chev" aria-hidden="true">‹</span></button>
+
   <div class="home-group no-print">
     <h2 class="group-head">📖 احفظ</h2>
     <div class="menu-grid">
@@ -852,10 +898,9 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
   <div class="home-group no-print">
     <h2 class="group-head">👩‍🏫 للأم والمعلمة</h2>
     <div class="menu-grid">
-      <button class="menu-tile c2" id="homePlan"><span class="mic">🗓️</span><span class="mtxt"><span class="nm">خطة الحفظ</span><span class="ds">خطة أسبوعية للطباعة</span></span><span class="chev" aria-hidden="true">‹</span></button>
       <button class="menu-tile c6" id="homeTrack"><span class="mic">✅</span><span class="mtxt"><span class="nm">جدول المتابعة</span><span class="ds">علامات إتقان السور</span></span><span class="chev" aria-hidden="true">‹</span></button>
       <button class="menu-tile c4" id="homeReport"><span class="mic">📝</span><span class="mtxt"><span class="nm">تقرير الحصة</span><span class="ds">يُرسل واتساب فوراً</span></span><span class="chev" aria-hidden="true">‹</span></button>
-      <button class="menu-tile c3" id="homeWorksheets"><span class="mic">🖨️</span><span class="mtxt"><span class="nm">أوراق العمل</span><span class="ds">تلوين وتتبّع وتمارين</span></span><span class="chev" aria-hidden="true">‹</span></button>
+      <button class="menu-tile c3" id="homeWorksheets"><span class="mic">🖨️</span><span class="mtxt"><span class="nm">أوراق عمل للطباعة</span><span class="ds">تلوين وتتبّع وتمارين لكل سورة</span></span><span class="chev" aria-hidden="true">‹</span></button>
     </div>
   </div>
 
@@ -912,11 +957,27 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
       <button class="btn ghost small" id="prevSurah">السورة السابقة</button>
       <button class="btn ghost small" id="nextSurah">السورة التالية</button>
       <button class="btn pin-btn" id="pinSurahBtn">📌 ثبّت هذه السورة</button>
+      <button class="btn teal ws-surah-btn" id="surahWorksheetBtn">🖨️ ورقة عمل هذه السورة</button>
       <button class="btn fireworks-inline" id="surahCelebrateBtn">🎆 احتفل الآن</button>
     </div>
     <h2 id="surahTitle" style="text-align:center;font-size:2rem;margin-top:14px"></h2>
     <p style="text-align:center" id="surahMeta"></p>
     <p class="muted" id="surahTopic" style="text-align:center"></p>
+    <div class="lesson-card no-print" id="lessonCard">
+      <div class="lesson-head">
+        <h2>🎯 آيات درسي اليوم</h2>
+        <span class="badge gold" id="lessonBadge" hidden></span>
+      </div>
+      <p class="muted" style="margin:.2em 0">أخذتِ اليوم آيات محددة — مثلاً ٥ آيات فقط؟ حدّديها هنا، فتصبح التلاوة والتفسير والألعاب كلها والاختبار بهذه الآيات وحدها، وتصدر الشهادة وتقرير الأهل بها أيضاً 🎯</p>
+      <div id="lessonControls"></div>
+      <p class="muted small" id="lessonStatus" style="margin-top:10px"></p>
+      <div class="lesson-actions" id="lessonActions" hidden>
+        <button class="btn teal small" id="lessonListen" type="button">▶️ استمع لآيات الدرس</button>
+        <button class="btn small" id="lessonPlayGames" type="button">🎲 العب بآيات الدرس</button>
+        <button class="btn ghost small" id="lessonCert" type="button">🎓 شهادة آيات الدرس</button>
+        <button class="btn ghost small" id="lessonReport" type="button">📝 تقرير الأهل</button>
+      </div>
+    </div>
     <div class="mm-box" id="mindmapBox">
       <h3 class="mm-title">🧠 الخريطة الذهنية لسورة <span id="mmSurahName"></span></h3>
       <p class="muted" style="margin:.2em 0 12px">خريطة للحفظ: كل فرع ملوّن يجمع مجموعة آيات بموضوعها وعباراتها وكلماتها. افتحها على الشاشة كاملة لشرحها وتكبيرها 🗺️</p>
@@ -940,6 +1001,7 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
     <div class="row no-print" style="justify-content:center;margin:12px 0">
       <button class="btn" id="playPage">▶️ استمع لآيات هذه الصفحة</button>
       <button class="btn ghost" id="playAll">▶️ السورة كاملة</button>
+      <button class="btn teal" id="playLesson" hidden>▶️ آيات الدرس فقط</button>
       <button class="btn ghost" id="stopAudio">⏹️ إيقاف</button>
       <label class="f" for="reciterSel" style="margin:0">🎧 القارئ</label>
       <select id="reciterSel" class="reciter-sel" aria-label="اختر القارئ"></select>
@@ -961,6 +1023,14 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
   <div class="card no-print" id="surahGamesCard">
     <h2 id="surahGamesTitle">🎲 ألعاب هذه السورة</h2>
     <p class="muted" id="surahGamesDesc">ألعاب مصنوعة من آيات هذه السورة وكلماتها نفسها، وكل لعبة تمنحك نجوماً ⭐</p>
+    <div class="lesson-bar">
+      <div class="lesson-head">
+        <h3>🎯 ألعاب سورتي بآيات درسي</h3>
+        <span class="badge gold" id="gamesLessonBadge"></span>
+      </div>
+      <p class="muted small" style="margin:.35em 0 0">حدّد آيات اليوم — مثلاً أول ٥ آيات — فتأتي كل أسئلة الألعاب وكلماتها من هذه الآيات فقط، لكل الأعمار.</p>
+      <div id="lessonControlsGames"></div>
+    </div>
     <div class="sg-controls">
       <span class="lbl">🎂 عمري:</span>
       <span class="seg" id="surahAgeSeg" role="group" aria-label="اختر عمرك لألعاب السورة">
@@ -993,8 +1063,8 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
     </div>
   </div>
   <div class="card no-print">
-    <h2>✏️ اختبار الحفظ القصير</h2>
-    <p class="muted">ثلاثة تحديات: ترتيب الآيات، إكمال الآية، ومعنى كلمة أو سؤال عن السورة. النجاح يُضيء نجمة السورة ويمنحك نجوماً وشهادة.</p>
+    <h2>✏️ اختبار الحفظ القصير <span class="badge gold" id="quizLessonBadge" hidden></span></h2>
+    <p class="muted" id="quizDesc">ثلاثة تحديات: ترتيب الآيات، إكمال الآية، ومعنى كلمة أو سؤال عن السورة. النجاح يُضيء نجمة السورة ويمنحك نجوماً وشهادة.</p>
     <button class="btn teal" id="startQuiz">ابدأ الاختبار ⭐</button>
     <div id="quizArea"></div>
   </div>
@@ -1032,6 +1102,22 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
 
 <!-- ===== الأم والمعلمة ===== -->
 <section class="view" id="view-family">
+  <div class="home-group no-print" style="margin-top:0">
+    <h2 class="group-head">👩‍🏫 قائمة الأم والمعلمة</h2>
+    <div class="menu-grid">
+      <button class="menu-tile c2" id="familyPlan"><span class="mic">🗓️</span><span class="mtxt"><span class="nm">خطة الحفظ الأسبوعية</span><span class="ds">خطة أسبوعية للطباعة والمتابعة</span></span><span class="chev" aria-hidden="true">‹</span></button>
+      <button class="menu-tile c3" id="familyWorksheetsMenu"><span class="mic">🖨️</span><span class="mtxt"><span class="nm">أوراق عمل للطباعة</span><span class="ds">تلوين وتتبّع وتمارين لكل سورة</span></span><span class="chev" aria-hidden="true">‹</span></button>
+      <button class="menu-tile c6" id="familyTrack"><span class="mic">✅</span><span class="mtxt"><span class="nm">جدول المتابعة</span><span class="ds">علامات إتقان السور</span></span><span class="chev" aria-hidden="true">‹</span></button>
+      <button class="menu-tile c4" id="familyReport"><span class="mic">📝</span><span class="mtxt"><span class="nm">تقرير الحصة</span><span class="ds">يُرسل واتساب فوراً</span></span><span class="chev" aria-hidden="true">‹</span></button>
+    </div>
+  </div>
+
+  <div class="card ws-family-card no-print" id="familyWorksheetsCard">
+    <h2>🖨️ أوراق عمل للطباعة</h2>
+    <p class="muted">ورقة عمل جاهزة لكل سورة من سور القرآن الـ١١٤: صفحة تلوين، تتبّع حروف وآية، إكمال آية، مطابقة، بحث عن الكلمات، وورقة مراجعة أسبوعية. اختاري السورة ونوع الورقة ثم حمّليها واطبعيها.</p>
+    <button class="btn teal" id="familyWorksheets">🖨️ افتحي أوراق العمل للطباعة</button>
+  </div>
+
   <div class="card" id="planCard">
     <h2>🗓️ خطة الحفظ الأسبوعية للأم</h2>
     <p class="muted">نبدأ بجزء عمّ: سورة قصيرة كل أسبوع، من الأقصر إلى الأطول. كل يوم: استماع وتكرار ١٠ دقائق، ولعبة واحدة، ومراجعة سورة الأمس قبل النوم. وبعد إتمام جزء عمّ تابعوا بقية الأجزاء جزءاً جزءاً من قسم «السور» بنفس الإيقاع، وشهادة لكل جزء مكتمل 🎓 حمّلي الخطة ملفاً للطباعة أو اطبعي هذه الصفحة من متصفحك.</p>
@@ -1057,6 +1143,7 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
       <div class="grow"><label class="f" for="repTemplate">القالب</label>
         <select id="repTemplate">
           <option value="daily">تقرير حصة اليوم</option>
+          <option value="lesson">🎯 تقرير آيات الدرس للأهل</option>
           <option value="weekly">تقرير أسبوعي</option>
           <option value="praise">رسالة تشجيع وثناء</option>
           <option value="review">خطة مراجعة منزلية</option>
@@ -1064,6 +1151,14 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
       <div class="grow"><label class="f" for="repSurah">سورة الحصة</label><select id="repSurah"></select></div>
       <div class="grow"><label class="f" for="repLevel">مستوى الإتقان</label>
         <select id="repLevel"><option>ممتاز ⭐⭐⭐</option><option>جيد جداً ⭐⭐</option><option>جيد ⭐</option><option>يحتاج مراجعة 🌱</option></select></div>
+    </div>
+    <div class="lesson-bar" style="margin-top:12px">
+      <div class="lesson-head"><h3>🎯 آيات الدرس في التقرير</h3></div>
+      <div class="lesson-selects" style="margin-top:8px">
+        <label>من آية <select class="lesson-sel" id="repFrom" aria-label="تقرير الأهل: من آية"></select></label>
+        <label>إلى آية <select class="lesson-sel" id="repTo" aria-label="تقرير الأهل: إلى آية"></select></label>
+      </div>
+      <p class="muted small" id="repLessonNote" style="margin-top:8px"></p>
     </div>
     <label class="f" for="repText" style="margin-top:12px">نص التقرير (قابل للتعديل)</label>
     <textarea id="repText" rows="7"></textarea>
@@ -1089,6 +1184,7 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
       <div class="grow"><label class="f" for="certType">نوع الشهادة</label>
         <select id="certType">
           <option value="surah">🌟 إتمام سورة</option>
+          <option value="lesson">🎯 إتمام آيات الدرس</option>
           <option value="juz">👑 إتمام جزء من القرآن</option>
           <option value="quran">🌌 إتمام القرآن كاملاً</option>
           <option value="week">🏆 بطل الأسبوع</option>
@@ -1098,7 +1194,15 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
       <div class="grow"><label class="f" for="certJuz">الجزء (لشهادة الجزء)</label><select id="certJuz"></select></div>
       <button class="btn" id="makeCert">اصنع الشهادة ✨</button>
     </div>
-    <p class="muted small">شهادة مصممة بختم ذهبي وتاريخ اليوم، تُحمَّل صورة عالية الجودة وتُشارك واتساب أو إنستغرام.</p>
+    <div class="lesson-bar" id="certLessonRow" hidden>
+      <div class="lesson-head"><h3>🎯 آيات الدرس في الشهادة</h3></div>
+      <div class="lesson-selects" style="margin-top:8px">
+        <label>من آية <select class="lesson-sel" id="certFrom" aria-label="الشهادة: من آية"></select></label>
+        <label>إلى آية <select class="lesson-sel" id="certTo" aria-label="الشهادة: إلى آية"></select></label>
+      </div>
+      <p class="muted small" id="certLessonNote" style="margin-top:8px"></p>
+    </div>
+    <p class="muted small">شهادة مصممة بختم ذهبي وتاريخ اليوم، تُحمَّل صورة عالية الجودة وتُشارك واتساب أو إنستغرام. وشهادة «إتمام آيات الدرس» تذكر السورة وآياتها المحددة، مثل: أتمّت حفظ سورة الملك، الآيات ١–٥ 🎯</p>
     <div id="certArea" style="margin-top:14px"></div>
     <div class="row no-print" id="certActions" hidden>
       <button class="btn teal" id="certDownload">⬇️ تحميل الشهادة صورة</button>
@@ -1473,7 +1577,7 @@ function ensureTafsirLoaded(n){const s=surahByN(n);
   return tafsirCache[n]}
 
 const stripMarks=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"").replace(/ٱ/g,"ا");
-let S={name:"",pin:"",age:2,gameLevel:2,surahGames:{},stars:0,done:{},track:{},ramadan:{},stats:{games:{},surahs:{}},
+let S={name:"",pin:"",age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},stars:0,done:{},track:{},ramadan:{},stats:{games:{},surahs:{}},
   reciter:"ar.minshawi",review:{},lastSurah:0,pinnedSurah:0,startJuz:30,juz:30};
 const RECITERS=[
  {id:"ar.minshawi",br:128,name:"محمد صديق المنشاوي",tag:"التلاوة المعلِّمة الواضحة للأطفال"},
@@ -1496,7 +1600,7 @@ function pinSurah(n,juz){const s=surahByN(n);if(!s)return;
   S.pinnedSurah=n;
   S.startJuz=(juz>=1&&juz<=30&&ajzaForSurah(n).includes(juz))?juz:ajzaForSurah(n)[0];
   S.juz=S.startJuz;currentJuz=S.startJuz;
-  syncSurahDefaults();syncStartPickers();syncExport();renderHome();updatePinBtn()}
+  syncSurahDefaults();syncLessonFamilyUI();syncStartPickers();syncExport();renderHome();updatePinBtn()}
 function fillStartSurahs(sel,juz,keep){const el=$(sel);if(!el)return;
   const entries=surahsInJuz(juz);
   el.innerHTML=entries.map(e=>'<option value="'+e.s.n+'">سورة '+e.s.name+
@@ -1522,6 +1626,173 @@ function updatePinBtn(){const b=$("#pinSurahBtn");if(!b)return;
 function syncSurahDefaults(){const c=continueSurah();const d=String(c?c.n:112);
   ["#repSurah","#certSurah","#wsSurah"].forEach(sel=>{const el=$(sel);
     if(el&&el.options&&el.options.length)el.value=d})}
+/* ===== آيات الدرس: تحديد نطاق آيات داخل السورة (مثلاً الآيات ١–٥) =====
+   النطاق يُحفظ لكل طفل ولكل سورة في ملفه ورمز تقدّمه (lessonRanges)،
+   ونتائج ألعابه واختباره في lessonResults. عند تفعيله تُبنى نسخة «مقصوصة»
+   من السورة (lessonScope) آياتها هي آيات الدرس فقط، فتأتي كل أسئلة الألعاب
+   والاختبار وكلماتها منها وحدها، وتصدر الشهادة وتقرير الأهل بهذه الآيات. */
+function lessonRange(n){const s=surahByN(n);if(!s||!S.lessonRanges)return null;
+  const r=S.lessonRanges[n];if(!r)return null;
+  let from=Math.max(1,Math.min(surahCount(s),+r.from||1));
+  let to=Math.max(1,Math.min(surahCount(s),+r.to||from));
+  if(from>to){const t=from;from=to;to=t}
+  if(from===1&&to===surahCount(s))return null;
+  return{from,to}}
+function lessonLabel(r){return !r?"السورة كاملة":
+  r.from===r.to?"الآية "+arNum(r.from):"الآيات "+arNum(r.from)+"–"+arNum(r.to)}
+function lessonScope(s){const r=lessonRange(s.n);if(!r||!s.a)return s;
+  return Object.assign({},s,{a:s.a.slice(r.from-1,r.to),
+    tafsir:s.tafsir?s.tafsir.slice(r.from-1,r.to):null,
+    count:r.to-r.from+1,first:s.first+r.from-1,_range:r,_fullCount:surahCount(s)})}
+function nextLessonRange(s,r){r=r||lessonRange(s.n);if(!r)return null;
+  if(r.to>=surahCount(s))return null;
+  return{from:r.to+1,to:Math.min(surahCount(s),r.to+5)}}
+function lessonStats(s,r){r=r||lessonRange(s.n);if(!r||!S.lessonResults)return null;
+  return S.lessonResults[s.n+"|"+r.from+"-"+r.to]||null}
+function recordLessonResult(s,kind,id,label,stars,detail){
+  const r=s._range||lessonRange(s.n);if(!r)return;
+  S.lessonResults=S.lessonResults||{};
+  const k=s.n+"|"+r.from+"-"+r.to;
+  const rec=S.lessonResults[k]||(S.lessonResults[k]=
+    {surah:s.n,from:r.from,to:r.to,games:{},quiz:null,stars:0,updated:0});
+  if(kind==="quiz")rec.quiz={plays:((rec.quiz&&rec.quiz.plays)||0)+1,
+    stars:stars,detail:detail||"",at:Date.now()};
+  else{const g=rec.games[id]||(rec.games[id]={label:label,plays:0,stars:0});
+    g.label=label;g.plays++;g.stars+=stars;if(detail)g.detail=detail}
+  rec.stars+=stars;rec.updated=Date.now()}
+function ayahOptions(total,sel){return Array.from({length:total},(_,i)=>
+  '<option value="'+(i+1)+'"'+(i+1===sel?" selected":"")+'>الآية '+arNum(i+1)+'</option>').join("")}
+function lessonControlsHtml(s){const total=surahCount(s),r=lessonRange(s.n);
+  const from=r?r.from:1,to=r?r.to:Math.min(5,total);
+  return '<div class="lesson-presets" role="group" aria-label="اختصارات آيات الدرس">'+
+   '<button type="button" class="btn ghost small" data-lesson-preset="first5">أول ٥ آيات</button>'+
+   '<button type="button" class="btn ghost small" data-lesson-preset="today">آيات اليوم</button>'+
+   '<button type="button" class="btn ghost small" data-lesson-preset="full">السورة كاملة</button></div>'+
+   '<div class="lesson-selects">'+
+   '<label>من آية <select class="lesson-sel" data-lesson-from aria-label="من آية">'+ayahOptions(total,from)+'</select></label>'+
+   '<label>إلى آية <select class="lesson-sel" data-lesson-to aria-label="إلى آية">'+ayahOptions(total,to)+'</select></label>'+
+   '<button type="button" class="btn small" data-lesson-apply>🎯 طبّق آيات الدرس</button>'+
+   (r?'<button type="button" class="btn ghost small" data-lesson-clear>إلغاء التحديد</button>':"")+
+   '</div>'}
+function bindLessonControls(root,s){if(!root)return;
+  root.querySelectorAll("[data-lesson-preset]").forEach(b=>b.addEventListener("click",()=>{
+    const total=surahCount(s),r=lessonRange(s.n),pr=b.dataset.lessonPreset;
+    if(pr==="full")setLessonRange(s.n,1,total);
+    else if(pr==="first5")setLessonRange(s.n,1,Math.min(5,total));
+    else{const nx=r?nextLessonRange(s,r):null;
+      if(nx)setLessonRange(s.n,nx.from,nx.to);
+      else if(r)toast("🎉 وصلت لآخر سورة "+s.name+"! آيات اليوم: راجع "+lessonLabel(r)+" أو اختر «السورة كاملة»");
+      else setLessonRange(s.n,1,Math.min(5,total))}}));
+  const apply=root.querySelector("[data-lesson-apply]");
+  if(apply)apply.addEventListener("click",()=>setLessonRange(s.n,
+    +root.querySelector("[data-lesson-from]").value,
+    +root.querySelector("[data-lesson-to]").value));
+  const clear=root.querySelector("[data-lesson-clear]");
+  if(clear)clear.addEventListener("click",()=>setLessonRange(s.n,1,surahCount(s)))}
+function setLessonRange(n,from,to,opts){opts=opts||{};const s=surahByN(n);if(!s)return;
+  S.lessonRanges=S.lessonRanges||{};
+  const total=surahCount(s);
+  from=Math.max(1,Math.min(total,+from||1));to=Math.max(1,Math.min(total,+to||from));
+  if(from>to){const t=from;from=to;to=t}
+  const full=(from===1&&to===total);
+  if(full)delete S.lessonRanges[n];else S.lessonRanges[n]={from,to};
+  syncExport();
+  if(currentSurah===n){stopAudio();sgClearTimers();
+    ayahPage=Math.floor((from-1)/PAGE_SIZE);
+    renderLessonUI(s);renderSurahGames(s);
+    if(s.a)renderAyahPage();
+    const q=$("#quizArea");if(q)q.innerHTML=""}
+  renderHome();renderSurahGrid();renderTrack();syncLessonFamilyUI();
+  if(!opts.quiet)toast(full?
+    "السورة كاملة الآن: الألعاب والاختبار والشهادة من سورة "+s.name+" كلها 📖":
+    "🎯 آيات درسك في سورة "+s.name+": "+lessonLabel({from,to})+
+    " — التلاوة والألعاب والاختبار والشهادة وتقرير الأهل بهذه الآيات فقط");
+  if(opts.scroll){const el=$("#lessonCard");
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}}
+function renderLessonUI(s){if(!s)s=surahByN(currentSurah);if(!s)return;
+  const r=lessonRange(s.n),total=surahCount(s),nx=nextLessonRange(s,r);
+  const badge=$("#lessonBadge");
+  if(badge){badge.hidden=!r;badge.textContent=r?"🎯 "+lessonLabel(r)+" من سورة "+s.name:""}
+  const status=$("#lessonStatus");
+  if(status)status.innerHTML=r?
+    "مفعّلة الآن: التلاوة والتفسير والألعاب كلها والاختبار من <b>"+lessonLabel(r)+
+    "</b> فقط، والشهادة وتقرير الأهل يصدران بهذه الآيات."+
+    (nx?" الدرس التالي المقترح بعدها: <b>"+lessonLabel(nx)+"</b>.":" هذه آخر آيات السورة 🎉"):
+    "لم تُحدَّد آيات بعد: كل شيء من سورة "+s.name+" كاملة ("+arNum(total)+
+    " آيات). حدّد آيات اليوم — مثلاً أول ٥ آيات — فتصبح الألعاب والاختبار والشهادة والتقرير بهذه الآيات فقط. «آيات اليوم» تنقلك للخمس التالية بعد آياتك الحالية.";
+  const c1=$("#lessonControls");
+  if(c1){c1.innerHTML=lessonControlsHtml(s);bindLessonControls(c1,s)}
+  const c2=$("#lessonControlsGames");
+  if(c2){c2.innerHTML=lessonControlsHtml(s);bindLessonControls(c2,s)}
+  const gb=$("#gamesLessonBadge");
+  if(gb)gb.textContent=r?"🎯 تلعب بآيات درسك فقط: "+lessonLabel(r):
+    "🎯 حدّد آيات درسك فتلعب بها فقط";
+  const mb=$("#lessonMetaBadge");
+  if(mb){mb.hidden=!r;mb.textContent=r?"🎯 آيات الدرس: "+lessonLabel(r):""}
+  const qb=$("#quizLessonBadge");
+  if(qb){qb.hidden=!r;qb.textContent=r?"🎯 "+lessonLabel(r)+" فقط":""}
+  const qd=$("#quizDesc");
+  if(qd)qd.textContent=r?
+    "ثلاثة تحديات من آيات درسك فقط ("+lessonLabel(r)+" من سورة "+s.name+
+    "): ترتيب الآيات، إكمال الآية، ومعنى كلمة أو سؤال عن هذه الآيات. النجاح يمنحك نجوماً وشهادة إتمام "+
+    lessonLabel(r)+" وتقريراً للأهل بهذه الآيات.":
+    "ثلاثة تحديات: ترتيب الآيات، إكمال الآية، ومعنى كلمة أو سؤال عن السورة. النجاح يُضيء نجمة السورة ويمنحك نجوماً وشهادة.";
+  const pl=$("#playLesson");
+  if(pl){pl.hidden=!r;if(r)pl.textContent="▶️ آيات الدرس فقط ("+lessonLabel(r)+")"}
+  const acts=$("#lessonActions");if(acts)acts.hidden=!r;
+  updateTafsirAllBtn(s)}
+/* مزامنة منتقيَي آيات الدرس في الشهادة وتقرير الأهل مع النطاق المحدد */
+function fillAyahSelect(el,total,sel){if(!el)return;
+  el.innerHTML=ayahOptions(total,sel);el.value=String(sel)}
+function syncCertLessonUI(){const cs=$("#certSurah");if(!cs)return;
+  const s=surahByN(+cs.value||currentSurah);if(!s)return;
+  const r=lessonRange(s.n);
+  fillAyahSelect($("#certFrom"),surahCount(s),r?r.from:1);
+  fillAyahSelect($("#certTo"),surahCount(s),r?r.to:Math.min(5,surahCount(s)));
+  const note=$("#certLessonNote");
+  if(note)note.textContent=r?
+    "🎯 آيات الدرس المحددة لسورة "+s.name+": "+lessonLabel(r)+
+    " — شهادة «إتمام آيات الدرس» تصدر بهذه الآيات، ويمكنك تعديلها من هنا.":
+    "اختر نوع «إتمام آيات الدرس» وحدّد من آية إلى آية لتصدر الشهادة بهذه الآيات فقط.";
+  const row=$("#certLessonRow"),ct=$("#certType");
+  if(row&&ct)row.hidden=(ct.value!=="lesson")}
+function syncRepLessonUI(){const rs=$("#repSurah");if(!rs)return;
+  const s=surahByN(+rs.value||currentSurah);if(!s)return;
+  const r=lessonRange(s.n),nx=r?nextLessonRange(s,r):null;
+  fillAyahSelect($("#repFrom"),surahCount(s),r?r.from:1);
+  fillAyahSelect($("#repTo"),surahCount(s),r?r.to:Math.min(5,surahCount(s)));
+  const note=$("#repLessonNote");
+  if(note)note.textContent=r?
+    "🎯 آيات الدرس المحددة لسورة "+s.name+": "+lessonLabel(r)+
+    (nx?" · الدرس التالي المقترح: "+lessonLabel(nx):" · آخر آيات السورة 🎉"):
+    "حدّد آيات الدرس من صفحة السورة أو عدّل من/إلى هنا، واختر قالب «تقرير آيات الدرس للأهل»."}
+function syncLessonFamilyUI(){syncCertLessonUI();syncRepLessonUI()}
+async function playLessonAyahs(){const s=surahByN(currentSurah),r=lessonRange(currentSurah);
+  if(!s||!r)return;
+  try{await ensureSurahLoaded(s.n)}
+  catch(e){toast("تعذّر جلب الآيات، تحقق من الإنترنت 🎧");return}
+  ayahPage=Math.floor((r.from-1)/PAGE_SIZE);renderAyahPage();
+  playAyahs(s,Array.from({length:r.to-r.from+1},(_,k)=>r.from-1+k))}
+$("#playLesson").addEventListener("click",playLessonAyahs);
+$("#lessonListen").addEventListener("click",playLessonAyahs);
+$("#lessonPlayGames").addEventListener("click",()=>{
+  const el=$("#surahGamesCard");
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
+$("#lessonCert").addEventListener("click",()=>{const s=surahByN(currentSurah),r=lessonRange(currentSurah);
+  if(!s||!r)return;
+  $("#certName").value=S.name||$("#certName").value;
+  $("#certSurah").value=String(s.n);$("#certType").value="lesson";
+  syncCertLessonUI();showView("family");makeCertificate({celebrate:true})});
+$("#lessonReport").addEventListener("click",()=>{const s=surahByN(currentSurah);
+  if(!s)return;
+  $("#repSurah").value=String(s.n);$("#repTemplate").value="lesson";
+  syncRepLessonUI();fillReport();goTo("family","#reportCard")});
+$("#certSurah").addEventListener("change",syncCertLessonUI);
+$("#certType").addEventListener("change",syncCertLessonUI);
+$("#repSurah").addEventListener("change",syncRepLessonUI);
+["repFrom","repTo"].forEach(id=>$("#"+id).addEventListener("change",()=>fillReport()));
+["certFrom","certTo"].forEach(id=>$("#"+id).addEventListener("change",()=>{
+  if(certCanvas&&$("#certType").value==="lesson")makeCertificate()}));
 
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200)}
@@ -1768,6 +2039,7 @@ function renderSurahGrid(){const q=stripMarks($("#surahSearch").value.trim());
     (ajza.length>2?' · في الأجزاء '+ajza.map(arNum).join(" و"):ajza.length===2?' · في الجزأين '+ajza.map(arNum).join(" و"):' · الجزء '+arNum(ajza[0]))+'</div>'+
     ((e.partialStart||e.partialEnd)?'<div><span class="range-badge">في هذا الجزء: الآيات '+arNum(e.from)+'–'+arNum(e.to)+
       (e.partialStart?" · بدأت في الجزء السابق":"")+(e.partialEnd?" · تُكمل في الجزء التالي":"")+'</span></div>':"")+
+    (lessonRange(s.n)?'<div><span class="range-badge">🎯 آيات درسي: '+lessonLabel(lessonRange(s.n))+'</span></div>':"")+
     '<div class="done-stars">'+(S.done[s.n]?"⭐".repeat(S.done[s.n])+" أُضيئت":"")+'</div></button>'}).join("")
     :'<p class="muted">لا توجد سور مطابقة هنا بعد 🌱</p>';
   $$("#surahGrid .surah-card").forEach(b=>b.addEventListener("click",()=>
@@ -1794,7 +2066,8 @@ function openSurah(n,focusAyah){currentSurah=n;const s=surahByN(n);S.lastSurah=n
   $("#surahTitle").textContent=iconFor(n)+" سورة "+s.name;
   $("#surahMeta").innerHTML='<span class="badge gold">سورة '+arNum(n)+'</span> <span class="badge">'+arNum(surahCount(s))+' آيات</span> <span class="badge">'+s.rev+'</span> '+
     ajza.map(j=>'<span class="badge">'+juzLabel(j)+'</span>').join(" ")+
-    (S.done[n]?' <span class="badge gold">⭐ أُضيئت نجمتها</span>':"");
+    (S.done[n]?' <span class="badge gold">⭐ أُضيئت نجمتها</span>':"")+
+    ' <span class="badge gold" id="lessonMetaBadge" hidden></span>';
   $("#surahTopic").textContent="💡 موضوع السورة: "+topicFor(n);
   const story=storyFor(n);
   $("#storyCard").innerHTML='<div class="story-art" aria-hidden="true">'+iconFor(n)+'</div><div>'+
@@ -1806,6 +2079,7 @@ function openSurah(n,focusAyah){currentSurah=n;const s=surahByN(n);S.lastSurah=n
   showView("surah");
   renderMindmap(s);
   renderSurahGames(s);
+  renderLessonUI(s);syncLessonFamilyUI();
   if(pendingGamesScroll){pendingGamesScroll=false;
     setTimeout(()=>{const el=$("#surahGamesCard");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},380)}
   if(s.a){renderAyahPage()}
@@ -1836,10 +2110,13 @@ function renderAyahPage(){const s=surahByN(currentSurah);if(!s||!s.a)return;
       $("#ayahList").scrollIntoView({behavior:"smooth",block:"start"})}));
     const selEl=box.querySelector("[data-pager-sel]");
     if(selEl)selEl.addEventListener("change",()=>{ayahPage=+selEl.value;stopAudio();renderAyahPage()})});
+  const lr=lessonRange(s.n);
   let html="";
   for(let i=start;i<end;i++){
-    html+='<div class="ayah" id="ayah-'+i+'"><span class="num">'+arNum(i+1)+'</span>'+
-    '<div class="ayah-main"><div class="txt">'+escapeHtml(s.a[i])+'</div>'+
+    const inL=lr&&i+1>=lr.from&&i+1<=lr.to;
+    html+='<div class="ayah'+(lr?(inL?" in-lesson":" out-lesson"):"")+'" id="ayah-'+i+'"><span class="num">'+arNum(i+1)+'</span>'+
+    '<div class="ayah-main">'+(inL?'<span class="lesson-tag">🎯 من آيات درسي</span>':"")+
+    '<div class="txt">'+escapeHtml(s.a[i])+'</div>'+
     '<button class="tafsir-btn" data-tafsir="'+i+'" aria-expanded="'+(tafsirOpen.has(i)?"true":"false")+'">📖 '+(tafsirOpen.has(i)?"إخفاء التفسير":"التفسير الميسّر")+'</button>'+
     '<div class="tafsir-box" id="tafsir-'+i+'" '+(tafsirOpen.has(i)?"":"hidden")+'>'+
     (tafsirOpen.has(i)&&s.tafsir?escapeHtml(s.tafsir[i]||"")+'<span class="tsrc">— التفسير الميسّر، مجمع الملك فهد لطباعة المصحف الشريف</span>':"")+
@@ -1852,6 +2129,10 @@ function renderAyahPage(){const s=surahByN(currentSurah);if(!s||!s.a)return;
   updateTafsirAllBtn(s);
 }
 function updateTafsirAllBtn(s){const btn=$("#tafsirAllBtn");if(!btn)return;
+  const lr=lessonRange(s.n);
+  if(lr){let all=true;for(let i=lr.from-1;i<lr.to;i++)if(!tafsirOpen.has(i))all=false;
+    btn.textContent=all?"📖 إخفاء تفسير آيات الدرس":
+      "📖 إظهار التفسير الميسّر لآيات الدرس ("+lessonLabel(lr)+")";return}
   const start=ayahPage*PAGE_SIZE,end=Math.min(surahCount(s),start+PAGE_SIZE);
   let all=true;for(let i=start;i<end;i++)if(!tafsirOpen.has(i))all=false;
   btn.textContent=all?"📖 إخفاء تفسير آيات الصفحة":"📖 إظهار التفسير الميسّر لآيات الصفحة"}
@@ -1866,18 +2147,27 @@ function toggleTafsir(s,i){
    .catch(()=>{const b=$("#tafsir-"+i);if(b)b.innerHTML="😔 تعذّر جلب التفسير الآن، تحقق من الإنترنت وحاول مرة أخرى."});
 }
 $("#tafsirAllBtn").addEventListener("click",()=>{const s=surahByN(currentSurah);if(!s)return;
-  const start=ayahPage*PAGE_SIZE,end=Math.min(surahCount(s),start+PAGE_SIZE);
-  let all=true;for(let i=start;i<end;i++)if(!tafsirOpen.has(i))all=false;
-  if(all){for(let i=start;i<end;i++)tafsirOpen.delete(i);renderAyahPage();return}
-  for(let i=start;i<end;i++)tafsirOpen.add(i);
+  const lr=lessonRange(s.n);
+  let idx;
+  if(lr){idx=Array.from({length:lr.to-lr.from+1},(_,k)=>lr.from-1+k);
+    ayahPage=Math.floor((lr.from-1)/PAGE_SIZE)}
+  else{const start=ayahPage*PAGE_SIZE,end=Math.min(surahCount(s),start+PAGE_SIZE);
+    idx=Array.from({length:end-start},(_,k)=>start+k)}
+  const all=idx.every(i=>tafsirOpen.has(i));
+  if(all){idx.forEach(i=>tafsirOpen.delete(i));renderAyahPage();return}
+  idx.forEach(i=>tafsirOpen.add(i));
   renderAyahPage();
-  for(let i=start;i<end;i++){const box=$("#tafsir-"+i);if(box&&!s.tafsir)box.innerHTML="🌙 جارٍ جلب التفسير الميسّر…"}
+  idx.forEach(i=>{const box=$("#tafsir-"+i);
+    if(box&&!s.tafsir)box.innerHTML="🌙 جارٍ جلب التفسير الميسّر…"});
   ensureTafsirLoaded(s.n).then(()=>{if(currentSurah!==s.n)return;
-    for(let i=start;i<end;i++)fillTafsirBox(s,i)})
+    idx.forEach(i=>fillTafsirBox(s,i))})
    .catch(()=>toast("تعذّر جلب التفسير، تحقق من الإنترنت 📖"));
 });
 /* ===== الخريطة الذهنية: صورة واضحة في بداية كل سورة ===== */
-function surahKeywords(s){if(MEANINGS[s.n])return MEANINGS[s.n].map(m=>m[0]);
+function surahKeywords(s){if(MEANINGS[s.n]){let ks=MEANINGS[s.n].map(m=>m[0]);
+    if(s._range){const txt=stripMarks(s.a.join(" "));
+      ks=ks.filter(w=>txt.includes(stripMarks(w)))}
+    if(ks.length||!s._range)return ks}
   if(!s.a)return [s.name,topicFor(s.n).split(" ").slice(0,2).join(" ")];
   const stop=new Set(["الذين","التي","الذي","على","إلى","من","في","ما","لا","إن","أن","هو","هي","كان","يكون","لهم","بها","به","فيها","عليهم","لله","الله","ربك","ربكم","يوم","كل","غير","بين","عند","بعد","قبل","إذا","لقد","قد","لم","لن","أو","ثم","بل","حتى","مع","عن","ذو","ذات","أيها","يا","قل","قال","قالوا","إنما","فلا","ولا","وما","ومن","وفي","إلا","لمن","بما","عما","مما","لما","كما","أما","إذ","لو","هل"]);
   const freq={};
@@ -2356,8 +2646,11 @@ $("#saveProfile").addEventListener("click",()=>{
 
 /* ===== محرك الأسئلة ===== */
 function optCount(){return S.age===1?3:4}
+function lessonOptNote(s,got,want){return s._range&&got<want?
+  "🌱 خيارات أقل من المعتاد لأن آيات درسك ("+lessonLabel(s._range)+") قليلة، وكلها من آياتك فقط 🎯":""}
 function renderMCQ(box,q,onDone){ // q:{html,options:[{t,quran}],answer}
-  box.innerHTML='<div class="q-box"><div class="q-text">'+q.html+'</div><div class="opts">'+
+  box.innerHTML='<div class="q-box"><div class="q-text">'+q.html+'</div>'+
+    (q.note?'<p class="muted small">'+q.note+'</p>':"")+'<div class="opts">'+
     q.options.map((o,i)=>'<button class="opt'+(o.quran?" quran":"")+'" data-i="'+i+'">'+o.t+'</button>').join("")+
     '</div><div class="feedback"></div></div>';
   const fb=box.querySelector(".feedback");let tries=0;
@@ -2371,25 +2664,33 @@ function renderMCQ(box,q,onDone){ // q:{html,options:[{t,quran}],answer}
       fb.textContent="حاول مرة أخرى، أنت قريب! 🌱";fb.className="feedback no"}
   }));
 }
-function completeAyahQ(s){ // أكمل الآية: كلمة ناقصة
-  const long=s.a.map((t,i)=>[t,i]).filter(([t])=>{const w=t.split(" ").length;return w>=3&&w<=16});
-  const [text]=long[Math.floor(Math.random()*long.length)]||[s.a[0]];
+function completeAyahQ(s){ // أكمل الآية: كلمة ناقصة (من آيات الدرس فقط عند تحديدها)
+  const long=s.a.map((t,i)=>[t,i]).filter(([t])=>{const w=t.split(" ").length;
+    return w>=(s._range?2:3)&&w<=16});
+  const [text]=long.length?long[Math.floor(Math.random()*long.length)]:[s.a[0]];
   const words=text.split(" ");
+  if(words.length<2)return s.a.length>1?nextAyahQ(s):surahTrueFalseQ(s);
   let wi=1+Math.floor(Math.random()*(words.length-1));
   const answer=words[wi];
   const shown=words.map((w,i)=>i===wi?"……":w).join(" ");
-  const pool=[];s.a.concat(AMMA_LIST.flatMap(x=>x.a)).forEach(t=>t.split(" ").forEach(w=>{
+  const pool=[];
+  (s._range?s.a:s.a.concat(AMMA_LIST.flatMap(x=>x.a))).forEach(t=>t.split(" ").forEach(w=>{
     if(stripMarks(w).length>2&&stripMarks(w)!==stripMarks(answer))pool.push(w)}));
   const opts=shuffle([answer,...pick([...new Set(pool)],optCount()-1)]);
-  return {html:'أكمل الآية من سورة '+s.name+':<br><span class="quran">'+escapeHtml(shown)+'</span>',
-    options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(answer)};
+  return {html:'أكمل الآية من سورة '+s.name+(s._range?" ("+lessonLabel(s._range)+")":"")+
+      ':<br><span class="quran">'+escapeHtml(shown)+'</span>',
+    options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(answer),
+    note:lessonOptNote(s,opts.length,optCount())};
 }
-function meaningQ(s){const m=MEANINGS[s.n];
-  if(m){const [w,mean]=m[Math.floor(Math.random()*m.length)];
+function meaningQ(s){let m=MEANINGS[s.n];
+  if(m&&s._range){const txt=stripMarks(s.a.join(" "));
+    m=m.filter(x=>txt.includes(stripMarks(x[0])))}
+  if(m&&m.length){const [w,mean]=m[Math.floor(Math.random()*m.length)];
     const others=pick(Object.values(MEANINGS).flat().filter(x=>x[1]!==mean),optCount()-1).map(x=>x[1]);
     const opts=shuffle([mean,...others]);
     return {html:'ما معنى كلمة «'+w+'» في سورة '+s.name+'؟',
       options:opts.map(t=>({t})),answer:opts.indexOf(mean)}}
+  if(s._range)return completeAyahQ(s);
   const c=surahCount(s);
   if(Math.random()<.5){const ajza=ajzaForSurah(s.n);
     const correct=ajza.map(j=>arNum(j)).join(" و");
@@ -2420,7 +2721,8 @@ function orderGame(box,s,count,onDone){ // رتّب الآيات بالضغط ب
     start=cand}
   const seq=s.a.slice(start,start+count).map((t,i)=>({t,idx:start+i}));
   const shuffled=shuffle(seq);let next=0,errors=0;
-  box.innerHTML='<div class="q-box"><div class="q-text">رتّب آيات سورة '+s.name+' بالضغط عليها بالترتيب الصحيح 👇</div>'+
+  box.innerHTML='<div class="q-box"><div class="q-text">رتّب آيات سورة '+s.name+
+    (s._range?" ("+lessonLabel(s._range)+" فقط)":"")+' بالضغط عليها بالترتيب الصحيح 👇</div>'+
     '<div class="slot-row" id="ordSlots"></div><div class="chip-row">'+
     shuffled.map((x,i)=>'<button class="chip quran" data-i="'+i+'">'+escapeHtml(x.t)+'</button>').join("")+
     '</div><div class="feedback"></div></div>';
@@ -2429,29 +2731,67 @@ function orderGame(box,s,count,onDone){ // رتّب الآيات بالضغط ب
     const x=shuffled[+b.dataset.i];
     if(x.idx===seq[next].idx){b.classList.add("used");b.disabled=true;
       const c=document.createElement("span");c.className="chip quran picked";
-      c.textContent=arNum(next+1)+". "+x.t;slots.appendChild(c);next++;
+      c.textContent=arNum(next+1+(s._range?s._range.from-1:0))+". "+x.t;slots.appendChild(c);next++;
       if(next===seq.length){fb.textContent="🎉 رتّبت الآيات كلها صح!";fb.className="feedback ok";
         setTimeout(()=>onDone(errors===0),1100)}
       else{fb.textContent="أحسنت! أكمل الآية التالية ⭐";fb.className="feedback ok"}
     }else{errors++;fb.textContent="ليست هذه الآية التالية، فكّر قليلاً 🌱";fb.className="feedback no"}
   }));
 }
-/* اختبار السورة: ٣ تحديات */
+/* اختبار السورة: ٣ تحديات (من آيات الدرس فقط عند تحديدها) */
 $("#startQuiz").addEventListener("click",async()=>{
   const s=surahByN(currentSurah),box=$("#quizArea");let score=0;
   if(!s.a){box.innerHTML='<div class="loading-box"><span class="spin">🌙</span><br>جارٍ جلب آيات سورة '+s.name+' للاختبار…</div>';
     try{await ensureSurahLoaded(s.n)}catch(e){
       box.innerHTML='<div class="loading-box">😔 تعذّر جلب الآيات، تحقق من الإنترنت وحاول مرة أخرى.</div>';return}
     if(currentSurah!==s.n)return}
+  const gs=lessonScope(s),r=gs._range||null,nx=r?nextLessonRange(s,r):null;
   const steps=[
-    done=>orderGame(box,s,Math.min(surahCount(s),S.age===1?3:S.age===2?4:5),done),
-    done=>renderMCQ(box,completeAyahQ(s),done),
-    done=>renderMCQ(box,meaningQ(s),done)
+    done=>gs.a.length<2?renderMCQ(box,nextAyahQ(gs),done)
+      :orderGame(box,gs,Math.min(gs.a.length,S.age===1?3:S.age===2?4:5),done),
+    done=>renderMCQ(box,completeAyahQ(gs),done),
+    done=>renderMCQ(box,meaningQ(gs),done)
   ];
   let i=0;
   const next=perfect=>{if(perfect)score++;
     if(i<steps.length){const st=steps[i++];st(next)}
     else{const stars=score===3?3:score===2?2:1;
+      if(r){ /* اختبار آيات الدرس: شهادة وتقرير بالنطاق، ونجمة السورة لا تُضاء إلا بإتمامها كاملة */
+        recordLessonResult(gs,"quiz","quiz","اختبار الحفظ",stars*3,
+          "أجاب صح من أول مرة في "+arNum(score)+" من ٣ تحديات");
+        renderHome();
+        box.innerHTML='<div class="q-box" style="text-align:center"><div style="font-size:2.6rem">🎉 '+"⭐".repeat(stars)+'</div>'+
+          '<div class="q-text">مبارك يا '+(S.name?escapeHtml(S.name):"بطل")+
+          '! أتممت حفظ '+lessonLabel(r)+' من سورة '+s.name+' 🎯</div>'+
+          '<p><span class="badge gold">🎯 اختبارك كان من آيات درسك فقط: '+lessonLabel(r)+'</span></p>'+
+          '<div class="cert-cta"><div class="q-text" style="margin-bottom:8px">🎓 شهادة إتمام '+lessonLabel(r)+
+          ' من سورة '+s.name+' جاهزة باسمك وتاريخ اليوم</div>'+
+          '<button class="btn wa" id="quizCertWa">💬 إرسال شهادة آيات الدرس واتساب</button> '+
+          '<button class="btn ghost" id="quizReport">📝 تقرير الأهل بآيات الدرس</button></div>'+
+          '<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="quizCert">🎓 عرض الشهادة وتحميلها</button>'+
+          '<button class="btn ghost" id="quizAgain">🔄 اختبار جديد</button>'+
+          (nx?'<button class="btn teal" id="quizNextLesson">🎯 آيات الدرس التالية: '+lessonLabel(nx)+'</button>':"")+
+          '<button class="btn ghost" id="quizNext">السورة التالية ←</button></div></div>';
+        award(stars*3,"من اختبار "+lessonLabel(r)+" من سورة "+s.name,{intensity:"grand",
+          icon:"🎯",
+          title:"أتممت "+lessonLabel(r)+" من سورة "+s.name+"! 🎯",
+          detail:"شهادة إتمام "+lessonLabel(r)+" وتقرير الأهل جاهزان باسمك"+
+            (nx?"، والدرس التالي المقترح: "+lessonLabel(nx):"، وهذه آخر آيات السورة 🎉"),
+          starRow:stars,starRowTotal:3,
+          buttons:[{label:"💬 إرسال شهادتي واتساب",cls:"wa",fn:()=>sendSurahCertWhatsApp(s)},
+                   {label:"📝 تقرير الأهل",cls:"ghost",fn:()=>$("#lessonReport").click()},
+                   {label:"🎓 شهادتي",cls:"ghost",fn:()=>$("#lessonCert").click()},
+                   {label:"تابع يا بطل ⭐"}]});
+        syncExport();refreshStars();renderHome();
+        $("#quizCertWa").addEventListener("click",()=>sendSurahCertWhatsApp(s));
+        $("#quizReport").addEventListener("click",()=>$("#lessonReport").click());
+        $("#quizCert").addEventListener("click",()=>$("#lessonCert").click());
+        $("#quizAgain").addEventListener("click",()=>$("#startQuiz").click());
+        const qnx=$("#quizNextLesson");
+        if(qnx)qnx.addEventListener("click",()=>{setLessonRange(s.n,nx.from,nx.to);
+          const el=$("#lessonCard");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
+        $("#quizNext").addEventListener("click",()=>openSurah(Math.min(114,s.n+1)));
+        return}
       const prev=S.done[s.n]||0;
       const juzWasComplete=ajzaForSurah(s.n).filter(j=>juzProgress(j).complete);
       if(stars>prev)S.done[s.n]=stars;
@@ -2476,14 +2816,14 @@ $("#startQuiz").addEventListener("click",async()=>{
                  {label:"🎓 شهادتي",cls:"ghost",fn:()=>{
                     $("#certName").value=S.name||$("#certName").value;
                     $("#certSurah").value=String(s.n);$("#certType").value="surah";
-                    showView("family");makeCertificate()}},
+                    syncCertLessonUI();showView("family");makeCertificate()}},
                  {label:"تابع يا بطل ⭐"}]});
       renderMap();renderSurahGrid();refreshStars();renderHome();
       $("#quizCertWa").addEventListener("click",()=>sendSurahCertWhatsApp(s));
       $("#quizCert").addEventListener("click",()=>{
         $("#certName").value=S.name||$("#certName").value;
         $("#certSurah").value=String(s.n);$("#certType").value="surah";
-        showView("family");makeCertificate()});
+        syncCertLessonUI();showView("family");makeCertificate()});
       $("#quizAgain").addEventListener("click",()=>$("#startQuiz").click());
       $("#quizNext").addEventListener("click",()=>openSurah(Math.min(114,s.n+1)));
     }};
@@ -2492,6 +2832,7 @@ $("#startQuiz").addEventListener("click",async()=>{
 
 /* ===== ألعاب هذه السورة: تحت كل سورة، من آياتها وكلماتها نفسها ===== */
 function nextAyahQ(s){
+  if(s.a.length<2)return completeAyahQ(s);
   const cand=[];
   for(let i=0;i<s.a.length-1;i++)
     if(s.a[i].split(" ").length<=16&&s.a[i+1].split(" ").length<=16)cand.push(i);
@@ -2500,14 +2841,16 @@ function nextAyahQ(s){
   const answer=s.a[i+1];
   const pool=[...new Set(s.a.filter((tx,j)=>j!==i+1&&tx!==answer&&tx.split(" ").length<=16))];
   const wrongs=pick(pool,optCount()-1);
-  if(wrongs.length<optCount()-1){
+  if(!s._range&&wrongs.length<optCount()-1){
     const extra=pick(AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a)
       .filter(tx=>tx.split(" ").length<=10&&tx!==answer&&!wrongs.includes(tx)),
       optCount()-1-wrongs.length);
     wrongs.push(...extra)}
   const opts=shuffle([answer,...wrongs]);
-  return {html:"ما الآية التي تأتي بعد هذه الآية في سورة "+s.name+'؟<br><span class="quran">'+escapeHtml(s.a[i])+"</span>",
-    options:opts.map(tx=>({t:escapeHtml(tx),quran:true})),answer:opts.indexOf(answer)}}
+  return {html:"ما الآية التي تأتي بعد هذه الآية في سورة "+s.name+
+      (s._range?" ("+lessonLabel(s._range)+")":"")+'؟<br><span class="quran">'+escapeHtml(s.a[i])+"</span>",
+    options:opts.map(tx=>({t:escapeHtml(tx),quran:true})),answer:opts.indexOf(answer),
+    note:lessonOptNote(s,opts.length,optCount())}}
 function hearWordQ(s){
   const cand=s.a.map((tx,i)=>[tx,i]).filter(([tx])=>{const w=tx.split(" ").length;return w>=3&&w<=14});
   const pair=cand.length?cand[Math.floor(Math.random()*cand.length)]:[s.a[0],0];
@@ -2519,7 +2862,9 @@ function hearWordQ(s){
     list.forEach(w=>{const t=stripMarks(w);
       if(t.length>2&&!inAyah.has(t)&&!seen.has(t)){seen.add(t);out.push(w)}});return out};
   let distractors;
-  if(S.age===1){ /* الصغار ٤–٦: الكلمات المشتتة من السورة نفسها فقط */
+  if(s._range){ /* آيات الدرس: الكلمات المشتتة من آيات الدرس نفسها فقط، لكل الأعمار */
+    distractors=pick(uniqWords(s.a.join(" ").split(" ")),optCount()-1)}
+  else if(S.age===1){ /* الصغار ٤–٦: الكلمات المشتتة من السورة نفسها فقط */
     distractors=pick(uniqWords(s.a.join(" ").split(" ")),optCount()-1);
     if(distractors.length<optCount()-1){ /* سورة قصيرة جداً: كلمات قصيرة مألوفة من جزء عمّ */
       const taken=new Set(distractors.map(w=>stripMarks(w)));
@@ -2530,10 +2875,37 @@ function hearWordQ(s){
     const pool=uniqWords(s.a.join(" ").split(" ").concat(AMMA_LIST.flatMap(x=>x.a.join(" ").split(" "))));
     distractors=pick(pool,optCount()-1)}
   const opts=shuffle([answer,...distractors]);
-  return {html:"👂 اضغط «اسمع الآية» ثم اصطد كلمة سمعتها فيها من سورة "+s.name+
+  return {note:lessonOptNote(s,opts.length,optCount()),
+    html:"👂 اضغط «اسمع الآية» ثم اصطد كلمة سمعتها فيها من سورة "+s.name+
+      (s._range?" ("+lessonLabel(s._range)+")":"")+
       '<br><button class="btn teal small" type="button" id="hearPlayBtn" style="margin-top:8px">🔊 اسمع الآية</button>',
     options:opts.map(tx=>({t:escapeHtml(tx),quran:true})),answer:opts.indexOf(answer),ayah:idx}}
 function surahTrueFalseQ(s){
+  if(s._range){const r=s._range,fake=Math.random()<.5;
+    const kind=Math.floor(Math.random()*4);let statement,truth;
+    if(kind===0){const c=(r.to-r.from+1)+(fake?2:0);
+      statement="عدد آيات درسك في سورة "+s.name+" هو "+arNum(c)+" آيات";truth=!fake}
+    else if(kind===1&&s.a.length>1){
+      const i=Math.floor(Math.random()*(s.a.length-1));
+      const others=s.a.filter(tx=>tx!==s.a[i+1]);
+      const shown=fake&&others.length?others[Math.floor(Math.random()*others.length)]:s.a[i+1];
+      statement="الآية التي تأتي بعد «"+s.a[i]+"» في آيات درسك هي «"+shown+"»";
+      truth=shown===s.a[i+1]}
+    else if(kind===2){
+      const inTxt=stripMarks(s.a.join(" "));
+      const words=[...new Set(s.a.join(" ").split(/\s+/).filter(w=>stripMarks(w).length>2))];
+      let w=words[Math.floor(Math.random()*words.length)];
+      if(fake){const outside=[...new Set(AMMA_LIST.filter(x=>x.n!==s.n)
+          .flatMap(x=>x.a.join(" ").split(/\s+/)))]
+          .filter(x=>stripMarks(x).length>2&&!inTxt.includes(stripMarks(x)));
+        if(outside.length)w=outside[Math.floor(Math.random()*outside.length)]}
+      statement="كلمة «"+w+"» موجودة في آيات درسك ("+lessonLabel(r)+") من سورة "+s.name;
+      truth=inTxt.includes(stripMarks(w))}
+    else{const first=s.a[0].split(" ").slice(0,4).join(" ");
+      const other=fake&&s.a.length>1?s.a[s.a.length-1].split(" ").slice(0,4).join(" "):first;
+      statement="تبدأ آيات درسك (الآية "+arNum(r.from)+") من سورة "+s.name+" بـ: «"+other+"…»";
+      truth=other===first}
+    return {html:statement,options:[{t:"✅ صواب"},{t:"❌ خطأ"}],answer:truth?0:1}}
   const kind=Math.floor(Math.random()*5),fake=Math.random()<.5;
   let statement,truth;
   if(kind===0){const c=fake?surahCount(s)+2:surahCount(s);
@@ -2594,35 +2966,54 @@ function sgProgress(done,total,stars,label){
   $("#surahGameProgressLabel").textContent=label||("التقدم "+arNum(done)+" من "+arNum(total));
   $("#surahGameProgressBar").style.width=(total?Math.round(done/total*100):0)+"%";
   $("#surahGameStars").textContent="⭐ "+arNum(stars||0)}
-function sgDoneMap(s){S.surahGames=S.surahGames||{};S.surahGames[s.n]=S.surahGames[s.n]||{};
-  return S.surahGames[s.n]}
+function sgDoneMap(s){S.surahGames=S.surahGames||{};
+  const r=s._range||lessonRange(s.n);
+  const k=r?s.n+"|"+r.from+"-"+r.to:s.n;
+  S.surahGames[k]=S.surahGames[k]||{};
+  return S.surahGames[k]}
 function surahGameDone(box,s,stars,msg,label,gameId){
   sgClearTimers();
-  if(gameId)sgDoneMap(s)[gameId]=true;
+  const r=s._range||lessonRange(s.n);
+  const full=surahByN(s.n),nx=r?nextLessonRange(full,r):null;
+  if(gameId){sgDoneMap(s)[gameId]=true;
+    recordLessonResult(s,"game",gameId,label,Math.max(1,stars),msg)}
   const set=AGE_GAMES[S.age]||AGE_GAMES[2];
   const doneCount=set.filter(g=>sgDoneMap(s)[g.id]).length;
   const allDone=doneCount===set.length;
-  sgProgress(set.length,set.length,stars,"ألعاب عمرك في سورة "+s.name+": "+arNum(doneCount)+" من "+arNum(set.length));
+  const where=r?("آيات درسك ("+lessonLabel(r)+") من سورة "+s.name):("سورة "+s.name);
+  sgProgress(set.length,set.length,stars,"ألعاب عمرك في "+where+": "+arNum(doneCount)+" من "+arNum(set.length));
   box.innerHTML='<div class="q-box" style="text-align:center"><div style="font-size:3rem">'+(allDone?"🏆🎉":"🎉")+'</div>'+
     '<div class="q-text">'+msg+'</div>'+
-    (allDone?'<p class="badge gold">أنهيت كل ألعاب عمرك في سورة '+s.name+'! أنت بطل السورة 🌟</p>'
-            :'<p class="muted">أنهيت '+arNum(doneCount)+' من '+arNum(set.length)+' ألعاب لعمرك في هذه السورة، واصل يا بطل!</p>')+
-    '<div class="cert-cta"><div class="q-text" style="margin-bottom:8px">🎓 شهادة إتمام سورة '+s.name+' باسم '+(S.name?escapeHtml(S.name):"البطل")+' وتاريخ اليوم</div>'+
-    '<button class="btn wa" id="sgCertWa">💬 إرسال شهادة إتمام السورة واتساب</button></div>'+
+    (r?'<p><span class="badge gold">🎯 لعبت بآيات درسك فقط: '+lessonLabel(r)+' من سورة '+s.name+'</span></p>':"")+
+    (allDone?'<p class="badge gold">أنهيت كل ألعاب عمرك في '+where+'! أنت بطلها 🌟</p>'
+            :'<p class="muted">أنهيت '+arNum(doneCount)+' من '+arNum(set.length)+' ألعاب لعمرك في '+where+'، واصل يا بطل!</p>')+
+    '<div class="cert-cta"><div class="q-text" style="margin-bottom:8px">🎓 '+
+      (r?"شهادة إتمام "+lessonLabel(r)+" من سورة "+s.name:"شهادة إتمام سورة "+s.name)+
+      ' باسم '+(S.name?escapeHtml(S.name):"البطل")+' وتاريخ اليوم</div>'+
+    '<button class="btn wa" id="sgCertWa">💬 إرسال الشهادة واتساب</button>'+
+    (r?' <button class="btn ghost" id="sgReport">📝 تقرير الأهل بآيات الدرس</button>':"")+
+    '</div>'+
     '<div class="row" style="justify-content:center;margin-top:12px">'+
     '<button class="btn" id="sgAgain">🔄 العب من جديد</button>'+
     '<button class="btn ghost" id="sgQuiz">✏️ اختبار الحفظ</button>'+
+    (nx?'<button class="btn teal" id="sgNextLesson">🎯 آيات الدرس التالية: '+lessonLabel(nx)+'</button>':"")+
     '<button class="btn ghost" id="sgNextSurah">السورة التالية ←</button></div></div>';
-  award(Math.max(1,stars),"من لعبة "+label+" في سورة "+s.name,{
+  award(Math.max(1,stars),"من لعبة "+label+" في "+where,{
     intensity:allDone?"grand":"small",icon:allDone?"🏆":"🎉",
-    title:allDone?("بطل سورة "+s.name+"! 🏆"):("أنهيت لعبة "+label+"!"),
-    detail:allDone?("أنهيت كل ألعاب عمرك في سورة "+s.name+"، أنت بطل السورة 🌟")
-                  :("في سورة "+s.name+" · أنهيت "+arNum(doneCount)+" من "+arNum(set.length)+" ألعاب لعمرك، واصل!"),
-    buttons:[{label:"💬 إرسال شهادتي واتساب",cls:"wa",fn:()=>sendSurahCertWhatsApp(s)},
+    title:allDone?("بطل "+where+"! 🏆"):("أنهيت لعبة "+label+"!"),
+    detail:allDone?("أنهيت كل ألعاب عمرك في "+where+"، أنت بطلها 🌟")
+                  :("في "+where+" · أنهيت "+arNum(doneCount)+" من "+arNum(set.length)+" ألعاب لعمرك، واصل!"),
+    buttons:[{label:"💬 إرسال شهادتي واتساب",cls:"wa",fn:()=>sendSurahCertWhatsApp(full)},
+             ...(r?[{label:"📝 تقرير الأهل",cls:"ghost",fn:()=>$("#lessonReport").click()}]:[]),
              {label:"🔄 العب من جديد",cls:"ghost",fn:()=>startSurahGame(currentSurahGame)},
              {label:"تابع يا بطل ⭐"}]});
-  syncExport();renderSurahGridOnly(s);
-  box.querySelector("#sgCertWa").addEventListener("click",()=>sendSurahCertWhatsApp(s));
+  syncExport();renderSurahGridOnly(full);
+  box.querySelector("#sgCertWa").addEventListener("click",()=>sendSurahCertWhatsApp(full));
+  const repBtn=box.querySelector("#sgReport");
+  if(repBtn)repBtn.addEventListener("click",()=>$("#lessonReport").click());
+  const nxBtn=box.querySelector("#sgNextLesson");
+  if(nxBtn)nxBtn.addEventListener("click",()=>{setLessonRange(s.n,nx.from,nx.to);
+    const el=$("#surahGamesCard");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
   box.querySelector("#sgAgain").addEventListener("click",()=>startSurahGame(currentSurahGame));
   box.querySelector("#sgQuiz").addEventListener("click",()=>{
     $("#startQuiz").scrollIntoView({behavior:"smooth",block:"center"});
@@ -2631,33 +3022,41 @@ function surahGameDone(box,s,stars,msg,label,gameId){
 }
 /* شهادة إتمام السورة: صورة بالاسم والتاريخ تُشارك واتساب بضغطة واحدة */
 async function sendSurahCertWhatsApp(s){
+  const r=lessonRange(s.n);
   $("#certName").value=S.name||$("#certName").value;
-  $("#certSurah").value=String(s.n);$("#certType").value="surah";
+  $("#certSurah").value=String(s.n);$("#certType").value=r?"lesson":"surah";
+  syncCertLessonUI();
   makeCertificate({quiet:true});
   const info=certInfo();
   let dateStr="";try{dateStr=new Date().toLocaleDateString("ar-EG",
     {weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){}
-  const text="🎓 شهادة إتمام سورة "+s.name+"\n"+info.share+
+  const title=r?("شهادة إتمام "+lessonLabel(r)+" من سورة "+s.name)
+               :("شهادة إتمام سورة "+s.name);
+  const fname=r?("شهادة-آيات-الدرس-سورة-"+s.name+"-"+r.from+"-"+r.to+".png")
+               :("شهادة-إتمام-سورة-"+s.name+".png");
+  const text="🎓 "+title+"\n"+info.share+
     (dateStr?"\n📅 التاريخ: "+dateStr:"")+"\nبارك الله فيك يا "+info.name+" 🌟";
   try{
-    const blob=await new Promise(r=>certCanvas.toBlob(r,"image/png"));
-    const file=new File([blob],"شهادة-إتمام-سورة-"+s.name+".png",{type:"image/png"});
+    const blob=await new Promise(r2=>certCanvas.toBlob(r2,"image/png"));
+    const file=new File([blob],fname,{type:"image/png"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],text:text,title:"شهادة إتمام سورة "+s.name});
+      await navigator.share({files:[file],text:text,title:title});
       toast("أُرسلت الشهادة، اختر واتساب من قائمة المشاركة 💬");return}
     throw 0;
   }catch(e){
     if(e&&e.name==="AbortError")return;
     const a=document.createElement("a");
     a.href=certCanvas.toDataURL("image/png");
-    a.download="شهادة-إتمام-سورة-"+s.name+".png";a.click();
+    a.download=fname;a.click();
     waShare(text);
     toast("حُمّلت صورة الشهادة وفُتح واتساب: أرفق الصورة مع النص 💬");
   }
 }
 /* سؤال اختيار من متعدد بصوت وحركة، وأزرار كبيرة للصغار */
 function sgMCQ(box,q,onDone,big){
-  box.innerHTML='<div class="q-box"><div class="q-text">'+q.html+'</div><div class="opts'+(big?" big-opts":"")+(q.bubble?" bubble-opts":"")+'">'+
+  box.innerHTML='<div class="q-box"><div class="q-text">'+q.html+'</div>'+
+    (q.note?'<p class="muted small">'+q.note+'</p>':"")+
+    '<div class="opts'+(big?" big-opts":"")+(q.bubble?" bubble-opts":"")+'">'+
     q.options.map((o,i)=>'<button class="opt'+(big?" big":"")+(o.quran?" quran":"")+'" data-i="'+i+'">'+o.t+'</button>').join("")+
     '</div><div class="feedback"></div></div>';
   const fb=box.querySelector(".feedback");let tries=0;
@@ -2678,11 +3077,11 @@ function sgRounds(box,s,total,makeQ,starsPer,label,gameId,big){
   const step=()=>{
     if(round>=total){surahGameDone(box,s,Math.max(2,score*starsPer),
       "انتهت اللعبة! أجبت صح من أول مرة في "+arNum(score)+" من "+arNum(total)+" في سورة "+s.name+" 🎉",label,gameId);return}
-    sgProgress(round,total,score*starsPer,"السؤال "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name);
+    sgProgress(round,total,score*starsPer,"السؤال "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
     round++;
     const q=makeQ();
     sgMCQ(box,q,perfect=>{if(perfect)score++;
-      sgProgress(round,total,score*starsPer,"السؤال "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name);
+      sgProgress(round,total,score*starsPer,"السؤال "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
       step()},big)};
   step();
 }
@@ -2695,11 +3094,13 @@ function repeatAyahQ(s){ // اسمع وردّد: أي آية سمعت؟
   const [text,idx]=sgShortAyah(s,10);
   const pool=[...new Set(s.a.filter((t,j)=>j!==idx&&t!==text&&t.split(" ").length<=10))];
   let wrongs=pick(pool,2);
-  if(wrongs.length<2)wrongs=wrongs.concat(pick(
+  if(!s._range&&wrongs.length<2)wrongs=wrongs.concat(pick(
     AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a).filter(t=>t.split(" ").length<=8&&t!==text),
     2-wrongs.length));
   const opts=shuffle([text,...wrongs]);
-  return {html:"🔁 اضغط «اسمع الآية» وردّدها بصوتك مع القارئ، ثم اضغط الآية التي سمعتها من سورة "+s.name+
+  return {note:lessonOptNote(s,opts.length,3),
+    html:"🔁 اضغط «اسمع الآية» وردّدها بصوتك مع القارئ، ثم اضغط الآية التي سمعتها من سورة "+s.name+
+      (s._range?" ("+lessonLabel(s._range)+")":"")+
       '<br><button class="btn teal" type="button" id="hearPlayBtn" style="margin-top:8px">🔊 اسمع الآية وردّد</button>',
     options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(text),ayah:idx,surah:s}}
 function repeatedWordQ(s){ // الكلمة المكررة في فقاعات
@@ -2713,46 +3114,80 @@ function repeatedWordQ(s){ // الكلمة المكررة في فقاعات
     const shown=allWords.find(w=>stripMarks(w)===answer)||answer;
     const wrongs=pick(allWords.filter(w=>freq[stripMarks(w)]===1),2+sgLevel());
     const opts=shuffle([shown,...wrongs]);
-    return {html:"🫧 أي كلمة تتكرر أكثر من مرة في سورة "+s.name+"؟ فرقع فقاعتها!",
-      options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(shown),bubble:true}}
+    return {html:"🫧 أي كلمة تتكرر أكثر من مرة في "+
+        (s._range?"آيات درسك ("+lessonLabel(s._range)+") من سورة ":"سورة ")+s.name+"؟ فرقع فقاعتها!",
+      options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(shown),bubble:true,
+      note:lessonOptNote(s,opts.length,3+sgLevel())}}
   const [text]=sgShortAyah(s,12);
   const inWords=[...new Set(text.split(" ").filter(w=>stripMarks(w).length>2))];
   const answer=inWords[Math.floor(Math.random()*inWords.length)];
-  const wrongs=pick(AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a.join(" ").split(" "))
-    .filter(w=>stripMarks(w).length>2&&!text.includes(stripMarks(w))),2+sgLevel());
-  const opts=shuffle([answer,...[...new Set(wrongs)]]);
-  return {html:'🫧 فرقع فقاعة الكلمة الموجودة في هذه الآية من سورة '+s.name+
+  const wrongPool=s._range?s.a.join(" ").split(" ")
+    :AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a.join(" ").split(" "));
+  const wrongs=pick([...new Set(wrongPool)]
+    .filter(w=>stripMarks(w).length>2&&!stripMarks(text).includes(stripMarks(w))),2+sgLevel());
+  const opts=shuffle([answer,...wrongs]);
+  return {note:lessonOptNote(s,opts.length,3+sgLevel()),
+    html:'🫧 فرقع فقاعة الكلمة الموجودة في هذه الآية من سورة '+s.name+
       ':<br><span class="quran">'+escapeHtml(text)+'</span>',
     options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(answer),bubble:true}}
-function lastAyahQ(s){ // قل آخر جملة بالسورة
+function lastAyahQ(s){ // قل آخر جملة بالسورة (أو بآيات الدرس عند تحديدها)
   const last=s.a[s.a.length-1];
+  const where=s._range?"آيات درسك ("+lessonLabel(s._range)+") من سورة "+s.name:"سورة "+s.name;
   if(sgLevel()>=2&&Math.random()<.5){
     const words=last.split(" ");
     const answer=words[words.length-1];
     const pool=[...new Set(s.a.flatMap(t=>t.split(" ")).filter(w=>stripMarks(w)!==stripMarks(answer)&&stripMarks(w).length>1))];
     const opts=shuffle([answer,...pick(pool,3)]);
-    return {html:"🏁 ما آخر كلمة في سورة "+s.name+"؟ قلها من ذاكرتك ثم اخترها",
-      options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(answer)}}
+    return {html:"🏁 ما آخر كلمة في "+where+"؟ قلها من ذاكرتك ثم اخترها",
+      options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(answer),
+      note:lessonOptNote(s,opts.length,4)}}
   const pool=[...new Set(s.a.slice(0,-1).filter(t=>t!==last&&t.split(" ").length<=16))];
   let wrongs=pick(pool,3);
-  if(wrongs.length<3)wrongs=wrongs.concat(pick(
+  if(!s._range&&wrongs.length<3)wrongs=wrongs.concat(pick(
     AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a).filter(t=>t.split(" ").length<=12&&t!==last),
     3-wrongs.length));
   const opts=shuffle([last,...wrongs]);
-  return {html:"🏁 قل آخر جملة بالسورة: ما آخر آية في سورة "+s.name+"؟",
-    options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(last)}}
+  return {html:"🏁 قل آخر جملة: ما آخر آية في "+where+"؟",
+    options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(last),
+    note:lessonOptNote(s,opts.length,4)}}
 function ayahNumberQ(s){
   const cand=s.a.map((t,i)=>[t,i]).filter(([t])=>t.split(" ").length<=16);
   const [text,idx]=cand.length?cand[Math.floor(Math.random()*cand.length)]:[s.a[0],0];
-  const correct=idx+1,total=surahCount(s);
-  const nums=new Set([correct]);
-  while(nums.size<Math.min(4,total)){
+  const correct=idx+(s._range?s._range.from:1);
+  const total=s._fullCount||surahCount(s);
+  const lo=s._range&&s.a.length>=4?s._range.from:1;
+  const hi=s._range&&s.a.length>=4?s._range.to:total;
+  const nums=new Set([correct]);let guard=0;
+  while(nums.size<Math.min(4,hi-lo+1)&&guard++<80){
     const d=[1,-1,2,-2,3,-3,5,-5][Math.floor(Math.random()*8)];
-    const v=correct+d;if(v>=1&&v<=total)nums.add(v)}
+    const v=correct+d;if(v>=lo&&v<=hi)nums.add(v)}
   const opts=shuffle([...nums]);
-  return {html:'🔢 ما رقم هذه الآية في سورة '+s.name+'؟<br><span class="quran">'+escapeHtml(text)+'</span>',
-    options:opts.map(n=>({t:"الآية "+arNum(n)})),answer:opts.indexOf(correct)}}
+  return {html:'🔢 ما رقم هذه الآية في سورة '+s.name+
+      (s._range?' (من آيات درسك '+lessonLabel(s._range)+')':'')+
+      '?<br><span class="quran">'+escapeHtml(text)+'</span>',
+    options:opts.map(n=>({t:"الآية "+arNum(n)})),answer:opts.indexOf(correct),
+    note:lessonOptNote(s,opts.length,4)}}
 function branchQ(s){ // في أي فرع من الخريطة الذهنية؟
+  if(s._range){const full=surahByN(s.n),r=s._range;
+    const parts=mmParts(full);
+    let branches=[];
+    parts.forEach((part,pi)=>{branches=branches.concat(
+      mmBranchesFor(full,part,pi,parts.length).filter(b=>!b.lesson))});
+    const overlap=branches.filter(b=>b.to>=r.from&&b.from<=r.to);
+    const b=overlap.length?overlap[Math.floor(Math.random()*overlap.length)]:branches[0];
+    const lo=Math.max(b.from,r.from),hi=Math.min(b.to,r.to);
+    const ai=lo+Math.floor(Math.random()*Math.max(1,hi-lo+1));
+    const phrase=mmPhrase(full,ai-1);
+    let wrongs=pick([...new Set(branches.filter(x=>x.label!==b.label).map(x=>x.label))],3);
+    if(wrongs.length<3){
+      const extra=Object.values(MM_THEMES).flat().map(d=>d[2])
+        .filter(l=>l!==b.label&&!wrongs.includes(l));
+      wrongs=wrongs.concat(pick(extra,3-wrongs.length))}
+    const opts=shuffle([b.label,...wrongs]);
+    return {html:'🧠 في الخريطة الذهنية لسورة '+s.name+
+        '، إلى أي فرع تنتمي هذه العبارة من آيات درسك ('+lessonLabel(r)+')؟'+
+        '<br><span class="quran">'+escapeHtml(phrase)+'</span>',
+      options:opts.map(t=>({t:escapeHtml(t)})),answer:opts.indexOf(b.label)}}
   const parts=mmParts(s);
   const pi=Math.floor(Math.random()*parts.length);
   const branches=mmBranchesFor(s,parts[pi],pi,parts.length).filter(b=>!b.lesson);
@@ -2770,16 +3205,18 @@ function branchQ(s){ // في أي فرع من الخريطة الذهنية؟
     options:opts.map(t=>({t:escapeHtml(t)})),answer:opts.indexOf(b.label)}}
 function tafsirQ(s){
   if(s.tafsir&&s.tafsir.length===s.a.length){
-    const cand=s.a.map((t,i)=>i).filter(i=>s.a[i].split(" ").length<=16&&s.tafsir[i].length<=220);
-    if(cand.length>=4){
+    const cand=s.a.map((t,i)=>i).filter(i=>s.a[i].split(" ").length<=16&&s.tafsir[i]&&s.tafsir[i].length<=220);
+    if(cand.length>=(s._range?2:4)){
       const idx=cand[Math.floor(Math.random()*cand.length)];
       const trunc=t=>t.length>110?t.slice(0,110)+"…":t;
       const answer=trunc(s.tafsir[idx]);
       const wrongs=pick(cand.filter(i=>i!==idx),3).map(i=>trunc(s.tafsir[i]));
       const opts=shuffle([answer,...wrongs]);
-      return {html:'📖 ما تفسير هذه الآية من سورة '+s.name+' في التفسير الميسّر؟'+
+      return {html:'📖 ما تفسير هذه الآية من سورة '+s.name+
+          (s._range?' ('+lessonLabel(s._range)+')':'')+' في التفسير الميسّر؟'+
           '<br><span class="quran">'+escapeHtml(s.a[idx])+'</span>',
-        options:opts.map(t=>({t:escapeHtml(t)})),answer:opts.indexOf(answer)}}}
+        options:opts.map(t=>({t:escapeHtml(t)})),answer:opts.indexOf(answer),
+        note:lessonOptNote(s,opts.length,4)}}}
   return meaningQ(s)}
 /* ===== ألعاب الصغار المرحة ===== */
 const BALLOON_COLORS=["#ff5d8f","#ffb52e","#2dd4bf","#7c6cff","#4ade80","#38bdf8"];
@@ -2788,7 +3225,7 @@ function balloonGame(box,s,label){
   const step=()=>{
     if(round>=total){surahGameDone(box,s,Math.max(2,score*2),
       "فرقعت بالونات كلمات سورة "+s.name+"! أصبت من أول مرة في "+arNum(score)+" من "+arNum(total)+" 🎈",label,"balloons");return}
-    sgProgress(round,total,score*2,"الجولة "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name);
+    sgProgress(round,total,score*2,"الجولة "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
     round++;
     const q=hearWordQ(s);q.surah=s;
     const words=q.options.map(o=>o.t);
@@ -2807,7 +3244,7 @@ function balloonGame(box,s,label){
       if(+b.dataset.i===q.answer){done=true;b.classList.add("popped");sgSound("pop");
         fb.textContent="💥🎉 فرقعت البالون الصحيح! أحسنت يا بطل";fb.className="feedback ok";
         if(tries===0)score++;
-        sgProgress(round,total,score*2,"الجولة "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name);
+        sgProgress(round,total,score*2,"الجولة "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
         sgTimers.push(setTimeout(step,1150));
       }else{tries++;b.classList.add("sg-shake");sgSound("bad");
         setTimeout(()=>b.classList.remove("sg-shake"),450);
@@ -2820,16 +3257,18 @@ function trainGame(box,s,label,gameId,wordMode){
   const step=()=>{
     if(round>=total){surahGameDone(box,s,Math.max(2,score*2),
       (wordMode?"رتّبت كلمات آيات سورة ":"وصل قطار كلمات سورة ")+s.name+" بنجاح! 🚂",label,gameId);return}
-    sgProgress(round,total,score*2,"الآية "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name);
+    sgProgress(round,total,score*2,"الآية "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
     round++;
     const maxW=wordMode?(sgLevel()===1?5:sgLevel()===2?7:9):(sgLevel()===1?3:sgLevel()===2?4:5);
-    const cand=s.a.map((t,i)=>[t,i]).filter(([t])=>{const w=t.split(" ").length;return w>=3&&w<=maxW});
-    const [text]=cand.length?cand[Math.floor(Math.random()*cand.length)]:sgShortAyah(s,maxW+3);
+    const cand=s.a.map((t,i)=>[t,i]).filter(([t])=>{const w=t.split(" ").length;
+      return w>=(s._range?2:3)&&w<=maxW});
+    const [text]=cand.length?cand[Math.floor(Math.random()*cand.length)]
+      :[[...s.a].sort((a,b)=>a.split(" ").length-b.split(" ").length)[0],0];
     const words=text.split(" ");
     let next=0,errors=0;
     box.innerHTML='<div class="q-box"><div class="q-text">'+(wordMode
-        ?"🔤 رتّب كلمات الآية من سورة "+s.name+" بالضغط عليها بالترتيب الصحيح"
-        :"🚂 ركّب عربات القطار: اضغط كلمات الآية من سورة "+s.name+" بالترتيب حتى يتحرك القطار!")+'</div>'+
+        ?"🔤 رتّب كلمات الآية من سورة "+s.name+(s._range?" ("+lessonLabel(s._range)+")":"")+" بالضغط عليها بالترتيب الصحيح"
+        :"🚂 ركّب عربات القطار: اضغط كلمات الآية من سورة "+s.name+(s._range?" ("+lessonLabel(s._range)+")":"")+" بالترتيب حتى يتحرك القطار!")+'</div>'+
       '<div class="train-track"><span class="train-engine">🚂</span><span class="train-cars" id="trainCars"></span></div>'+
       '<div class="chip-row" style="justify-content:center;margin-top:14px">'+
       shuffle(words.map((w,i)=>({w,i}))).map(x=>
@@ -2844,7 +3283,7 @@ function trainGame(box,s,label,gameId,wordMode){
         c.textContent=words[next];cars.appendChild(c);next++;
         if(next===words.length){if(errors===0)score++;
           fb.textContent="🎉🚂 اكتملت الآية! "+(wordMode?"ترتيب صحيح":"تحرك القطار، توت توت!");fb.className="feedback ok";
-          sgProgress(round,total,score*2,"الآية "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name);
+          sgProgress(round,total,score*2,"الآية "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
           sgTimers.push(setTimeout(step,1300))}
         else{fb.textContent="أحسنت! ما الكلمة التالية؟ ⭐";fb.className="feedback ok"}
       }else{errors++;b.classList.add("sg-shake");sgSound("bad");
@@ -2860,6 +3299,7 @@ function twinGame(box,s,label){
     const extra=[...new Set(s.a.join(" ").split(/\s+/).filter(w=>stripMarks(w).length>2))];
     words=[...new Set(words.concat(extra))]}
   const chosen=pick(words,Math.min(pairsCount,words.length));
+  if(chosen.length<2){sgRounds(box,s,sgRoundsCount(),()=>hearWordQ(s),2,label,"twin",true);return}
   const cards=shuffle(chosen.flatMap(w=>[w,w]));
   let sel=null,done=0,errors=0;
   sgProgress(0,chosen.length,0,"طابق "+arNum(chosen.length)+" أزواج من كلمات سورة "+s.name);
@@ -2889,12 +3329,13 @@ function twinGame(box,s,label){
 function colorGame(box,s,label){
   const words=pick([...new Set(surahKeywords(s).concat(
     s.a.join(" ").split(/\s+/).filter(w=>stripMarks(w).length>2)))],3);
+  if(!words.length){sgRounds(box,s,sgRoundsCount(),()=>hearWordQ(s),2,label,"color",true);return}
   const colors=["#ff5d8f","#ffb52e","#2dd4bf","#7c6cff","#4ade80","#38bdf8","#fb7185","#ffd75e"];
   let idx=0;
   const step=()=>{
     if(idx>=words.length){surahGameDone(box,s,6,
       "لوّنت كلمات سورة "+s.name+" بأجمل الألوان! 🎨",label,"color");return}
-    sgProgress(idx,words.length,idx*2,"كلمة "+arNum(idx+1)+" من "+arNum(words.length)+" · سورة "+s.name);
+    sgProgress(idx,words.length,idx*2,"كلمة "+arNum(idx+1)+" من "+arNum(words.length)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
     box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">🎨 لوّن كلمة من سورة '+s.name+' بلونك المفضل</div>'+
       '<div class="color-word" id="colorWord">'+escapeHtml(words[idx])+'</div>'+
       '<div class="swatches">'+colors.map(c=>
@@ -2913,15 +3354,18 @@ function colorGame(box,s,label){
 }
 /* ===== ألعاب ٧–٩: مطابقة وذاكرة ===== */
 function matchPairs(s){
-  if(MEANINGS[s.n])
-    return pick(MEANINGS[s.n],Math.min(2+sgLevel(),MEANINGS[s.n].length))
+  let meanings=MEANINGS[s.n];
+  if(meanings&&s._range){const txt=stripMarks(s.a.join(" "));
+    meanings=meanings.filter(m=>txt.includes(stripMarks(m[0])))}
+  if(meanings&&meanings.length)
+    return pick(meanings,Math.min(2+sgLevel(),meanings.length))
       .map(m=>({a:m[0],b:m[1],aq:true,bq:false}));
   const pairs=[];
   surahKeywords(s).filter(w=>stripMarks(w).length>=3).forEach(w=>{
     const i=s.a.findIndex(tx=>stripMarks(tx).includes(stripMarks(w)));
     if(i>=0&&!pairs.some(p=>p.bIdx===i))
       pairs.push({a:w,aq:true,bq:true,bIdx:i,
-        b:"الآية "+arNum(i+1)+": "+s.a[i].split(" ").slice(0,5).join(" ")+"…"})});
+        b:"الآية "+arNum(i+(s._range?s._range.from:1))+": "+s.a[i].split(" ").slice(0,5).join(" ")+"…"})});
   return pick(pairs,Math.min(2+sgLevel(),pairs.length));
 }
 function matchGame(box,s,label){
@@ -2932,7 +3376,7 @@ function matchGame(box,s,label){
   const right=shuffle(pairs.map((p,i)=>({t:p.b,i,q:p.bq})));
   sgProgress(0,pairs.length,0,"طابق "+arNum(pairs.length)+" كلمات من سورة "+s.name);
   box.innerHTML='<div class="q-box"><div class="q-text">'+
-    (MEANINGS[s.n]?"طابق كل كلمة من سورة "+s.name+" بمعناها 👇"
+    ((pairs.length&&!pairs[0].bq)?"طابق كل كلمة من سورة "+s.name+" بمعناها 👇"
                   :"طابق كل كلمة من سورة "+s.name+" بالآية التي وردت فيها 👇")+"</div>"+
     '<div class="match-cols"><div class="match-col">'+
     left.map(x=>'<button class="match-btn'+(x.q?" quran":"")+'" data-side="l" data-i="'+x.i+'">'+escapeHtml(x.t)+"</button>").join("")+
@@ -2966,6 +3410,7 @@ function memoryWordsGame(box,s,label){
   if(words.length<pairsCount)
     words=[...new Set(words.concat(s.a.join(" ").split(/\s+/).filter(w=>stripMarks(w).length>2)))];
   const chosen=pick(words,Math.min(pairsCount,words.length));
+  if(chosen.length<2){sgRounds(box,s,sgRoundsCount(),()=>completeAyahQ(s),2,label,"smemory");return}
   const cards=shuffle(chosen.flatMap(w=>[w,w]));
   let open=[],matched=0,tries=0,lock=false;
   sgProgress(0,chosen.length,0,"طابق "+arNum(chosen.length)+" أزواج من كلمات سورة "+s.name);
@@ -2998,10 +3443,11 @@ function typeCompleteGame(box,s,label){
   const step=()=>{
     if(round>=total){surahGameDone(box,s,Math.max(2,score*3),
       "كتبت الكلمات الناقصة من ذاكرتك في "+arNum(score)+" من "+arNum(total)+" آيات من سورة "+s.name+" ⌨️",label,"typecomplete");return}
-    sgProgress(round,total,score*3,"السؤال "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name);
+    sgProgress(round,total,score*3,"السؤال "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
     round++;
-    const cand=s.a.filter(t=>{const w=t.split(" ").length;return w>=4&&w<=16});
-    const text=cand.length?cand[Math.floor(Math.random()*cand.length)]:s.a[0];
+    const cand=s.a.filter(t=>{const w=t.split(" ").length;return w>=(s._range?3:4)&&w<=16});
+    const text=cand.length?cand[Math.floor(Math.random()*cand.length)]
+      :[...s.a].sort((a,b)=>a.split(" ").length-b.split(" ").length)[0];
     const words=text.split(" ");
     const wi=1+Math.floor(Math.random()*(words.length-1));
     const answer=words[wi];
@@ -3019,7 +3465,7 @@ function typeCompleteGame(box,s,label){
       if(norm(input.value)===norm(answer)){sgSound("good");input.disabled=true;
         fb.textContent="🎉 صحيح! الكلمة هي «"+answer+"»";fb.className="feedback ok";
         if(tries===0)score++;
-        sgProgress(round,total,score*3,"السؤال "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name);
+        sgProgress(round,total,score*3,"السؤال "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
         sgTimers.push(setTimeout(step,1200));
       }else{tries++;sgSound("bad");input.classList.add("sg-shake");
         setTimeout(()=>input.classList.remove("sg-shake"),450);
@@ -3039,14 +3485,17 @@ function spotErrorGame(box,s,label){
   const step=()=>{
     if(round>=total){surahGameDone(box,s,Math.max(2,score*3),
       "اكتشفت الكلمة الغريبة في "+arNum(score)+" من "+arNum(total)+" آيات من سورة "+s.name+" 🕵️",label,"spoterror");return}
-    sgProgress(round,total,score*3,"السؤال "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name);
+    sgProgress(round,total,score*3,"السؤال "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
     round++;
-    const cand=s.a.filter(t=>{const w=t.split(" ").length;return w>=4&&w<=14});
-    const text=cand.length?cand[Math.floor(Math.random()*cand.length)]:s.a[0];
+    const cand=s.a.filter(t=>{const w=t.split(" ").length;return w>=(s._range?3:4)&&w<=14});
+    const text=cand.length?cand[Math.floor(Math.random()*cand.length)]
+      :[...s.a].sort((a,b)=>a.split(" ").length-b.split(" ").length)[0];
     const words=text.split(" ");
     const wi=1+Math.floor(Math.random()*(words.length-1));
     const inSet=new Set(words.map(w=>stripMarks(w)));
-    const pool=[...new Set(AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a.join(" ").split(" "))) ]
+    let pool=s._range?[...new Set(s.a.join(" ").split(/\s+/))]
+      .filter(w=>stripMarks(w).length>2&&!inSet.has(stripMarks(w))):[];
+    if(!pool.length)pool=[...new Set(AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a.join(" ").split(" "))) ]
       .filter(w=>stripMarks(w).length>2&&!inSet.has(stripMarks(w)));
     const fake=pool[Math.floor(Math.random()*pool.length)];
     const shown=words.map((w,i)=>i===wi?fake:w);
@@ -3062,7 +3511,7 @@ function spotErrorGame(box,s,label){
         fb.innerHTML="🎉 أحسنت! «"+escapeHtml(fake)+"» ليست من الآية، والصحيحة «"+escapeHtml(words[wi])+"»";
         fb.className="feedback ok";
         if(tries===0)score++;
-        sgProgress(round,total,score*3,"السؤال "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name);
+        sgProgress(round,total,score*3,"السؤال "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
         sgTimers.push(setTimeout(step,1700));
       }else{tries++;b.classList.add("used","sg-shake");b.disabled=true;sgSound("bad");
         fb.textContent="هذه الكلمة من الآية فعلاً، ابحث عن الغريبة 🔍";fb.className="feedback no"}
@@ -3099,12 +3548,21 @@ function renderSurahGridOnly(s){
 }
 function renderSurahGames(s){
   sgClearTimers();
-  $("#surahGamesTitle").textContent="🎲 ألعاب سورة "+s.name+" حسب عمرك";
-  $("#surahGamesDesc").textContent="ألعاب جديدة مصنوعة من آيات سورة "+s.name+
+  const r=lessonRange(s.n);
+  $("#surahGamesTitle").textContent="🎲 ألعاب سورة "+s.name+" حسب عمرك"+
+    (r?" · 🎯 "+lessonLabel(r):"");
+  $("#surahGamesDesc").textContent=r?
+    "ألعاب مصنوعة من آيات درسك فقط ("+lessonLabel(r)+" من سورة "+s.name+
+    ") وكلماتها نفسها، لكل الأعمار: لا تأتي أي أسئلة من خارج هذه الآيات، وقد تقلّ الجولات أو الخيارات إذا كانت الآيات قليلة. أنهِ ألعاب عمرك واختبار الحفظ ثم أرسل شهادة إتمام "+lessonLabel(r)+" وتقرير الأهل واتساب 🎓":
+    "ألعاب جديدة مصنوعة من آيات سورة "+s.name+
     " وكلماتها نفسها، ولكل عمر ألعابه الخاصة. أنهِ ألعاب عمرك واختبار الحفظ ثم أرسل شهادة إتمام السورة واتساب 🎓";
+  const gb=$("#gamesLessonBadge");
+  if(gb)gb.textContent=r?"🎯 تلعب بآيات درسك فقط: "+lessonLabel(r):
+    "🎯 حدّد آيات درسك فتلعب بها فقط";
   $$("#surahAgeSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.sage===S.age));
   $$("#surahLevelSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.slevel===sgLevel()));
-  $("#surahGamesAgeNote").textContent=AGE_NOTE[S.age]||AGE_NOTE[2];
+  $("#surahGamesAgeNote").textContent=(AGE_NOTE[S.age]||AGE_NOTE[2])+
+    (r?" 🎯 وكلها الآن من آيات درسك ("+lessonLabel(r)+") فقط.":"");
   renderSurahGridOnly(s);
   $("#surahGameStage").hidden=true;
   $("#surahGameProgressWrap").hidden=true;
@@ -3131,7 +3589,9 @@ async function startSurahGame(id){
   if(!g)return;
   const stage=$("#surahGameStage"),box=$("#surahGameBox");
   stage.hidden=false;
-  $("#surahGameTitle").textContent=g.ic+" "+g.nm+" · سورة "+s.name;
+  const lr0=lessonRange(s.n);
+  $("#surahGameTitle").textContent=g.ic+" "+g.nm+" · سورة "+s.name+
+    (lr0?" · 🎯 "+lessonLabel(lr0):"");
   stage.scrollIntoView({behavior:"smooth",block:"start"});
   if(!s.a){
     box.innerHTML='<div class="loading-box"><span class="spin">🌙</span><br>جارٍ جلب آيات سورة '+s.name+" للعبة…</div>";
@@ -3143,32 +3603,35 @@ async function startSurahGame(id){
     box.innerHTML='<div class="loading-box"><span class="spin">🌙</span><br>جارٍ جلب التفسير الميسّر لسورة '+s.name+"…</div>";
     try{await ensureTafsirLoaded(s.n)}catch(e){/* نكمل بأسئلة المعاني */}
     if(currentSurah!==s.n||currentSurahGame!==id)return}
-  const statKey=g.nm+" (سورة "+s.name+")";
+  const gs=lessonScope(s); /* آيات الدرس فقط عند تحديدها، وإلا السورة كاملة */
+  const statKey=g.nm+" (سورة "+s.name+(gs._range?" · "+lessonLabel(gs._range):"")+")";
   S.stats.games[statKey]=(S.stats.games[statKey]||0)+1;
   const total=sgRoundsCount();
-  if(id==="balloons")balloonGame(box,s,g.nm);
-  else if(id==="train")trainGame(box,s,g.nm,"train",false);
-  else if(id==="twin")twinGame(box,s,g.nm);
-  else if(id==="repeat")sgRounds(box,s,total,()=>repeatAyahQ(s),2,g.nm,"repeat",true);
-  else if(id==="bubbles")sgRounds(box,s,total,()=>repeatedWordQ(s),2,g.nm,"bubbles",true);
-  else if(id==="color")colorGame(box,s,g.nm);
+  if(id==="balloons")balloonGame(box,gs,g.nm);
+  else if(id==="train")trainGame(box,gs,g.nm,"train",false);
+  else if(id==="twin")twinGame(box,gs,g.nm);
+  else if(id==="repeat")sgRounds(box,gs,total,()=>repeatAyahQ(gs),2,g.nm,"repeat",true);
+  else if(id==="bubbles")sgRounds(box,gs,total,()=>repeatedWordQ(gs),2,g.nm,"bubbles",true);
+  else if(id==="color")colorGame(box,gs,g.nm);
   else if(id==="sorder"){
-    sgProgress(0,1,0,"رتّب آيات سورة "+s.name);
-    orderGame(box,s,Math.min(surahCount(s),2+sgLevel()),perfect=>
-      surahGameDone(box,s,perfect?8:5,"رتّبت آيات سورة "+s.name+" بنجاح! 🧩",g.nm,"sorder"))}
-  else if(id==="scomplete")sgRounds(box,s,total,()=>completeAyahQ(s),2,g.nm,"scomplete");
-  else if(id==="snext")sgRounds(box,s,total,()=>nextAyahQ(s),2,g.nm,"snext");
-  else if(id==="struefalse")sgRounds(box,s,total,()=>surahTrueFalseQ(s),2,g.nm,"struefalse");
-  else if(id==="smatch")matchGame(box,s,g.nm);
-  else if(id==="smemory")memoryWordsGame(box,s,g.nm);
-  else if(id==="wordorder")trainGame(box,s,g.nm,"wordorder",true);
-  else if(id==="lastayah")sgRounds(box,s,total,()=>lastAyahQ(s),3,g.nm,"lastayah");
-  else if(id==="typecomplete")typeCompleteGame(box,s,g.nm);
-  else if(id==="ayahnumber")sgRounds(box,s,total,()=>ayahNumberQ(s),3,g.nm,"ayahnumber");
-  else if(id==="tafsirmean")sgRounds(box,s,total,()=>tafsirQ(s),3,g.nm,"tafsirmean");
-  else if(id==="spoterror")spotErrorGame(box,s,g.nm);
-  else if(id==="timed")timedGame(box,s,g.nm);
-  else if(id==="branch")sgRounds(box,s,total,()=>branchQ(s),3,g.nm,"branch");
+    if(gs.a.length<2)trainGame(box,gs,g.nm,"sorder",true);
+    else{sgProgress(0,1,0,"رتّب آيات سورة "+s.name+(gs._range?" · 🎯 "+lessonLabel(gs._range):""));
+    orderGame(box,gs,Math.min(gs.a.length,2+sgLevel()),perfect=>
+      surahGameDone(box,gs,perfect?8:5,"رتّبت آيات سورة "+s.name+
+        (gs._range?" ("+lessonLabel(gs._range)+")":"")+" بنجاح! 🧩",g.nm,"sorder"))}}
+  else if(id==="scomplete")sgRounds(box,gs,total,()=>completeAyahQ(gs),2,g.nm,"scomplete");
+  else if(id==="snext")sgRounds(box,gs,total,()=>nextAyahQ(gs),2,g.nm,"snext");
+  else if(id==="struefalse")sgRounds(box,gs,total,()=>surahTrueFalseQ(gs),2,g.nm,"struefalse");
+  else if(id==="smatch")matchGame(box,gs,g.nm);
+  else if(id==="smemory")memoryWordsGame(box,gs,g.nm);
+  else if(id==="wordorder")trainGame(box,gs,g.nm,"wordorder",true);
+  else if(id==="lastayah")sgRounds(box,gs,total,()=>lastAyahQ(gs),3,g.nm,"lastayah");
+  else if(id==="typecomplete")typeCompleteGame(box,gs,g.nm);
+  else if(id==="ayahnumber")sgRounds(box,gs,total,()=>ayahNumberQ(gs),3,g.nm,"ayahnumber");
+  else if(id==="tafsirmean")sgRounds(box,gs,total,()=>tafsirQ(gs),3,g.nm,"tafsirmean");
+  else if(id==="spoterror")spotErrorGame(box,gs,g.nm);
+  else if(id==="timed")timedGame(box,gs,g.nm);
+  else if(id==="branch")sgRounds(box,gs,total,()=>branchQ(gs),3,g.nm,"branch");
 }
 $("#surahGameRestart").addEventListener("click",()=>startSurahGame(currentSurahGame));
 $("#surahGameClose").addEventListener("click",()=>{
@@ -3745,7 +4208,9 @@ function planRows(){return PLAN_ORDER.map((n,i)=>{const s=surahByN(n);
     days:"السبت–الاثنين: استماع وتكرار آية آية · الثلاثاء: لعبة ترتيب الآيات · الأربعاء: اختبار الحفظ · الخميس: مراجعة + شهادة · الجمعة: تسميع على ماما"}})}
 function renderPlan(){$("#weeklyPlan").innerHTML=
  '<table><thead><tr><th>الأسبوع</th><th>السورة</th><th>خطة الأيام</th><th>أُضيئت؟</th></tr></thead><tbody>'+
- planRows().map(r=>'<tr><td>'+arNum(r.week)+'</td><td><b>'+iconFor(r.surah.n)+' سورة '+r.surah.name+'</b><br><span class="muted small">'+arNum(surahCount(r.surah))+' آيات</span></td><td class="small">'+r.days+'</td><td>'+(S.done[r.surah.n]?"⭐".repeat(S.done[r.surah.n]):"—")+'</td></tr>').join("")+
+ planRows().map(r=>'<tr><td>'+arNum(r.week)+'</td><td><b>'+iconFor(r.surah.n)+' سورة '+r.surah.name+'</b><br><span class="muted small">'+arNum(surahCount(r.surah))+' آيات</span>'+
+ (lessonRange(r.surah.n)?'<br><span class="badge gold">🎯 آيات الدرس: '+lessonLabel(lessonRange(r.surah.n))+'</span>':"")+
+ '</td><td class="small">'+r.days+'</td><td>'+(S.done[r.surah.n]?"⭐".repeat(S.done[r.surah.n]):"—")+'</td></tr>').join("")+
  '</tbody></table>'}
 function downloadBlob(content,name,type){const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();
@@ -3776,7 +4241,9 @@ function renderTrack(){fillJuzSelects();
    return '<label class="check-item'+(S.track[s.n]?" done":"")+'"><input type="checkbox" data-track="'+s.n+'"'+(S.track[s.n]?" checked":"")+'>'+
    '<span>'+iconFor(s.n)+' سورة '+s.name+' <span class="muted small">('+arNum(surahCount(s))+' آيات'+
    ((e.partialStart||e.partialEnd)?' · في هذا الجزء الآيات '+arNum(e.from)+'–'+arNum(e.to):"")+
-   (S.done[s.n]?" · أُضيئت في الرحلة ⭐":"")+')</span></span></label>'}).join("");
+   (S.done[s.n]?" · أُضيئت في الرحلة ⭐":"")+
+   (lessonRange(s.n)?" · 🎯 آيات الدرس: "+lessonLabel(lessonRange(s.n)):"")+
+   ')</span></span></label>'}).join("");
   $$("#trackList input").forEach(c=>c.addEventListener("change",()=>{
     S.track[c.dataset.track]=c.checked;renderTrack();syncExport();
     if(c.checked){const sn=surahByN(+c.dataset.track);
@@ -3815,19 +4282,64 @@ function reportText(){const name=S.name||"بطلنا الصغير";
   const s=surahByN(+$("#repSurah").value),level=$("#repLevel").value;
   const lit=Object.keys(S.done).length;
   const tpl=$("#repTemplate").value;
+  const active=lessonRange(s.n);
+  let rFrom=+($("#repFrom").value||(active?active.from:1));
+  let rTo=+($("#repTo").value||(active?active.to:Math.min(5,surahCount(s))));
+  rFrom=Math.max(1,Math.min(surahCount(s),rFrom));
+  rTo=Math.max(1,Math.min(surahCount(s),rTo));
+  if(rFrom>rTo){const t=rFrom;rFrom=rTo;rTo=t}
+  const range={from:rFrom,to:rTo};
+  const nx=nextLessonRange(s,range);
+  const nextLine=nx?("الدرس التالي المقترح: سورة "+s.name+"، "+lessonLabel(nx)+" 🎯")
+                    :("أتمّت الطالبة آخر آيات سورة "+s.name+" 🎉 والخطوة التالية: مراجعة السورة كاملة أو سورة جديدة.");
+  if(tpl==="lesson"){
+    const rec=lessonStats(s,range);
+    const starsTxt=n=>n===1?"نجمة واحدة":n===2?"نجمتين":
+      n>=3&&n<=10?arNum(n)+" نجوم":arNum(n)+" نجمة";
+    const playsTxt=n=>n===1?"مرة واحدة":n===2?"مرتين":arNum(n)+" مرات";
+    const gameLines=rec?Object.values(rec.games).map(g=>
+      "• لعبة «"+g.label+"»: لعبتها "+playsTxt(g.plays)+
+      " وجمعت "+starsTxt(g.stars)+" ⭐").join("\n"):"";
+    const quizLine=rec&&rec.quiz?
+      "• اختبار الحفظ ("+lessonLabel(range)+" فقط): "+(rec.quiz.detail||"أنهته بنجاح")+
+      " وجمعت "+starsTxt(rec.quiz.stars)+" ⭐":"";
+    const played=[gameLines,quizLine].filter(Boolean).join("\n");
+    let dateStr="";try{dateStr=new Date().toLocaleDateString("ar-EG",
+      {weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){}
+    return "🎯 تقرير آيات الدرس — رحلة بين نجوم القرآن\n"+
+      "الطالبة: "+name+(dateStr?"\nالتاريخ: "+dateStr:"")+
+      "\nسورة الدرس: "+s.name+" ("+ajzaForSurah(s.n).map(juzLabel).join(" و")+")"+
+      "\nالآيات المدروسة اليوم: "+lessonLabel(range)+" فقط 🎯"+
+      "\nما أنجزناه: استماع آية آية مع التكرار، وألعاب واختبار من هذه الآيات وحدها."+
+      (played?"\nالألعاب والنتائج:\n"+played:
+        "\nالألعاب والنتائج: لم تُلعب ألعاب آيات الدرس بعد في التطبيق، وستظهر هنا نتائجها ونجومها فور لعبها 🎲")+
+      "\nنجوم آيات الدرس: "+arNum(rec?rec.stars:0)+" ⭐ · نجوم الرحلة كلها: "+arNum(S.stars)+" ⭐"+
+      "\nمستوى الإتقان: "+level+
+      "\n"+nextLine+
+      "\nواجب المنزل: تكرار "+lessonLabel(range)+" من سورة "+s.name+
+      " استماعاً وتسميعاً ٥ مرات قبل النوم، ولعبة واحدة بآيات الدرس."+
+      "\nبارك الله فيها وجعلها من أهل القرآن 💛";}
+  const lessonLine=active?
+    "\n🎯 آيات الدرس: سورة "+s.name+"، "+lessonLabel(active)+" فقط"+
+    (lessonStats(s,active)?" · نجومها: "+arNum(lessonStats(s,active).stars)+" ⭐":"")+
+    "\n"+nextLine:"";
   if(tpl==="weekly")return "🌙 التقرير الأسبوعي — رحلة بين نجوم القرآن\n"+
     "الطالب/ة: "+name+"\nسورة الأسبوع: "+s.name+" ("+arNum(surahCount(s))+" آيات · "+ajzaForSurah(s.n).map(juzLabel).join(" و")+")\nمستوى الإتقان: "+level+
+    lessonLine+
     "\nنجوم الرحلة: "+arNum(S.stars)+" ⭐ · سور مُضاءة: "+arNum(lit)+" من "+arNum(SURAHS.length)+
     "\nواجب المنزل: استماع وتكرار ١٠ دقائق يومياً + لعبة ترتيب الآيات.\nبارك الله فيه/فيها وجعله/جعلها من أهل القرآن 💛";
   if(tpl==="praise")return "🌟 رسالة فخر وتشجيع 🌟\n"+
     "نفخر ببطلنا "+name+" الذي أضاء نجمة سورة "+s.name+" في رحلة بين نجوم القرآن، وجمع "+arNum(S.stars)+
-    " نجمة حتى الآن!\nمستوى الإتقان: "+level+"\nاستمر يا بطل، فكل آية نور في قلبك 💛";
+    " نجمة حتى الآن!\nمستوى الإتقان: "+level+lessonLine+
+    "\nاستمر يا بطل، فكل آية نور في قلبك 💛";
   if(tpl==="review")return "📚 خطة مراجعة منزلية — "+name+"\n"+
     "١) مراجعة سورة "+s.name+" استماعاً وتسميعاً مرة يومياً.\n٢) لعبة «أكمل الآية» و«ترتيب الآيات» ثلاث مرات هذا الأسبوع.\n"+
-    "٣) تسميع على الأم يوم الجمعة وتسجيل النتيجة.\nمستوى الإتقان الحالي: "+level+"\nجزاكم الله خيراً على المتابعة 💛";
+    "٣) تسميع على الأم يوم الجمعة وتسجيل النتيجة.\nمستوى الإتقان الحالي: "+level+lessonLine+
+    "\nجزاكم الله خيراً على المتابعة 💛";
   return "🌙 تقرير حصة اليوم — رحلة بين نجوم القرآن\n"+
    "الطالب/ة: "+name+"\nسورة الحصة: "+s.name+" ("+ajzaForSurah(s.n).map(juzLabel).join(" و")+") — "+topicFor(s.n)+"\n"+
    "ما أنجزناه: استماع آية آية مع التكرار، اختبار حفظ قصير، ولعبة تعليمية.\nمستوى الإتقان: "+level+
+   lessonLine+
    "\nنجوم الرحلة حتى الآن: "+arNum(S.stars)+" ⭐\nالواجب: تكرار السورة ٥ مرات قبل النوم.\nبارك الله فيكم 💛";
 }
 function fillReport(){$("#repText").value=reportText()}
@@ -3857,10 +4369,18 @@ $("#repCopy").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText($("#repText").value);toast("نُسخ التقرير 📋")}
   catch(e){$("#repText").select();toast("حدّدي النص وانسخيه يدوياً 📋")}});
 function textCardImage(title,lines,file){const c=document.createElement("canvas");
-  c.width=1080;c.height=1350;const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#2a1478");g.addColorStop(1,"#0a0530");
-  x.fillStyle=g;x.fillRect(0,0,1080,1350);
-  x.strokeStyle="#ffd75e";x.lineWidth=6;x.strokeRect(36,36,1008,1278);
+  c.width=1080;
+  const measure=document.createElement("canvas").getContext("2d");
+  measure.font="500 40px 'Baloo Bhaijaan 2',sans-serif";
+  let wrapped=0;lines.forEach(line=>{let cur="",n=0;
+    line.split(" ").forEach(w=>{if(measure.measureText(cur+" "+w).width>920){n++;cur=""}
+      cur=cur?cur+" "+w:w});
+    wrapped+=n+(cur?1:0)});
+  c.height=Math.max(1350,250+wrapped*62+lines.length*16+150);
+  const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,"#2a1478");g.addColorStop(1,"#0a0530");
+  x.fillStyle=g;x.fillRect(0,0,1080,c.height);
+  x.strokeStyle="#ffd75e";x.lineWidth=6;x.strokeRect(36,36,1008,c.height-72);
   x.textAlign="center";x.fillStyle="#ffd75e";
   x.font="800 58px 'Baloo Bhaijaan 2',sans-serif";x.fillText(title,540,140);
   x.fillStyle="#fff8e7";x.font="500 40px 'Baloo Bhaijaan 2',sans-serif";
@@ -3870,7 +4390,7 @@ function textCardImage(title,lines,file){const c=document.createElement("canvas"
     words.forEach(w=>{if(x.measureText(cur+" "+w).width>920)flush();cur=cur?cur+" "+w:w});
     flush();y+=16});
   x.fillStyle="#cdc4f5";x.font="600 34px 'Baloo Bhaijaan 2',sans-serif";
-  x.fillText("رحلة بين نجوم القرآن · تصميم: ماجدة علي 💫",540,1260);
+  x.fillText("رحلة بين نجوم القرآن · تصميم: ماجدة علي 💫",540,c.height-90);
   return c;
 }
 $("#repImage").addEventListener("click",()=>{
@@ -3882,6 +4402,18 @@ let certCanvas=null;
 function certInfo(){const name=$("#certName").value.trim()||S.name||"بطلنا الصغير";
   const s=surahByN(+$("#certSurah").value),type=$("#certType").value;
   const lit=Object.keys(S.done).length;
+  if(type==="lesson"){
+    let from=+($("#certFrom").value||1),to=+($("#certTo").value||from);
+    from=Math.max(1,Math.min(surahCount(s),from));
+    to=Math.max(1,Math.min(surahCount(s),to));
+    if(from>to){const t=from;from=to;to=t}
+    const r={from,to},rec=lessonStats(s,r),lstars=rec?rec.stars:0;
+    return{name,type,s,range:r,title:"شهادة إتمام آيات الدرس 🎯",
+      line1:"قد أتمّت حفظ سورة "+s.name,line2:lessonLabel(r)+" 🎯",
+      stars:Math.min(5,Math.max(1,Math.ceil(lstars/6)||3)),
+      share:name+" أتمّت حفظ سورة "+s.name+"، "+lessonLabel(r)+
+        " في «رحلة بين نجوم القرآن» 🎯"+
+        (lstars?" وجمعت "+arNum(lstars)+" نجمة في آيات الدرس ⭐":"")}}
   if(type==="juz"){const j=+($("#certJuz").value||30),pr=juzProgress(j);
     const title=j===30?"شهادة إتمام جزء عمّ 👑":"شهادة إتمام الجزء "+arNum(j)+" 👑";
     return{name,type,s,title,
@@ -3933,7 +4465,10 @@ function makeCertificate(opts){const info=certInfo(),name=info.name,s=info.s;
   x.fillStyle="#ffffff";x.fillText(name,800,556);
   x.fillStyle="#cdc4f5";x.font="500 48px 'Baloo Bhaijaan 2',sans-serif";
   x.fillText(info.line1,800,646);
-  x.fillStyle="#5eead4";x.font="800 92px 'Baloo Bhaijaan 2',sans-serif";
+  x.fillStyle="#5eead4";
+  let line2Size=92;x.font="800 "+line2Size+"px 'Baloo Bhaijaan 2',sans-serif";
+  while(x.measureText(info.line2).width>1280&&line2Size>40){line2Size-=6;
+    x.font="800 "+line2Size+"px 'Baloo Bhaijaan 2',sans-serif"}
   x.fillText(info.line2,800,766);
   x.font="66px serif";x.fillText("⭐".repeat(info.stars),800,862);
   // ختم ذهبي بشرائط
@@ -4046,7 +4581,7 @@ function renderRamadan(){$("#ramadanDays").innerHTML=
 const normPin=t=>String(t||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
   .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g,"").slice(0,4);
 const kidKey=name=>name.trim().replace(/\s+/g," ");
-function snapshotState(){return JSON.parse(JSON.stringify({name:S.name,pin:S.pin,age:S.age,gameLevel:S.gameLevel,surahGames:S.surahGames,
+function snapshotState(){return JSON.parse(JSON.stringify({name:S.name,pin:S.pin,age:S.age,gameLevel:S.gameLevel,surahGames:S.surahGames,lessonRanges:S.lessonRanges||{},lessonResults:S.lessonResults||{},
   stars:S.stars,done:S.done,track:S.track,ramadan:S.ramadan,stats:S.stats,
   reciter:S.reciter,review:S.review,lastSurah:S.lastSurah,lastOpenedSurah:S.lastSurah,pinnedSurah:S.pinnedSurah,startJuz:S.startJuz,juz:currentJuz,muted:!!S.muted}))}
 function saveActiveKid(){if(!entered||!S.name)return;
@@ -4067,6 +4602,7 @@ function refreshProfileUI(){ensureReviewEntries();fillReciters();
   refreshStars();renderMap();renderSurahGrid();renderTrack();renderRamadan();fillJuzSelects();
   if(typeof renderGamesGrids==="function")renderGamesGrids();
   const cs2=surahByN(currentSurah);if(cs2&&typeof renderSurahGames==="function")renderSurahGames(cs2);
+  if(cs2)renderLessonUI(cs2);syncLessonFamilyUI();
   renderLeaderboard();renderStats();syncExport();renderHome();renderReview()}
 function updateHomeGate(){
   $("#welcomeCard").hidden=entered;
@@ -4098,7 +4634,7 @@ function enterProfile(rawName,rawPin,choice){
     return{ok:false,wrongPin:true,msg:"الرقم السرّي غير صحيح يا "+name+" 🌱 تأكّد منه وحاول مرة أخرى، أو اسأل ماما"};
   const isNew=!known;
   if(known){ /* طفل معروف: نعيد تقدّمه كما تركه */
-    S=Object.assign({name:"",pin:"",age:2,gameLevel:2,surahGames:{},stars:0,done:{},track:{},ramadan:{},
+    S=Object.assign({name:"",pin:"",age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},stars:0,done:{},track:{},ramadan:{},
       stats:{games:{},surahs:{}},reciter:"ar.minshawi",review:{},lastSurah:0,pinnedSurah:0,startJuz:30,juz:30},
       JSON.parse(JSON.stringify(known.data)));
     S.name=name;S.pin=pin;
@@ -4108,7 +4644,7 @@ function enterProfile(rawName,rawPin,choice){
   }else{ /* طفل جديد يبدأ رحلته، وتبقى آخر سورة فتحها قبل تسجيل اسمه */
     const keepReciter=S.reciter,keepLast=lastOpenedSurah()?S.lastSurah:0;
     const keepPin=pinnedSurahObj()?S.pinnedSurah:0,keepStartJuz=S.startJuz;
-    S={name:name,pin:pin,age:2,gameLevel:2,surahGames:{},stars:0,done:{},track:{},ramadan:{},
+    S={name:name,pin:pin,age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},stars:0,done:{},track:{},ramadan:{},
       stats:{games:{},surahs:{}},reciter:keepReciter||"ar.minshawi",
       review:{},lastSurah:keepLast,pinnedSurah:keepPin,startJuz:keepStartJuz||30,juz:30};
   }
@@ -4194,7 +4730,9 @@ function renderHome(){
     $("#continueIc").textContent=iconFor(cont.n);
     $("#continueTitle").textContent="مواصلة الحفظ: سورة "+cont.name;
     $("#continueBtn").textContent="▶️ مواصلة الحفظ";
+    const clr=lessonRange(cont.n);
     $("#continueDesc").textContent=topicFor(cont.n)+" · "+arNum(surahCount(cont))+" آيات · "+ajzaForSurah(cont.n).map(juzLabel).join(" و")+
+      (clr?" · 🎯 آيات درسك: "+lessonLabel(clr):"")+
       (pin?" · 📌 مثبّتة لك هنا كل مرة تفتح التطبيق":
            " · آخر سورة فتحتها، ثبّتها بزر 📌 داخل صفحتها لتبقى هنا دائماً")+
       (S.done[cont.n]?" · أضأت نجمتها ⭐ راجعها أو ثبّت سورة "+nxt.name+" لتتابع":" · استمع وكرّر ثم اجتز الاختبار لتضيء نجمتها");
@@ -4221,10 +4759,20 @@ $("#homeStars").addEventListener("click",()=>goTo("progress","#medalsCard"));
 $("#homeCerts").addEventListener("click",()=>goTo("family","#certCard"));
 $("#homeLeader").addEventListener("click",()=>goTo("progress","#leaderCard"));
 $("#homeProfile").addEventListener("click",()=>goTo("progress","#profileCard"));
-$("#homePlan").addEventListener("click",()=>goTo("family","#planCard"));
+/* خطة الحفظ الأسبوعية داخل قائمة الأم والمعلمة فقط، لا في القائمة الرئيسية */
+$("#familyPlan").addEventListener("click",()=>goTo("family","#planCard"));
+$("#familyTrack").addEventListener("click",()=>goTo("family","#trackCard"));
+$("#familyReport").addEventListener("click",()=>goTo("family","#reportCard"));
 $("#homeTrack").addEventListener("click",()=>goTo("family","#trackCard"));
 $("#homeReport").addEventListener("click",()=>goTo("family","#reportCard"));
-$("#homeWorksheets").addEventListener("click",()=>showView("worksheets"));
+/* أوراق الطباعة: مداخل بارزة في الرئيسية والدخول وقسم الأم، وزر داخل كل سورة يفتح ورقتها مختارة مسبقاً */
+function openWorksheets(surahN){if(surahN)$("#wsSurah").value=String(surahN);showView("worksheets")}
+$("#homeWorksheets").addEventListener("click",()=>openWorksheets());
+$("#homeWorksheetsTop").addEventListener("click",()=>openWorksheets());
+$("#welcomeWorksheets").addEventListener("click",()=>openWorksheets());
+$("#familyWorksheets").addEventListener("click",()=>openWorksheets());
+$("#familyWorksheetsMenu").addEventListener("click",()=>openWorksheets());
+$("#surahWorksheetBtn").addEventListener("click",()=>openWorksheets(currentSurah));
 $("#homeRamadan").addEventListener("click",()=>showView("ramadan"));
 
 /* ===== صفحة الاحتفالات: معرض الإنجازات واحتفال عند الطلب ===== */
@@ -4447,7 +4995,7 @@ async function startReview(n){const s=surahByN(n),box=$("#reviewQuiz");
 }
 
 /* ===== رمز التقدّم ولوحة الأبطال والإحصائيات ===== */
-function encodeProgress(){const payload=JSON.stringify({v:1,name:S.name,pin:S.pin,age:S.age,gameLevel:S.gameLevel,surahGames:S.surahGames,
+function encodeProgress(){const payload=JSON.stringify({v:1,name:S.name,pin:S.pin,age:S.age,gameLevel:S.gameLevel,surahGames:S.surahGames,lessonRanges:S.lessonRanges||{},lessonResults:S.lessonResults||{},
   stars:S.stars,done:S.done,track:S.track,ramadan:S.ramadan,stats:S.stats,
   reciter:S.reciter,review:S.review,lastSurah:S.lastSurah,lastOpenedSurah:S.lastSurah,pinnedSurah:S.pinnedSurah,startJuz:S.startJuz,juz:currentJuz,muted:!!S.muted});
   return "RQ1."+btoa(unescape(encodeURIComponent(payload)))}
@@ -4466,7 +5014,7 @@ $("#doImport").addEventListener("click",()=>{
   try{if(!raw.startsWith("RQ1."))throw 0;
     const data=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));
     if(data.v!==1)throw 0;
-    S=Object.assign({name:"",pin:"",age:2,gameLevel:2,surahGames:{},stars:0,done:{},track:{},ramadan:{},
+    S=Object.assign({name:"",pin:"",age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},stars:0,done:{},track:{},ramadan:{},
       stats:{games:{},surahs:{}},reciter:"ar.minshawi",review:{},lastSurah:0,pinnedSurah:0,startJuz:30,juz:30},data);
     currentJuz=(S.juz>=1&&S.juz<=30)?S.juz:30;
     if(!RECITERS.find(r=>r.id===S.reciter))S.reciter="ar.minshawi";
@@ -4645,6 +5193,7 @@ function fillWorksheets(){$("#wsSurah").innerHTML=SURAHS.map(s=>
   fillSurahSelects();fillJuzSelects();fillReciters();syncStartPickers();renderMap();renderSurahGrid();renderPlan();renderTrack();
   renderRamadan();refreshStars();syncExport();renderLeaderboard();renderStats();fillReport();
   renderHome();renderReview();fillWorksheets();
+  renderLessonUI(surahByN(currentSurah));syncLessonFamilyUI();fillReport();
   const m=location.hash.match(/surah-(\d+)/);
   if(m&&surahByN(+m[1]))openSurah(+m[1]);
   const jm=location.hash.match(/juz-(\d+)/);

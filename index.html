@@ -617,6 +617,19 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
 .celeb-hero .big-ic{font-size:4.2rem;line-height:1.1;filter:drop-shadow(0 0 22px rgba(255,215,94,.8))}
 .celeb-hero h2{font-size:2rem;margin:.15em 0 .1em}
 .celeb-now{font-size:1.5rem;padding:18px 44px;min-height:68px;margin-top:14px;width:min(100%,440px)}
+/* أرقام المربعات والبطاقات: تسهّل اللعب ونداء المعلمة بالرقم، وتبقى ظاهرة بعد القلب والمطابقة */
+.cell-num{position:absolute;top:5px;inset-inline-start:5px;z-index:2;pointer-events:none;
+  min-width:25px;height:25px;padding:0 5px;border-radius:999px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#ffe29a,#ffd75e);color:#3a2400;
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-size:.95rem;font-weight:800;line-height:1;
+  box-shadow:0 2px 8px rgba(0,0,0,.4);border:1.5px solid rgba(255,255,255,.75)}
+.cell-num.small{min-width:21px;height:21px;font-size:.82rem;top:4px;inset-inline-start:4px}
+.xoxo-cell,.mem-card,.twin-card,.match-btn{position:relative}
+.xoxo-ghost{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:2.1rem;font-weight:800;color:rgba(255,215,94,.38)}
+.mem-face{display:block}
+.match-btn{padding-inline-start:44px}
+.twin-card{padding-inline-start:44px}
+.chip.num-chip{position:relative;padding-inline-start:40px}
 .celeb-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
 @media (min-width:700px){.celeb-stats{grid-template-columns:repeat(4,1fr)}}
 .celeb-stat{text-align:center;background:rgba(0,0,0,.3);border:1px solid var(--line);
@@ -637,8 +650,6 @@ select.reciter-sel{width:auto;min-width:190px;border-radius:999px;font-weight:80
 @media (min-width:1100px){.fireworks-fab{bottom:22px}}
 @keyframes fireworksFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .fireworks-fab:active{transform:scale(.96)}
-body:has(.mm-overlay.on) .fireworks-fab,
-body:has(#view-worksheets.on) .fireworks-fab{display:none}
 @media (prefers-reduced-motion:reduce){.fireworks-fab{animation:none}}
 @media print{.fireworks-fab{display:none!important}}
 /* وكبسة «احتفل الآن» الأصلية داخل صفحة السورة بين أزرارها */
@@ -648,10 +659,23 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
 .btn.fireworks-inline:active{transform:scale(.96)}
 /* الاحتفال اليدوي: يملأ الشاشة فوق الصفحة الشفافة، بلا بطاقة ولا رسالة ولا أزرار */
 .party-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:250;
-  pointer-events:none;opacity:0;transition:opacity .65s ease}
-.party-canvas.on{pointer-events:auto;opacity:1;cursor:pointer}
-.party-canvas.fade{opacity:0}
+  pointer-events:none;opacity:1}
+.party-canvas.on{pointer-events:auto;cursor:pointer}
+.party-canvas.fade{opacity:0;transition:opacity .6s ease}
+.party-canvas[hidden],.party-name[hidden]{display:none!important}
 @media print{.party-canvas{display:none!important}}
+/* اسم الطالبة كبيراً ذهبياً متوهجاً في منتصف شاشة الاحتفال اليدوي، بلا بطاقة ولا أزرار */
+.party-name{position:fixed;inset:0;z-index:251;display:grid;place-items:center;text-align:center;
+  padding:24px;pointer-events:none;opacity:1}
+.party-name.fade{opacity:0;transition:opacity .6s ease}
+.party-name span{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;line-height:1.35;
+  font-size:clamp(2.6rem,11vw,5.2rem);color:var(--gold);
+  text-shadow:0 0 18px rgba(255,215,94,.85),0 0 46px rgba(255,181,46,.55),0 6px 26px rgba(0,0,0,.65);
+  animation:partyNamePop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes partyNamePop{0%{transform:scale(.55) rotate(-4deg)}
+  60%{transform:scale(1.12) rotate(1.5deg)}100%{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.party-name span{animation:none}}
+@media print{.party-name{display:none!important}}
 
 /* ===== بطاقة الدخول: الاسم والرقم السري ===== */
 .welcome{position:relative;overflow:hidden;border-radius:28px;padding:34px 22px 28px;margin:22px auto 16px;
@@ -718,6 +742,26 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
   100%{transform:translate(calc(var(--sway,30px)*-.6),112vh) rotate(380deg);opacity:.9}}
 .celeb-balloon{position:absolute;bottom:-90px;line-height:1;animation:celebRise linear forwards;will-change:transform;
   filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.celeb-flower{position:absolute;top:-52px;line-height:1;animation:celebFall linear forwards;will-change:transform;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.celeb-bubble{position:absolute;bottom:-90px;border-radius:50%;animation:celebRise linear forwards;will-change:transform;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.18) 42%,rgba(125,211,252,.12) 72%);
+  border:1.5px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 0 14px rgba(255,255,255,.35),0 6px 18px rgba(125,211,252,.25)}
+/* انفجار احتفال صغير عند كل إجابة صحيحة: فوق الصفحة بلا بطاقة ولا حجب للعب */
+.burst-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:240;
+  pointer-events:none;opacity:1}
+.burst-canvas.fade{opacity:0;transition:opacity .35s ease}
+.burst-name{position:fixed;inset:0;z-index:241;display:grid;place-items:center;text-align:center;
+  padding:24px;pointer-events:none;opacity:1}
+.burst-name.fade{opacity:0;transition:opacity .35s ease}
+.burst-canvas[hidden],.burst-name[hidden]{display:none!important}
+.burst-name span{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;line-height:1.35;
+  font-size:clamp(2.2rem,9vw,4.2rem);color:var(--gold);
+  text-shadow:0 0 18px rgba(255,215,94,.85),0 0 46px rgba(255,181,46,.55),0 6px 26px rgba(0,0,0,.65);
+  animation:partyNamePop .6s cubic-bezier(.2,1.6,.4,1) both}
+@media (prefers-reduced-motion:reduce){.burst-name span{animation:none}}
+@media print{.burst-canvas,.burst-name{display:none!important}}
 @keyframes celebRise{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(var(--sway,26px),-58vh) rotate(5deg)}
   100%{transform:translate(calc(var(--sway,26px)*-.7),-118vh) rotate(-5deg)}}
 .celeb-card{position:relative;width:min(580px,100%);text-align:center;border-radius:34px;
@@ -751,7 +795,11 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
 @keyframes celebPop{from{opacity:0;transform:scale(0) rotate(-50deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 .celeb-title{margin:.08em 0 .05em;font-size:clamp(1.9rem,7.5vw,2.9rem);font-weight:800;line-height:1.3;
   background:linear-gradient(90deg,var(--gold),#fff3c4 45%,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.celeb-name{font-size:clamp(1.35rem,5.5vw,1.8rem);font-weight:800;color:#fff;line-height:1.35}
+.celeb-name{font-size:clamp(2.1rem,8.5vw,3.4rem);font-weight:800;line-height:1.35;color:var(--gold);
+  text-shadow:0 0 16px rgba(255,215,94,.8),0 0 42px rgba(255,181,46,.5),0 5px 22px rgba(0,0,0,.6);
+  animation:celebNamePop .65s .12s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes celebNamePop{0%{transform:scale(.45);opacity:0}
+  60%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
 .celeb-phrase{margin:.25em auto .1em;font-size:clamp(1.1rem,4.6vw,1.35rem);font-weight:700;color:var(--teal);
   animation:celebUp .6s .25s ease both}
 .celeb-detail{margin:.35em auto;color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:460px;
@@ -768,7 +816,7 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
 @media (max-width:480px){.celeb-card{padding-inline:16px}.celeb-trophy-wrap{width:150px;height:150px}
   .celeb-btns .btn{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.celeb-card,.celeb-trophy,.celeb-rays,.celeb-stars span,
-  .celeb-phrase,.celeb-detail,.celeb-counter,.celeb-fall,.celeb-piece,.celeb-balloon{animation:none}}
+  .celeb-name,.celeb-phrase,.celeb-detail,.celeb-counter,.celeb-fall,.celeb-piece,.celeb-balloon,.celeb-flower,.celeb-bubble{animation:none}}
 @media print{.celeb{display:none!important}}
 </style>
 </head>
@@ -1202,7 +1250,7 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
       </div>
       <p class="muted small" id="certLessonNote" style="margin-top:8px"></p>
     </div>
-    <p class="muted small">شهادة مصممة بختم ذهبي وتاريخ اليوم، تُحمَّل صورة عالية الجودة وتُشارك واتساب أو إنستغرام. وشهادة «إتمام آيات الدرس» تذكر السورة وآياتها المحددة، مثل: أتمّت حفظ سورة الملك، الآيات ١–٥ 🎯</p>
+    <p class="muted small">شهادة بهوية BLEND الكحلية والذهبية مع الشعار وختم ذهبي وتاريخ اليوم، تُحمَّل صورة عالية الجودة وتُشارك واتساب أو إنستغرام. وشهادة «إتمام آيات الدرس» تذكر السورة وآياتها المحددة، مثل: أتمّت حفظ سورة الملك، الآيات ١–٥ 🎯</p>
     <div id="certArea" style="margin-top:14px"></div>
     <div class="row no-print" id="certActions" hidden>
       <button class="btn teal" id="certDownload">⬇️ تحميل الشهادة صورة</button>
@@ -1420,6 +1468,9 @@ body:has(#view-worksheets.on) .fireworks-fab{display:none}
   </div>
 </div>
 <canvas class="party-canvas no-print" id="partyCanvas" aria-hidden="true" hidden></canvas>
+<div class="party-name no-print" id="partyName" aria-hidden="true" hidden><span id="partyNameText"></span></div>
+<canvas class="burst-canvas no-print" id="burstCanvas" aria-hidden="true" hidden></canvas>
+<div class="burst-name no-print" id="burstName" aria-hidden="true" hidden><span id="burstNameText"></span></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 "use strict";
@@ -1577,7 +1628,7 @@ function ensureTafsirLoaded(n){const s=surahByN(n);
   return tafsirCache[n]}
 
 const stripMarks=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"").replace(/ٱ/g,"ا");
-let S={name:"",pin:"",age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},stars:0,done:{},track:{},ramadan:{},stats:{games:{},surahs:{}},
+let S={name:"",pin:"",age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},qHist:{},qOpen:{},stars:0,done:{},track:{},ramadan:{},stats:{games:{},surahs:{}},
   reciter:"ar.minshawi",review:{},lastSurah:0,pinnedSurah:0,startJuz:30,juz:30};
 const RECITERS=[
  {id:"ar.minshawi",br:128,name:"محمد صديق المنشاوي",tag:"التلاوة المعلِّمة الواضحة للأطفال"},
@@ -1809,7 +1860,7 @@ const CELEB_PHRASES=["أحسنت يا بطل/بطلة! 🌟","ما شاء الل
   "رائع! قلبك يمتلئ بنور القرآن 🌙","واصل يا بطل، أنت تقترب من القمة 🏆",
   "الله أكبر! إنجاز يستحق الاحتفال 🎉"];
 const CELEB_COLORS=["#ffd75e","#5eead4","#ff8fb2","#a78bfa","#4ade80","#ffb52e","#7dd3fc"];
-let celebQueue=[],celebOpen=false,celebAudio=null,celebRaf=0,celebTimers=[];
+let celebQueue=[],celebOpen=false,celebAudio=null,celebRaf=0,celebTimers=[],celebPhraseQueue=[];
 const celebReduced=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function celebSound(intensity){if(S.muted)return;try{
   celebAudio=celebAudio||new (window.AudioContext||window.webkitAudioContext)();
@@ -1830,63 +1881,118 @@ function celebSound(intensity){if(S.muted)return;try{
     arp.forEach((f,i)=>wave(f*2,t0+1.55+i*.09,.7,.07));
     for(let i=0;i<14;i++)wave(2000+Math.random()*2000,t0+1.5+Math.random()*1.6,.4,.028,"sine")}
 }catch(e){}}
-function celebFx(intensity){
+const CELEB_FX_STYLES=["mixed","stars","confetti","balloons","bubbles","flowers"];
+let celebFxQueue=[];
+function celebFx(intensity,style){
   const fx=$("#celebFx");fx.innerHTML="";
   if(celebReduced())return;
-  const falls=intensity==="grand"?64:intensity==="medium"?38:20;
+  if(!style){if(!celebFxQueue.length)celebFxQueue=shuffle(CELEB_FX_STYLES);
+    style=celebFxQueue.pop()}
+  const scale=intensity==="grand"?1:intensity==="medium"?.62:.36;
   const icons=["⭐","🌟","✨","🌙","🎉","💛"];
-  for(let i=0;i<falls;i++){
-    let e;
-    if(i%5<2){e=document.createElement("i");e.className="celeb-piece";
-      e.style.width=(7+Math.random()*7)+"px";e.style.height=(11+Math.random()*9)+"px";
-      e.style.background=CELEB_COLORS[i%CELEB_COLORS.length]}
-    else{e=document.createElement("div");e.className="celeb-fall";
-      e.textContent=icons[i%icons.length];
-      e.style.fontSize=(1.1+Math.random()*1.5)+"rem"}
+  const flowers=["🌸","🌼","🌺","💮","🌷"];
+  const fall=(n,make)=>{for(let i=0;i<n;i++){const e=make(i);
     e.style.left=Math.random()*97+"%";
     e.style.setProperty("--sway",(Math.random()*90-45)+"px");
     e.style.animationDuration=(2.4+Math.random()*2.2)+"s";
     e.style.animationDelay=(Math.random()*(intensity==="grand"?1.6:.8))+"s";
-    fx.appendChild(e)}
-  const balloons=intensity==="grand"?10:intensity==="medium"?5:2;
-  for(let i=0;i<balloons;i++){const b=document.createElement("div");
+    fx.appendChild(e)}};
+  const rise=(n,make)=>{for(let i=0;i<n;i++){const e=make(i);
+    e.style.left=(3+Math.random()*92)+"%";
+    e.style.setProperty("--sway",(Math.random()*70-35)+"px");
+    e.style.animationDuration=(3.6+Math.random()*2)+"s";
+    e.style.animationDelay=(Math.random()*1.1)+"s";
+    fx.appendChild(e)}};
+  const piece=i=>{const e=document.createElement("i");e.className="celeb-piece";
+    e.style.width=(7+Math.random()*7)+"px";e.style.height=(11+Math.random()*9)+"px";
+    e.style.background=CELEB_COLORS[i%CELEB_COLORS.length];return e};
+  const iconFall=set=>i=>{const e=document.createElement("div");
+    e.className="celeb-fall";e.textContent=set[i%set.length];
+    e.style.fontSize=(1.1+Math.random()*1.5)+"rem";return e};
+  const flower=i=>{const e=document.createElement("div");
+    e.className="celeb-flower";e.textContent=flowers[i%flowers.length];
+    e.style.fontSize=(1.3+Math.random()*1.6)+"rem";return e};
+  const balloon=()=>{const b=document.createElement("div");
     b.className="celeb-balloon";b.textContent="🎈";
-    b.style.left=(3+Math.random()*92)+"%";
     b.style.fontSize=(2.2+Math.random()*1.6)+"rem";
-    b.style.filter="hue-rotate("+Math.floor(Math.random()*360)+"deg) drop-shadow(0 8px 14px rgba(0,0,0,.35))";
-    b.style.setProperty("--sway",(Math.random()*70-35)+"px");
-    b.style.animationDuration=(3.6+Math.random()*2)+"s";
-    b.style.animationDelay=(Math.random()*1.1)+"s";
-    fx.appendChild(b)}
+    b.style.filter="hue-rotate("+Math.floor(Math.random()*360)+
+      "deg) drop-shadow(0 8px 14px rgba(0,0,0,.35))";
+    return b};
+  const bubble=()=>{const b=document.createElement("div");
+    b.className="celeb-bubble";
+    const sz=18+Math.random()*54;
+    b.style.width=sz+"px";b.style.height=sz+"px";return b};
+  if(style==="stars")fall(Math.round(56*scale),iconFall(["⭐","🌟","✨"]));
+  else if(style==="confetti"){fall(Math.round(64*scale),piece);
+    fall(Math.round(20*scale),iconFall(icons))}
+  else if(style==="balloons"){rise(Math.round(16*scale)+2,balloon);
+    fall(Math.round(18*scale),iconFall(icons))}
+  else if(style==="bubbles"){rise(Math.round(30*scale)+4,bubble);
+    fall(Math.round(14*scale),iconFall(["✨","⭐"]))}
+  else if(style==="flowers"){fall(Math.round(44*scale),flower);
+    fall(Math.round(12*scale),piece)}
+  else{fall(Math.round(64*scale),i=>i%5<2?piece(i):iconFall(icons)(i));
+    rise(Math.round(10*scale)+1,balloon);
+    rise(Math.round(10*scale),bubble)}
 }
-function celebFireworks(intensity){
+const CELEB_SKY_STYLES=["fireworks","fountain","rainbow","fireworks"];
+let celebSkyQueue=[];
+function celebFireworks(intensity,style){
   const cv=$("#celebCanvas");if(!cv||celebReduced())return;
   const box=$("#celeb"),dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=box.clientWidth*dpr;cv.height=box.clientHeight*dpr;
   const x=cv.getContext("2d");x.scale(dpr,dpr);
   const W=box.clientWidth,H=box.clientHeight;
-  let parts=[],burstsLeft=intensity==="grand"?11:intensity==="medium"?6:3;
+  if(!style){if(!celebSkyQueue.length)celebSkyQueue=shuffle(CELEB_SKY_STYLES);
+    style=celebSkyQueue.pop()}
+  let parts=[],arcs=[],
+      burstsLeft=intensity==="grand"?11:intensity==="medium"?6:3;
+  const spark=(px,py,vx,vy,c,r,decay,grav)=>parts.push({x:px,y:py,vx:vx,vy:vy,
+    life:1,decay:decay||(.008+Math.random()*.012),r:r||(1.4+Math.random()*2.4),
+    c:c,grav:grav==null?.045:grav});
   const burst=()=>{const cx=W*(.12+Math.random()*.76),cy=H*(.1+Math.random()*.42);
     const col=CELEB_COLORS[Math.floor(Math.random()*CELEB_COLORS.length)];
     const n=42+Math.floor(Math.random()*30);
     for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=1.2+Math.random()*4.4;
-      parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.1,life:1,
-        decay:.008+Math.random()*.012,r:1.4+Math.random()*2.4,
-        c:Math.random()<.25?"#fff3c4":col})}};
-  burst();if(intensity!=="small")burst();
-  const iv=setInterval(()=>{if(--burstsLeft>0)burst();else clearInterval(iv)},
+      spark(cx,cy,Math.cos(a)*sp,Math.sin(a)*sp-1.1,
+        Math.random()<.25?"#fff3c4":col)}};
+  const fountain=()=>{[.1,.5,.9].forEach(fx=>{
+    for(let i=0;i<16;i++){
+      const a=-Math.PI/2+(fx-.5)*.9+(Math.random()-.5)*.55,sp=6+Math.random()*5.5;
+      spark(W*fx,H+6,Math.cos(a)*sp,Math.sin(a)*sp,
+        CELEB_COLORS[Math.floor(Math.random()*CELEB_COLORS.length)],
+        1.6+Math.random()*2.6,.006+Math.random()*.008,.16)}})};
+  const rainbow=()=>{arcs.push({r:20,life:1});
+    for(let i=0;i<30;i++){const a=Math.PI+Math.random()*Math.PI;
+      spark(W/2,H*.98,Math.cos(a)*(2+Math.random()*4.5),
+        Math.sin(a)*(2+Math.random()*4.5),
+        CELEB_COLORS[Math.floor(Math.random()*CELEB_COLORS.length)],
+        1.5+Math.random()*2.4,.01,.02)}};
+  const spawn=style==="fountain"?fountain:style==="rainbow"?rainbow:burst;
+  spawn();if(intensity!=="small")spawn();
+  const iv=setInterval(()=>{if(--burstsLeft>0)spawn();else clearInterval(iv)},
     intensity==="grand"?380:480);
   celebTimers.push(iv);
   const tick=()=>{x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";
     parts=parts.filter(p=>p.life>0);
-    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=p.decay;
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.grav;p.vx*=.985;p.life-=p.decay;
       x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.c;
       x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
+    arcs=arcs.filter(a=>a.life>0);
+    arcs.forEach(a=>{a.r+=4.6;a.life-=.0075;
+      ["#ffd75e","#ffffff","#ffe29a","#7dd3fc","#bae6fd","#ffb52e"]
+      .forEach((c,i)=>{x.globalAlpha=Math.max(0,a.life)*.8;
+        x.strokeStyle=c;x.lineWidth=13;x.beginPath();
+        x.arc(W/2,H*.98,a.r+i*14,Math.PI,2*Math.PI);x.stroke()})});
     x.globalAlpha=1;
-    if(celebOpen&&(parts.length||burstsLeft>0))celebRaf=requestAnimationFrame(tick);
+    if(celebOpen&&(parts.length||arcs.length||burstsLeft>0))
+      celebRaf=requestAnimationFrame(tick);
     else x.clearRect(0,0,W,H)};
   cancelAnimationFrame(celebRaf);celebRaf=requestAnimationFrame(tick);
 }
+function studentName(){
+  const typed=id=>{const el=document.getElementById(id);return el?el.value.trim():""};
+  return (S.name||"").trim()||typed("homeName")||typed("childName")}
 function celebrate(opts){opts=opts||{};
   if(celebOpen){celebQueue.push(opts);return}
   celebOpen=true;
@@ -1894,8 +2000,14 @@ function celebrate(opts){opts=opts||{};
   const earned=Math.max(0,opts.stars||0),total=S.stars||0;
   $("#celebIcon").textContent=opts.icon||(intensity==="grand"?"🏆":"🌟");
   $("#celebTitle").textContent=opts.title||(intensity==="grand"?"احتفال كبير! 🎉":"مبارك يا بطل!");
-  $("#celebName").textContent=S.name?("🌟 "+S.name+" 🌟"):"";
-  $("#celebPhrase").textContent=opts.phrase||CELEB_PHRASES[Math.floor(Math.random()*CELEB_PHRASES.length)];
+  const cName=studentName(),cnEl=$("#celebName");
+  const showName=opts.showName!=null?opts.showName:
+    (intensity!=="small"||Math.random()<1/3);
+  cnEl.textContent=showName&&cName?("أحسنت يا "+cName+"! 🎉"):"";
+  cnEl.style.display=showName&&cName?"":"none";
+  cnEl.style.animation="none";void cnEl.offsetWidth;cnEl.style.animation="";
+  if(!celebPhraseQueue.length)celebPhraseQueue=shuffle(CELEB_PHRASES);
+  $("#celebPhrase").textContent=opts.phrase||celebPhraseQueue.pop();
   $("#celebDetail").textContent=opts.detail||"";
   $("#celebDetail").style.display=opts.detail?"":"none";
   const rowTotal=opts.starRowTotal||5;
@@ -2644,6 +2756,110 @@ $("#saveProfile").addEventListener("click",()=>{
   toast(r.msg);
 });
 
+/* ===== نظام عدم تكرار الأسئلة: رزمة مخلوطة تُسحب بلا إرجاع =====
+   كل مولّد أسئلة يسحب هدفه (آية/كلمة/عبارة/نوع) من رزمة خاصة بنوع السؤال
+   والسورة ونطاق آيات الدرس: لا يتكرر السؤال داخل اللعبة ولا عند إعادتها حتى
+   تُستنفد الرزمة كلها، ثم تُخلط من جديد ببذرة مختلفة مع إبعاد آخر ما سُئل
+   إلى آخرها. وآخر الأسئلة تُحفظ في ملف الطفل (S.qHist، وتنتقل معه في رمز
+   تقدّمه) فلا تبدأ جلسته القادمة بنفس الأسئلة الأولى. وموضع الإجابة الصحيحة
+   وصياغة السؤال والمشتتات تدور بالطريقة نفسها فلا تبدو الأسئلة نسخة واحدة. */
+const QDECKS={},Q_CACHE={};
+let Q_SALT=(Math.floor(Math.random()*1e9)^Date.now())>>>0;
+function qHash(str){let h=2166136261;str=String(str);
+  for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+  return h>>>0}
+function qRng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;
+  let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;
+  return((t^t>>>14)>>>0)/4294967296}}
+function qShuffleSeeded(arr,seed){const r=qRng(seed),a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));
+    const t=a[i];a[i]=a[j];a[j]=t}
+  return a}
+function qScope(s){return s.n+"|"+(s._range?s._range.from+"-"+s._range.to:"full")}
+function qHist(){if(!S.qHist||typeof S.qHist!=="object")S.qHist={};return S.qHist}
+function qRemember(scope,id){const h=qHist(),arr=h[scope]||(h[scope]=[]);
+  const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);arr.push(id);
+  if(arr.length>40)arr.splice(0,arr.length-40);
+  const keys=Object.keys(h);
+  if(keys.length>90)keys.slice(0,keys.length-90).forEach(k=>delete h[k])}
+function qResetDecks(){Object.keys(QDECKS).forEach(k=>delete QDECKS[k])}
+function qNewSession(){Q_SALT=(Math.floor(Math.random()*1e9)^Date.now()^(Q_SALT<<7))>>>0;qResetDecks()}
+/* سحب عنصر واحد بلا إرجاع من رزمة scope: لكل عنصر id فريد داخل الرزمة */
+function qDraw(scope,items){
+  if(!items||!items.length)return null;
+  if(items.length===1){qRemember(scope,items[0].id);return items[0]}
+  let d=QDECKS[scope];
+  if(!d)d=QDECKS[scope]={queue:[],last:null,cycle:0,opening:true};
+  const byId=new Map(items.map(x=>[x.id,x]));
+  d.queue=d.queue.filter(id=>byId.has(id));
+  if(!d.queue.length){
+    d.cycle++;
+    const seed=qHash(scope+"|"+(S.name||"")+"|"+Q_SALT+"|"+d.cycle);
+    const recent=(qHist()[scope]||[])
+      .slice(-Math.min(items.length-1,Math.ceil(items.length*.65)));
+    const recentSet=new Set(recent);
+    d.queue=qShuffleSeeded(items.filter(x=>!recentSet.has(x.id)).map(x=>x.id),seed)
+      .concat(qShuffleSeeded(items.filter(x=>recentSet.has(x.id)).map(x=>x.id),
+        seed^0x9e3779b9));
+    if(d.queue.length>1&&d.queue[0]===d.last){
+      const j=1+Math.floor(qRng(seed^0x51ab)()*(d.queue.length-1));
+      const t=d.queue[0];d.queue[0]=d.queue[j];d.queue[j]=t}
+    if(d.opening&&d.queue.length>1){
+      const prevOpen=(S.qOpen||{})[scope];
+      if(prevOpen&&d.queue[0]===prevOpen){
+        const j=1+Math.floor(qRng(seed^0x77cd)()*(d.queue.length-1));
+        const t=d.queue[0];d.queue[0]=d.queue[j];d.queue[j]=t}}
+  }
+  const id=d.queue.shift();d.last=id;qRemember(scope,id);
+  if(d.opening){d.opening=false;
+    if(!S.qOpen||typeof S.qOpen!=="object")S.qOpen={};
+    S.qOpen[scope]=id;
+    const ok=Object.keys(S.qOpen);
+    if(ok.length>90)ok.slice(0,ok.length-90).forEach(k=>delete S.qOpen[k])}
+  return byId.get(id);
+}
+/* سحب n عناصر مختلفة دفعة واحدة (مشتتات/كلمات بطاقات) بلا تكرار عبر الجولات */
+function qPick(scope,items,n){
+  const out=[],pool=[...items];
+  while(out.length<n&&pool.length){
+    const it=qDraw(scope,pool);out.push(it);
+    const i=pool.findIndex(x=>x.id===it.id);if(i>=0)pool.splice(i,1);
+  }
+  return out;
+}
+/* وضع الإجابة الصحيحة بين المشتتات: موضعها يدور فلا يثبت في مكان واحد */
+function qPlace(scope,answer,wrongs){
+  const opts=shuffle(wrongs);
+  const pos=qDraw(scope+":pos",
+    Array.from({length:opts.length+1},(_,i)=>({id:"p"+i,v:i}))).v;
+  opts.splice(pos,0,answer);
+  return{options:opts,answer:pos};
+}
+/* صياغة السؤال تدور بين بدائل فلا تبدو الأسئلة كلها بصيغة واحدة */
+function qPhrase(scope,templates){
+  return qDraw(scope+":phrase",templates.map((t,i)=>({id:"t"+i,v:t}))).v;
+}
+function qWordItems(words){const seen=new Set(),out=[];
+  words.forEach(w=>{const id=stripMarks(w);
+    if(id.length>1&&!seen.has(id)){seen.add(id);out.push({id:id,v:w})}});
+  return out}
+function qAyahItems(texts){const seen=new Set(),out=[];
+  texts.forEach(t=>{if(t&&!seen.has(t)){seen.add(t);
+    out.push({id:"a"+qHash(t).toString(36),v:t})}});
+  return out}
+function qCached(key,build){return Q_CACHE[key]||(Q_CACHE[key]=build())}
+function qSurahWordItems(s){return qCached("words|"+qScope(s),
+  ()=>qWordItems(s.a.join(" ").split(/\s+/)))}
+function qAmmaWordItems(){return qCached("ammaWords",
+  ()=>qWordItems(AMMA_LIST.flatMap(x=>x.a.join(" ").split(/\s+/))))}
+function qAmmaAyahItems(){return qCached("ammaAyahs",
+  ()=>qAyahItems(AMMA_LIST.flatMap(x=>x.a)))}
+/* خلط بطاقات الترتيب مع ضمان ألا تظهر مرتبة جاهزة */
+function qShuffleChips(arr,keyFn){
+  let out=shuffle(arr);
+  for(let t=0;t<9&&out.length>2&&out.every((x,i)=>keyFn(x)===i);t++)out=shuffle(arr);
+  return out}
+/*QDECK-END*/
 /* ===== محرك الأسئلة ===== */
 function optCount(){return S.age===1?3:4}
 function lessonOptNote(s,got,want){return s._range&&got<want?
@@ -2659,72 +2875,141 @@ function renderMCQ(box,q,onDone){ // q:{html,options:[{t,quran}],answer}
     if(i===q.answer){b.classList.add("right");
       box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
       fb.textContent="🎉 أحسنت يا بطل! إجابة صحيحة";fb.className="feedback ok";
+      correctBurst();
       setTimeout(()=>onDone(tries===0),1100);
     }else{tries++;b.classList.add("wrong");b.disabled=true;
       fb.textContent="حاول مرة أخرى، أنت قريب! 🌱";fb.className="feedback no"}
   }));
 }
-function completeAyahQ(s){ // أكمل الآية: كلمة ناقصة (من آيات الدرس فقط عند تحديدها)
-  const long=s.a.map((t,i)=>[t,i]).filter(([t])=>{const w=t.split(" ").length;
-    return w>=(s._range?2:3)&&w<=16});
-  const [text]=long.length?long[Math.floor(Math.random()*long.length)]:[s.a[0]];
-  const words=text.split(" ");
-  if(words.length<2)return s.a.length>1?nextAyahQ(s):surahTrueFalseQ(s);
-  let wi=1+Math.floor(Math.random()*(words.length-1));
-  const answer=words[wi];
-  const shown=words.map((w,i)=>i===wi?"……":w).join(" ");
-  const pool=[];
-  (s._range?s.a:s.a.concat(AMMA_LIST.flatMap(x=>x.a))).forEach(t=>t.split(" ").forEach(w=>{
-    if(stripMarks(w).length>2&&stripMarks(w)!==stripMarks(answer))pool.push(w)}));
-  const opts=shuffle([answer,...pick([...new Set(pool)],optCount()-1)]);
-  return {html:'أكمل الآية من سورة '+s.name+(s._range?" ("+lessonLabel(s._range)+")":"")+
-      ':<br><span class="quran">'+escapeHtml(shown)+'</span>',
-    options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(answer),
-    note:lessonOptNote(s,opts.length,optCount())};
+function completeAyahQ(s){ // أكمل الآية: كلمة ناقصة بموضع مختلف كل مرة (من آيات الدرس فقط عند تحديدها)
+  const scope="complete|"+qScope(s),cand=[];
+  s.a.forEach((t,i)=>{const words=t.split(/\s+/);
+    if(words.length<(s._range?2:3)||words.length>16)return;
+    words.forEach((w,wi)=>{if(S.age===1&&wi===0)return;
+      if(stripMarks(w).length<2)return;
+      cand.push({id:"c"+i+"-"+wi,i:i,wi:wi})})});
+  if(!cand.length)return s.a.length>1?nextAyahQ(s):surahTrueFalseQ(s);
+  const c=qDraw(scope,cand),words=s.a[c.i].split(/\s+/),answer=words[c.wi];
+  const shown=words.map((w,i)=>i===c.wi?"……":w).join(" ");
+  const pool=(s._range?qSurahWordItems(s)
+    :qCached("cw|"+s.n,()=>qWordItems(
+        s.a.concat(AMMA_LIST.flatMap(x=>x.a)).join(" ").split(/\s+/))))
+    .filter(x=>x.id!==stripMarks(answer));
+  const wrongs=qPick(scope+":distr",pool,optCount()-1).map(x=>x.v);
+  const placed=qPlace(scope,answer,wrongs);
+  const where=s.name+(s._range?" ("+lessonLabel(s._range)+")":"");
+  const head=qPhrase(scope,[
+    "أكمل الآية من سورة "+where+":",
+    "ما الكلمة الناقصة في هذه الآية من سورة "+where+"؟",
+    "اختر الكلمة التي تُكمل آية سورة "+where+":",
+    "تذكّر حفظك: أي كلمة غابت من آية سورة "+where+"؟"]);
+  return{html:head+'<br><span class="quran">'+escapeHtml(shown)+'</span>',
+    options:placed.options.map(t=>({t:escapeHtml(t),quran:true})),
+    answer:placed.answer,
+    note:lessonOptNote(s,placed.options.length,optCount())};
 }
-function meaningQ(s){let m=MEANINGS[s.n];
+function meaningQ(s){ // معنى كلمة أو سؤال عن السورة، بالدور بلا تكرار
+  const scope="meaning|"+qScope(s),items=[];
+  let m=MEANINGS[s.n];
   if(m&&s._range){const txt=stripMarks(s.a.join(" "));
     m=m.filter(x=>txt.includes(stripMarks(x[0])))}
-  if(m&&m.length){const [w,mean]=m[Math.floor(Math.random()*m.length)];
-    const others=pick(Object.values(MEANINGS).flat().filter(x=>x[1]!==mean),optCount()-1).map(x=>x[1]);
-    const opts=shuffle([mean,...others]);
-    return {html:'ما معنى كلمة «'+w+'» في سورة '+s.name+'؟',
-      options:opts.map(t=>({t})),answer:opts.indexOf(mean)}}
-  if(s._range)return completeAyahQ(s);
-  const c=surahCount(s);
-  if(Math.random()<.5){const ajza=ajzaForSurah(s.n);
-    const correct=ajza.map(j=>arNum(j)).join(" و");
-    const wrongs=pick(Array.from({length:30},(_,i)=>i+1).filter(j=>!ajza.includes(j)),optCount()-1).map(j=>arNum(j));
-    const opts=shuffle([correct,...wrongs]);
-    return {html:'في أي جزء تقع سورة '+s.name+'؟',options:opts.map(t=>({t:"الجزء "+t})),
-      answer:opts.indexOf(correct)}}
-  const opts=shuffle([arNum(c)+" آيات",arNum(c+2)+" آيات",arNum(Math.max(2,c-2))+" آيات",arNum(c+5)+" آيات"].slice(0,optCount()));
-  return {html:'كم عدد آيات سورة '+s.name+'؟',options:opts.map(t=>({t})),
-    answer:opts.indexOf(arNum(c)+" آيات")};
+  if(m)m.forEach((x,i)=>items.push({id:"m"+i,kind:"word",w:x[0],mean:x[1]}));
+  if(!s._range){ /* أسئلة عن السورة نفسها تتناوب مع المعاني فلا تتكرر */
+    items.push({id:"meta-juz",kind:"juz"},{id:"meta-count",kind:"count"});
+    if(!m||m.length<3)items.push({id:"meta-rev",kind:"rev"},
+      {id:"meta-topic",kind:"topic"});
+  }
+  if(!items.length)return completeAyahQ(s);
+  const it=qDraw(scope,items);
+  if(it.kind==="word"){
+    const pool=qCached("allMeanings",()=>{
+      const seen=new Set(),out=[];
+      Object.values(MEANINGS).flat().forEach(x=>{
+        if(!seen.has(x[1])){seen.add(x[1]);
+          out.push({id:"d"+qHash(x[1]).toString(36),v:x[1]})}});
+      return out}).filter(x=>x.v!==it.mean);
+    const wrongs=qPick(scope+":distr",pool,optCount()-1).map(x=>x.v);
+    const placed=qPlace(scope,it.mean,wrongs);
+    const head=qPhrase(scope,[
+      "ما معنى كلمة «"+it.w+"» في سورة "+s.name+"؟",
+      "كلمة «"+it.w+"» في سورة "+s.name+" تعني…؟",
+      "اختر معنى «"+it.w+"» كما وردت في سورة "+s.name+":"]);
+    return{html:head,options:placed.options.map(t=>({t:t})),answer:placed.answer}}
+  if(it.kind==="juz"){
+    const ajza=ajzaForSurah(s.n),correct=ajza.map(j=>arNum(j)).join(" و");
+    const wrongs=qPick(scope+":juzdistr",
+      Array.from({length:30},(_,i)=>i+1).filter(j=>!ajza.includes(j))
+        .map(j=>({id:"j"+j,v:arNum(j)})),optCount()-1).map(x=>x.v);
+    const placed=qPlace(scope,correct,wrongs);
+    return{html:qPhrase(scope,["في أي جزء تقع سورة "+s.name+"؟",
+        "سورة "+s.name+" من أي جزء من أجزاء القرآن؟"]),
+      options:placed.options.map(t=>({t:"الجزء "+t})),answer:placed.answer}}
+  if(it.kind==="count"){
+    const c=surahCount(s);
+    const wrongVals=qPick(scope+":cntdistr",
+      [2,-2,5,-5,3,-3,10].map(d=>c+d).filter(v=>v>=2&&v!==c)
+        .map(v=>({id:"v"+v,v:v})),optCount()-1).map(x=>arNum(x.v)+" آيات");
+    const placed=qPlace(scope,arNum(c)+" آيات",wrongVals);
+    return{html:qPhrase(scope,["كم عدد آيات سورة "+s.name+"؟",
+        "عدد آيات سورة "+s.name+" هو…؟"]),
+      options:placed.options.map(t=>({t:t})),answer:placed.answer}}
+  if(it.kind==="rev"){
+    const placed=qPlace(scope,s.rev,[s.rev==="مكية"?"مدنية":"مكية"]);
+    return{html:qPhrase(scope,["سورة "+s.name+" سورة مكية أم مدنية؟",
+        "هل نزلت سورة "+s.name+" في مكة أم في المدينة؟"]),
+      options:placed.options.map(t=>({t:"سورة "+t})),answer:placed.answer}}
+  const correct=topicFor(s.n);
+  const pool=qCached("topics",()=>{
+    const seen=new Set(),out=[];
+    SURAHS.forEach(x=>{const t=topicFor(x.n);
+      if(t&&!seen.has(t)){seen.add(t);
+        out.push({id:"tp"+x.n,v:t})}});
+    return out}).filter(x=>x.v!==correct);
+  const wrongs=qPick(scope+":topicdistr",pool,optCount()-1).map(x=>x.v);
+  const placed=qPlace(scope,correct,wrongs);
+  return{html:qPhrase(scope,["ما موضوع سورة "+s.name+"؟",
+      "عن أي شيء تتحدث سورة "+s.name+"؟"]),
+    options:placed.options.map(t=>({t:escapeHtml(t)})),answer:placed.answer};
 }
-function trueFalseQ(){const s=pick(SURAHS,1)[0];const kind=Math.floor(Math.random()*3);
-  let statement,truth;
-  if(kind===0){const fake=Math.random()<.5;const c=fake?surahCount(s)+3:surahCount(s);
-    statement="عدد آيات سورة "+s.name+" هو "+arNum(c)+" آيات";truth=!fake}
-  else if(kind===1){const fake=Math.random()<.5;const rev=fake?(s.rev==="مكية"?"مدنية":"مكية"):s.rev;
-    statement="سورة "+s.name+" سورة "+rev;truth=!fake}
-  else{const other=pick(SURAHS.filter(x=>x.n!==s.n),1)[0];const fake=Math.random()<.5;
-    statement="موضوع سورة "+s.name+": "+(fake?topicFor(other.n):topicFor(s.n));truth=!fake}
-  const opts=[{t:"✅ صواب"},{t:"❌ خطأ"}];
-  return {html:statement,options:opts,answer:truth?0:1,surah:s};
+function trueFalseQ(){ // صواب أم خطأ عن سور القرآن: كل عبارة من رزمة لا تتكرر
+  const items=[];
+  SURAHS.forEach(s=>{["count","rev","topic","juz"].forEach(kind=>{
+    items.push({id:"tf"+s.n+"-"+kind+"-t",n:s.n,kind:kind,fake:false});
+    items.push({id:"tf"+s.n+"-"+kind+"-f",n:s.n,kind:kind,fake:true})})});
+  const it=qDraw("truefalse|general",items),s=surahByN(it.n);
+  let statement;const truth=!it.fake;
+  if(it.kind==="count"){
+    const off=it.fake?qDraw("truefalse|cntoff",
+      [2,3,5,-2,4].map(d=>({id:"o"+d,v:d}))).v:0;
+    statement="عدد آيات سورة "+s.name+" هو "+arNum(Math.max(2,surahCount(s)+off))+" آيات"}
+  else if(it.kind==="rev"){
+    statement="سورة "+s.name+" سورة "+(it.fake?(s.rev==="مكية"?"مدنية":"مكية"):s.rev)}
+  else if(it.kind==="topic"){
+    let other=SURAHS[(s.n+36)%114];
+    if(topicFor(other.n)===topicFor(s.n))other=SURAHS[(s.n+37)%114];
+    statement="موضوع سورة "+s.name+": "+(it.fake?topicFor(other.n):topicFor(s.n))}
+  else{
+    const ajza=ajzaForSurah(s.n);
+    const wrong=qPick("truefalse|juzdistr",
+      Array.from({length:30},(_,i)=>i+1).filter(j=>!ajza.includes(j))
+        .map(j=>({id:"j"+j,v:j})),1)[0].v;
+    statement="تقع سورة "+s.name+" في "+
+      (it.fake?juzLabel(wrong):ajza.map(juzLabel).join(" و"))}
+  return{html:statement,options:[{t:"✅ صواب"},{t:"❌ خطأ"}],
+    answer:truth?0:1,surah:s};
 }
-function orderGame(box,s,count,onDone){ // رتّب الآيات بالضغط بالترتيب
-  let start=Math.floor(Math.random()*Math.max(1,s.a.length-count+1));
-  for(let tries=0;tries<14;tries++){
-    const cand=Math.floor(Math.random()*Math.max(1,s.a.length-count+1));
-    if(s.a.slice(cand,cand+count).every(t=>t.split(" ").length<=16)){start=cand;break}
-    start=cand}
-  const seq=s.a.slice(start,start+count).map((t,i)=>({t,idx:start+i}));
-  const shuffled=shuffle(seq);let next=0,errors=0;
+function orderGame(box,s,count,onDone){ // رتّب الآيات بالضغط بالترتيب، وبداية مختلفة كل مرة
+  const scope="order|"+qScope(s)+"|"+count,cand=[];
+  for(let start=0;start+count<=s.a.length;start++)
+    if(s.a.slice(start,start+count).every(t=>t.split(/\s+/).length<=16))
+      cand.push({id:"o"+start,v:start});
+  const start=cand.length?qDraw(scope,cand).v:0;
+  const seq=s.a.slice(start,start+count).map((t,i)=>({t:t,idx:start+i}));
+  const shuffled=qShuffleChips(seq,x=>x.idx-start);let next=0,errors=0;
   box.innerHTML='<div class="q-box"><div class="q-text">رتّب آيات سورة '+s.name+
     (s._range?" ("+lessonLabel(s._range)+" فقط)":"")+' بالضغط عليها بالترتيب الصحيح 👇</div>'+
     '<div class="slot-row" id="ordSlots"></div><div class="chip-row">'+
-    shuffled.map((x,i)=>'<button class="chip quran" data-i="'+i+'">'+escapeHtml(x.t)+'</button>').join("")+
+    shuffled.map((x,i)=>'<button class="chip quran num-chip" data-i="'+i+'" aria-label="بطاقة رقم '+arNum(i+1)+'"><span class="cell-num small">'+arNum(i+1)+'</span>'+escapeHtml(x.t)+'</button>').join("")+
     '</div><div class="feedback"></div></div>';
   const slots=box.querySelector("#ordSlots"),fb=box.querySelector(".feedback");
   box.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
@@ -2733,6 +3018,7 @@ function orderGame(box,s,count,onDone){ // رتّب الآيات بالضغط ب
       const c=document.createElement("span");c.className="chip quran picked";
       c.textContent=arNum(next+1+(s._range?s._range.from-1:0))+". "+x.t;slots.appendChild(c);next++;
       if(next===seq.length){fb.textContent="🎉 رتّبت الآيات كلها صح!";fb.className="feedback ok";
+        correctBurst();
         setTimeout(()=>onDone(errors===0),1100)}
       else{fb.textContent="أحسنت! أكمل الآية التالية ⭐";fb.className="feedback ok"}
     }else{errors++;fb.textContent="ليست هذه الآية التالية، فكّر قليلاً 🌱";fb.className="feedback no"}
@@ -2831,96 +3117,209 @@ $("#startQuiz").addEventListener("click",async()=>{
 });
 
 /* ===== ألعاب هذه السورة: تحت كل سورة، من آياتها وكلماتها نفسها ===== */
-function nextAyahQ(s){
+function nextAyahQ(s){ // ما الآية التالية؟ (وما قبلها عند قلة الآيات) بلا تكرار
   if(s.a.length<2)return completeAyahQ(s);
-  const cand=[];
+  const scope="next|"+qScope(s),cand=[];
   for(let i=0;i<s.a.length-1;i++)
-    if(s.a[i].split(" ").length<=16&&s.a[i+1].split(" ").length<=16)cand.push(i);
-  const i=cand.length?cand[Math.floor(Math.random()*cand.length)]
-                     :Math.floor(Math.random()*Math.max(1,s.a.length-1));
-  const answer=s.a[i+1];
-  const pool=[...new Set(s.a.filter((tx,j)=>j!==i+1&&tx!==answer&&tx.split(" ").length<=16))];
-  const wrongs=pick(pool,optCount()-1);
+    if(s.a[i].split(/\s+/).length<=16&&s.a[i+1].split(/\s+/).length<=16)
+      cand.push({id:"n"+i,i:i,dir:1});
+  if(s.a.length<=8) /* آيات قليلة: أسئلة «ما قبلها» توسّع الرزمة */
+    for(let i=1;i<s.a.length;i++)
+      if(s.a[i].split(/\s+/).length<=16&&s.a[i-1].split(/\s+/).length<=16)
+        cand.push({id:"p"+i,i:i,dir:-1});
+  if(!cand.length)for(let i=0;i<s.a.length-1;i++)cand.push({id:"n"+i,i:i,dir:1});
+  const c=qDraw(scope,cand),answer=s.a[c.i+c.dir];
+  let pool=qAyahItems(s.a.filter(t=>t!==answer&&t.split(/\s+/).length<=16));
+  let wrongs=qPick(scope+":distr",pool,optCount()-1).map(x=>x.v);
   if(!s._range&&wrongs.length<optCount()-1){
-    const extra=pick(AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a)
-      .filter(tx=>tx.split(" ").length<=10&&tx!==answer&&!wrongs.includes(tx)),
-      optCount()-1-wrongs.length);
-    wrongs.push(...extra)}
-  const opts=shuffle([answer,...wrongs]);
-  return {html:"ما الآية التي تأتي بعد هذه الآية في سورة "+s.name+
-      (s._range?" ("+lessonLabel(s._range)+")":"")+'؟<br><span class="quran">'+escapeHtml(s.a[i])+"</span>",
-    options:opts.map(tx=>({t:escapeHtml(tx),quran:true})),answer:opts.indexOf(answer),
-    note:lessonOptNote(s,opts.length,optCount())}}
-function hearWordQ(s){
-  const cand=s.a.map((tx,i)=>[tx,i]).filter(([tx])=>{const w=tx.split(" ").length;return w>=3&&w<=14});
-  const pair=cand.length?cand[Math.floor(Math.random()*cand.length)]:[s.a[0],0];
-  const text=pair[0],idx=pair[1];
-  const words=text.split(" ").filter(w=>stripMarks(w).length>2);
-  const answer=words.length?words[Math.floor(Math.random()*words.length)]:text.split(" ")[0];
-  const inAyah=new Set(text.split(" ").map(w=>stripMarks(w)));
-  const uniqWords=list=>{const seen=new Set(),out=[];
-    list.forEach(w=>{const t=stripMarks(w);
-      if(t.length>2&&!inAyah.has(t)&&!seen.has(t)){seen.add(t);out.push(w)}});return out};
+    const extra=qAmmaAyahItems().filter(x=>x.v!==answer&&
+      x.v.split(/\s+/).length<=10&&!wrongs.includes(x.v));
+    wrongs=wrongs.concat(
+      qPick(scope+":distr2",extra,optCount()-1-wrongs.length).map(x=>x.v))}
+  const placed=qPlace(scope,answer,wrongs);
+  const where=s.name+(s._range?" ("+lessonLabel(s._range)+")":"");
+  const head=c.dir>0?qPhrase(scope,[
+      "ما الآية التي تأتي بعد هذه الآية في سورة "+where+"؟",
+      "أكمل من حفظك: ماذا يأتي بعد هذه الآية في سورة "+where+"؟",
+      "الآية التالية لهذه في سورة "+where+" هي…؟"])
+    :qPhrase(scope+":prev",[
+      "ما الآية التي تأتي قبل هذه الآية في سورة "+where+"؟",
+      "تذكّر: أي آية سبقت هذه في سورة "+where+"؟"]);
+  return{html:head+'<br><span class="quran">'+escapeHtml(s.a[c.i])+"</span>",
+    options:placed.options.map(tx=>({t:escapeHtml(tx),quran:true})),
+    answer:placed.answer,
+    note:lessonOptNote(s,placed.options.length,optCount())};
+}
+function hearWordQ(s){ // اسمع الآية واصطد كلمة منها، آية وكلمة مختلفتان كل مرة
+  const scope="hear|"+qScope(s),cand=[],seenWord=new Set();
+  s.a.forEach((tx,i)=>{const words=tx.split(/\s+/);
+    if(words.length<3||words.length>14)return;
+    words.forEach(w=>{const id=stripMarks(w);
+      if(id.length>2&&!seenWord.has(id)){seenWord.add(id);
+        cand.push({id:"h-"+id,i:i,w:w})}})});
+  if(!cand.length)s.a.forEach((tx,i)=>{
+    const w=tx.split(/\s+/).find(x=>stripMarks(x).length>2)||tx.split(/\s+/)[0];
+    cand.push({id:"h-"+stripMarks(w),i:i,w:w})});
+  const c=qDraw(scope,cand),text=s.a[c.i],answer=c.w;
+  const inAyah=new Set(text.split(/\s+/).map(w=>stripMarks(w)));
+  const notIn=items=>items.filter(x=>x.id.length>2&&!inAyah.has(x.id));
   let distractors;
   if(s._range){ /* آيات الدرس: الكلمات المشتتة من آيات الدرس نفسها فقط، لكل الأعمار */
-    distractors=pick(uniqWords(s.a.join(" ").split(" ")),optCount()-1)}
+    distractors=qPick(scope+":distr",notIn(qSurahWordItems(s)),optCount()-1)}
   else if(S.age===1){ /* الصغار ٤–٦: الكلمات المشتتة من السورة نفسها فقط */
-    distractors=pick(uniqWords(s.a.join(" ").split(" ")),optCount()-1);
+    distractors=qPick(scope+":distr",notIn(qSurahWordItems(s)),optCount()-1);
     if(distractors.length<optCount()-1){ /* سورة قصيرة جداً: كلمات قصيرة مألوفة من جزء عمّ */
-      const taken=new Set(distractors.map(w=>stripMarks(w)));
-      const familiar=uniqWords(AMMA_LIST.flatMap(x=>x.a.join(" ").split(" ")))
-        .filter(w=>stripMarks(w).length<=5&&!taken.has(stripMarks(w)));
-      distractors.push(...pick(familiar,optCount()-1-distractors.length))}}
+      const taken=new Set(distractors.map(x=>x.id));
+      const familiar=notIn(qAmmaWordItems())
+        .filter(x=>x.id.length<=5&&!taken.has(x.id));
+      distractors=distractors.concat(
+        qPick(scope+":distr2",familiar,optCount()-1-distractors.length))}}
   else{
-    const pool=uniqWords(s.a.join(" ").split(" ").concat(AMMA_LIST.flatMap(x=>x.a.join(" ").split(" "))));
-    distractors=pick(pool,optCount()-1)}
-  const opts=shuffle([answer,...distractors]);
-  return {note:lessonOptNote(s,opts.length,optCount()),
-    html:"👂 اضغط «اسمع الآية» ثم اصطد كلمة سمعتها فيها من سورة "+s.name+
-      (s._range?" ("+lessonLabel(s._range)+")":"")+
-      '<br><button class="btn teal small" type="button" id="hearPlayBtn" style="margin-top:8px">🔊 اسمع الآية</button>',
-    options:opts.map(tx=>({t:escapeHtml(tx),quran:true})),answer:opts.indexOf(answer),ayah:idx}}
-function surahTrueFalseQ(s){
-  if(s._range){const r=s._range,fake=Math.random()<.5;
-    const kind=Math.floor(Math.random()*4);let statement,truth;
-    if(kind===0){const c=(r.to-r.from+1)+(fake?2:0);
-      statement="عدد آيات درسك في سورة "+s.name+" هو "+arNum(c)+" آيات";truth=!fake}
-    else if(kind===1&&s.a.length>1){
-      const i=Math.floor(Math.random()*(s.a.length-1));
-      const others=s.a.filter(tx=>tx!==s.a[i+1]);
-      const shown=fake&&others.length?others[Math.floor(Math.random()*others.length)]:s.a[i+1];
-      statement="الآية التي تأتي بعد «"+s.a[i]+"» في آيات درسك هي «"+shown+"»";
-      truth=shown===s.a[i+1]}
-    else if(kind===2){
+    const pool=notIn(qCached("hearpool|"+s.n,()=>{
+      const seen=new Set(),out=[];
+      qSurahWordItems(s).concat(qAmmaWordItems()).forEach(x=>{
+        if(!seen.has(x.id)){seen.add(x.id);out.push(x)}});
+      return out}));
+    distractors=qPick(scope+":distr",pool,optCount()-1)}
+  const placed=qPlace(scope,answer,distractors.map(x=>x.v));
+  const where=s.name+(s._range?" ("+lessonLabel(s._range)+")":"");
+  const head=qPhrase(scope,[
+    "👂 اضغط «اسمع الآية» ثم اصطد كلمة سمعتها فيها من سورة "+where,
+    "👂 اسمع آية من سورة "+where+" واختر كلمة وردت فيها",
+    "🎧 أذنك ذكية! اسمع الآية من سورة "+where+" واصطد كلمة منها"]);
+  return{note:lessonOptNote(s,placed.options.length,optCount()),
+    html:head+'<br><button class="btn teal small" type="button" id="hearPlayBtn" style="margin-top:8px">🔊 اسمع الآية</button>',
+    options:placed.options.map(tx=>({t:escapeHtml(tx),quran:true})),
+    answer:placed.answer,ayah:c.i,surah:s};
+}
+function sgAyahNo(s,i){return i+(s._range?s._range.from:1)}
+function surahTrueFalseQ(s){ // صواب أم خطأ عن هذه السورة/آيات الدرس: عبارات كثيرة بالدور
+  const scope="stf|"+qScope(s),items=[],len=s.a?s.a.length:0;
+  const firstWords=t=>t.split(/\s+/).slice(0,4).join(" ");
+  if(s._range){
+    const r=s._range;
+    items.push({id:"cnt-t",kind:"count",v:len});
+    [len+2,len+1,Math.max(1,len-1),len+3].forEach(v=>{
+      if(v!==len)items.push({id:"cnt-f"+v,kind:"count",v:v})});
+    for(let i=0;i<len-1;i++){
+      items.push({id:"next-t"+i,kind:"next",i:i,fake:false});
+      const other=s.a.findIndex((t,j)=>j!==i+1&&t!==s.a[i+1]);
+      if(other>=0)items.push({id:"next-f"+i,kind:"next",i:i,fake:true,other:other});
+      items.push({id:"prev-t"+(i+1),kind:"prev",i:i+1,fake:false});
+    }
+    const words=qSurahWordItems(s).filter(x=>x.id.length>2);
+    words.forEach(x=>items.push({id:"win-"+x.id,kind:"wordIn",w:x.v}));
+    for(let k=0;k<6;k++)items.push({id:"wout"+k,kind:"wordOut"});
+    items.push({id:"first-t",kind:"first",fake:false});
+    if(len>1&&firstWords(s.a[len-1])!==firstWords(s.a[0]))
+      items.push({id:"first-f",kind:"first",fake:true});
+    items.push({id:"last-t",kind:"last",fake:false});
+    if(len>1&&firstWords(s.a[0])!==firstWords(s.a[len-1]))
+      items.push({id:"last-f",kind:"last",fake:true});
+    for(let i=0;i<len;i++){
+      const w=s.a[i].split(/\s+/).filter(x=>stripMarks(x).length>2)
+        .sort((a,b)=>stripMarks(b).length-stripMarks(a).length)[0];
+      if(w)items.push({id:"wno-t"+i,kind:"wordNo",i:i,w:w,fake:false});
+      if(w&&len>2)items.push({id:"wno-f"+i,kind:"wordNo",i:i,w:w,fake:true});
+    }
+    const it=qDraw(scope,items);let statement,truth;
+    if(it.kind==="count"){
+      statement="عدد آيات درسك في سورة "+s.name+" هو "+arNum(it.v)+" آيات";
+      truth=it.v===len}
+    else if(it.kind==="next"){
+      const shown=it.fake?s.a[it.other]:s.a[it.i+1];
+      statement="الآية التي تأتي بعد «"+s.a[it.i]+"» في آيات درسك هي «"+shown+"»";
+      truth=!it.fake}
+    else if(it.kind==="prev"){
+      statement="الآية التي تأتي قبل «"+s.a[it.i]+"» في آيات درسك هي «"+s.a[it.i-1]+"»";
+      truth=true}
+    else if(it.kind==="wordIn"){
+      statement="كلمة «"+it.w+"» موجودة في آيات درسك ("+lessonLabel(r)+") من سورة "+s.name;
+      truth=true}
+    else if(it.kind==="wordOut"){
       const inTxt=stripMarks(s.a.join(" "));
-      const words=[...new Set(s.a.join(" ").split(/\s+/).filter(w=>stripMarks(w).length>2))];
-      let w=words[Math.floor(Math.random()*words.length)];
-      if(fake){const outside=[...new Set(AMMA_LIST.filter(x=>x.n!==s.n)
-          .flatMap(x=>x.a.join(" ").split(/\s+/)))]
-          .filter(x=>stripMarks(x).length>2&&!inTxt.includes(stripMarks(x)));
-        if(outside.length)w=outside[Math.floor(Math.random()*outside.length)]}
+      const pool=qAmmaWordItems().filter(x=>x.id.length>2&&!inTxt.includes(x.id));
+      const w=qDraw(scope+":outword",pool).v;
       statement="كلمة «"+w+"» موجودة في آيات درسك ("+lessonLabel(r)+") من سورة "+s.name;
-      truth=inTxt.includes(stripMarks(w))}
-    else{const first=s.a[0].split(" ").slice(0,4).join(" ");
-      const other=fake&&s.a.length>1?s.a[s.a.length-1].split(" ").slice(0,4).join(" "):first;
-      statement="تبدأ آيات درسك (الآية "+arNum(r.from)+") من سورة "+s.name+" بـ: «"+other+"…»";
-      truth=other===first}
-    return {html:statement,options:[{t:"✅ صواب"},{t:"❌ خطأ"}],answer:truth?0:1}}
-  const kind=Math.floor(Math.random()*5),fake=Math.random()<.5;
-  let statement,truth;
-  if(kind===0){const c=fake?surahCount(s)+2:surahCount(s);
-    statement="عدد آيات سورة "+s.name+" هو "+arNum(c)+" آيات";truth=!fake}
-  else if(kind===1){const rev=fake?(s.rev==="مكية"?"مدنية":"مكية"):s.rev;
-    statement="سورة "+s.name+" سورة "+rev;truth=!fake}
-  else if(kind===2){const other=pick(SURAHS.filter(x=>x.n!==s.n),1)[0];
-    statement="موضوع سورة "+s.name+": "+(fake?topicFor(other.n):topicFor(s.n));truth=!fake}
-  else if(kind===3&&s.a){const other=pick(AMMA_LIST.filter(x=>x.n!==s.n),1)[0];
-    const first=(fake?other.a[0]:s.a[0]).split(" ").slice(0,4).join(" ");
-    statement="تبدأ سورة "+s.name+" بـ: «"+first+"…»";truth=!fake}
-  else{const ajza=ajzaForSurah(s.n);
-    const wrong=pick(Array.from({length:30},(_,i)=>i+1).filter(j=>!ajza.includes(j)),1)[0];
-    statement="تقع سورة "+s.name+" في "+(fake?juzLabel(wrong):ajza.map(juzLabel).join(" و"));truth=!fake}
-  return {html:statement,options:[{t:"✅ صواب"},{t:"❌ خطأ"}],answer:truth?0:1}}
+      truth=false}
+    else if(it.kind==="first"){
+      const shown=it.fake?firstWords(s.a[len-1]):firstWords(s.a[0]);
+      statement="تبدأ آيات درسك (الآية "+arNum(r.from)+") من سورة "+s.name+" بـ: «"+shown+"…»";
+      truth=!it.fake}
+    else if(it.kind==="last"){
+      const shown=it.fake?firstWords(s.a[0]):firstWords(s.a[len-1]);
+      statement="آخر آية في درسك (الآية "+arNum(r.to)+") من سورة "+s.name+" تبدأ بـ: «"+shown+"…»";
+      truth=!it.fake}
+    else{ /* wordNo */
+      const shownNo=it.fake?sgAyahNo(s,(it.i+1)%len):sgAyahNo(s,it.i);
+      statement="كلمة «"+it.w+"» وردت في الآية "+arNum(shownNo)+" من آيات درسك في سورة "+s.name;
+      truth=!it.fake}
+    return{html:statement,options:[{t:"✅ صواب"},{t:"❌ خطأ"}],answer:truth?0:1}}
+  const c=surahCount(s);
+  items.push({id:"cnt-t",kind:"count",v:c});
+  [c+2,c+5,Math.max(2,c-2)].forEach(v=>{
+    if(v!==c)items.push({id:"cnt-f"+v,kind:"count",v:v})});
+  items.push({id:"rev-t",kind:"rev",fake:false},{id:"rev-f",kind:"rev",fake:true});
+  items.push({id:"topic-t",kind:"topic",fake:false},
+    {id:"topic-f",kind:"topic",fake:true});
+  items.push({id:"juz-t",kind:"juz",fake:false},{id:"juz-f",kind:"juz",fake:true});
+  if(s.a&&len){
+    items.push({id:"first-t",kind:"first",fake:false},
+      {id:"first-f",kind:"first",fake:true});
+    items.push({id:"last-t",kind:"last",fake:false});
+    if(len>1)items.push({id:"last-f",kind:"last",fake:true});
+    const step=Math.max(1,Math.floor(len/10));
+    for(let i=0;i<len-1;i+=step){
+      if(s.a[i].split(/\s+/).length>16)continue;
+      items.push({id:"next-t"+i,kind:"next",i:i,fake:false});
+      const other=s.a.findIndex((t,j)=>j!==i+1&&t!==s.a[i+1]&&
+        t.split(/\s+/).length<=16);
+      if(other>=0)items.push({id:"next-f"+i,kind:"next",i:i,fake:true,other:other});
+    }
+    qSurahWordItems(s).filter(x=>x.id.length>3).slice(0,24)
+      .forEach(x=>items.push({id:"win-"+x.id,kind:"wordIn",w:x.v}));
+    for(let k=0;k<6;k++)items.push({id:"wout"+k,kind:"wordOut"});
+  }
+  const it=qDraw(scope,items);let statement,truth;
+  if(it.kind==="count"){
+    statement="عدد آيات سورة "+s.name+" هو "+arNum(it.v)+" آيات";truth=it.v===c}
+  else if(it.kind==="rev"){
+    statement="سورة "+s.name+" سورة "+(it.fake?(s.rev==="مكية"?"مدنية":"مكية"):s.rev);
+    truth=!it.fake}
+  else if(it.kind==="topic"){
+    let other=SURAHS[(s.n+36)%114];
+    if(topicFor(other.n)===topicFor(s.n))other=SURAHS[(s.n+37)%114];
+    statement="موضوع سورة "+s.name+": "+(it.fake?topicFor(other.n):topicFor(s.n));
+    truth=!it.fake}
+  else if(it.kind==="juz"){
+    const ajza=ajzaForSurah(s.n);
+    const wrong=qPick(scope+":juzdistr",
+      Array.from({length:30},(_,i)=>i+1).filter(j=>!ajza.includes(j))
+        .map(j=>({id:"j"+j,v:j})),1)[0].v;
+    statement="تقع سورة "+s.name+" في "+
+      (it.fake?juzLabel(wrong):ajza.map(juzLabel).join(" و"));truth=!it.fake}
+  else if(it.kind==="first"){
+    const other=AMMA_LIST[(s.n+7)%AMMA_LIST.length];
+    const shown=firstWords(it.fake&&other.n!==s.n?other.a[0]:s.a[0]);
+    statement="تبدأ سورة "+s.name+" بـ: «"+shown+"…»";
+    truth=shown===firstWords(s.a[0])}
+  else if(it.kind==="last"){
+    const shown=firstWords(it.fake?s.a[0]:s.a[len-1]);
+    statement="آخر آية في سورة "+s.name+" تبدأ بـ: «"+shown+"…»";
+    truth=shown===firstWords(s.a[len-1])}
+  else if(it.kind==="next"){
+    const shown=it.fake?s.a[it.other]:s.a[it.i+1];
+    statement="الآية التي تأتي بعد «"+s.a[it.i]+"» في سورة "+s.name+" هي «"+shown+"»";
+    truth=!it.fake}
+  else if(it.kind==="wordIn"){
+    statement="كلمة «"+it.w+"» موجودة في سورة "+s.name;truth=true}
+  else{
+    const inTxt=stripMarks(s.a.join(" "));
+    const pool=qAmmaWordItems().filter(x=>x.id.length>2&&!inTxt.includes(x.id));
+    const w=qDraw(scope+":outword",pool).v;
+    statement="كلمة «"+w+"» موجودة في سورة "+s.name;truth=false}
+  return{html:statement,options:[{t:"✅ صواب"},{t:"❌ خطأ"}],answer:truth?0:1};
+}
 /* ===== ألعاب السورة حسب العمر: لكل عمر ألعابه الخاصة من آيات السورة نفسها ===== */
 let sgAudio=null,sgTimers=[];
 function sgClearTimers(){sgTimers.forEach(t=>{clearInterval(t);clearTimeout(t)});sgTimers=[]}
@@ -2937,7 +3336,7 @@ function sgSound(kind){try{
 const AGE_GAMES={
 1:[{id:"balloons",ic:"🎈",nm:"فرقعة بالونات الكلمات",ds:"اسمع الآية وفرقع البالون الذي يحمل كلمة سمعتها"},
    {id:"train",ic:"🚂",nm:"قطار كلمات السورة",ds:"ركّب عربات القطار بكلمات الآية بالترتيب"},
-   {id:"twin",ic:"🖼️",nm:"طابق الكلمات المتشابهة",ds:"اضغط الكلمتين المتماثلتين من كلمات السورة"},
+   {id:"twin",ic:"🖼️",nm:"طابق الكلمات المتشابهة",ds:"بطاقات مرقّمة: اضغط الكلمتين المتماثلتين من كلمات السورة"},
    {id:"repeat",ic:"🔁",nm:"اسمع وردّد",ds:"اسمع الآية وردّدها بصوتك ثم اخترها"},
    {id:"bubbles",ic:"🫧",nm:"فقاعات الكلمة المكررة",ds:"ابحث عن الكلمة التي تتكرر في السورة وفرقع فقاعتها"},
    {id:"color",ic:"🎨",nm:"لوّن كلمة السورة",ds:"لوّن كلمات السورة بألوانك المفضلة"}],
@@ -2945,8 +3344,8 @@ const AGE_GAMES={
    {id:"scomplete",ic:"✏️",nm:"أكمل آية من السورة",ds:"اختر الكلمة الناقصة في الآية"},
    {id:"snext",ic:"⏭️",nm:"ما الآية التالية؟",ds:"تذكّر الآية التي تأتي بعدها"},
    {id:"struefalse",ic:"⚖️",nm:"صواب أم خطأ؟",ds:"احكم على عبارات عن هذه السورة"},
-   {id:"smatch",ic:"🔑",nm:"مطابقة كلمات السورة",ds:"طابق الكلمة بمعناها أو بآيتها"},
-   {id:"smemory",ic:"🧠",nm:"ذاكرة كلمات السورة",ds:"اقلب البطاقات وطابق كلمات السورة"}],
+   {id:"smatch",ic:"🔑",nm:"مطابقة كلمات السورة",ds:"بطاقات مرقّمة: طابق الكلمة بمعناها أو بآيتها"},
+   {id:"smemory",ic:"🧠",nm:"ذاكرة كلمات السورة",ds:"بطاقات مرقّمة: اقلبها وطابق كلمات السورة"}],
 3:[{id:"wordorder",ic:"🔤",nm:"ترتيب كلمات الآية",ds:"رتّب كلمات آية من السورة من ذاكرتك"},
    {id:"lastayah",ic:"🏁",nm:"قل آخر جملة بالسورة",ds:"ما آخر آية أو آخر كلمة في السورة؟"},
    {id:"typecomplete",ic:"⌨️",nm:"أكمل من ذاكرتك",ds:"اكتب الكلمة الناقصة بنفسك"},
@@ -3063,6 +3462,7 @@ function sgMCQ(box,q,onDone,big){
   box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
     const i=+b.dataset.i;
     if(i===q.answer){b.classList.add("right","sg-pop");sgSound("good");
+      correctBurst();
       box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
       fb.textContent="🎉 أحسنت يا بطل! إجابة صحيحة ⭐";fb.className="feedback ok";
       setTimeout(()=>onDone(tries===0),1050);
@@ -3090,134 +3490,230 @@ function sgShortAyah(s,maxWords){
   const cand=s.a.map((t,i)=>[t,i]).filter(([t])=>t.split(" ").length<=maxWords);
   return cand.length?cand[Math.floor(Math.random()*cand.length)]
                     :[s.a[0],0]}
-function repeatAyahQ(s){ // اسمع وردّد: أي آية سمعت؟
-  const [text,idx]=sgShortAyah(s,10);
-  const pool=[...new Set(s.a.filter((t,j)=>j!==idx&&t!==text&&t.split(" ").length<=10))];
-  let wrongs=pick(pool,2);
-  if(!s._range&&wrongs.length<2)wrongs=wrongs.concat(pick(
-    AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a).filter(t=>t.split(" ").length<=8&&t!==text),
-    2-wrongs.length));
-  const opts=shuffle([text,...wrongs]);
-  return {note:lessonOptNote(s,opts.length,3),
-    html:"🔁 اضغط «اسمع الآية» وردّدها بصوتك مع القارئ، ثم اضغط الآية التي سمعتها من سورة "+s.name+
-      (s._range?" ("+lessonLabel(s._range)+")":"")+
-      '<br><button class="btn teal" type="button" id="hearPlayBtn" style="margin-top:8px">🔊 اسمع الآية وردّد</button>',
-    options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(text),ayah:idx,surah:s}}
-function repeatedWordQ(s){ // الكلمة المكررة في فقاعات
-  const freq={};
+function repeatAyahQ(s){ // اسمع وردّد: أي آية سمعت؟ آية مختلفة كل مرة
+  const scope="repeat|"+qScope(s);
+  let cand=s.a.map((t,i)=>({id:"r"+i,t:t,i:i}))
+    .filter(x=>x.t.split(/\s+/).length<=10);
+  if(!cand.length)cand=s.a.map((t,i)=>({id:"r"+i,t:t,i:i}));
+  const c=qDraw(scope,cand),text=c.t,idx=c.i;
+  let pool=qAyahItems(s.a.filter(t=>t!==text&&t.split(/\s+/).length<=10));
+  let wrongs=qPick(scope+":distr",pool,2).map(x=>x.v);
+  if(!s._range&&wrongs.length<2){
+    const extra=qAmmaAyahItems().filter(x=>x.v!==text&&
+      x.v.split(/\s+/).length<=8&&!wrongs.includes(x.v));
+    wrongs=wrongs.concat(
+      qPick(scope+":distr2",extra,2-wrongs.length).map(x=>x.v))}
+  const placed=qPlace(scope,text,wrongs);
+  const where=s.name+(s._range?" ("+lessonLabel(s._range)+")":"");
+  const head=qPhrase(scope,[
+    "🔁 اضغط «اسمع الآية» وردّدها بصوتك مع القارئ، ثم اضغط الآية التي سمعتها من سورة "+where,
+    "🎧 اسمع وردّد بصوت جميل، ثم اختر الآية التي سمعتها من سورة "+where,
+    "🔁 ردّد مع القارئ آية من سورة "+where+" ثم اضغطها هنا"]);
+  return{note:lessonOptNote(s,placed.options.length,3),
+    html:head+'<br><button class="btn teal" type="button" id="hearPlayBtn" style="margin-top:8px">🔊 اسمع الآية وردّد</button>',
+    options:placed.options.map(t=>({t:escapeHtml(t),quran:true})),
+    answer:placed.answer,ayah:idx,surah:s};
+}
+function repeatedWordQ(s){ // الكلمة المكررة في فقاعات، سؤال مختلف كل مرة
+  const scope="bubbles|"+qScope(s),freq={};
   s.a.join(" ").split(/\s+/).forEach(w=>{const c=stripMarks(w);
     if(c.length>2)freq[c]=(freq[c]||0)+1});
-  const repeated=Object.keys(freq).filter(w=>freq[w]>=2);
-  const allWords=[...new Set(s.a.join(" ").split(/\s+/).filter(w=>stripMarks(w).length>2))];
-  if(repeated.length){
-    const answer=repeated[Math.floor(Math.random()*repeated.length)];
-    const shown=allWords.find(w=>stripMarks(w)===answer)||answer;
-    const wrongs=pick(allWords.filter(w=>freq[stripMarks(w)]===1),2+sgLevel());
-    const opts=shuffle([shown,...wrongs]);
-    return {html:"🫧 أي كلمة تتكرر أكثر من مرة في "+
-        (s._range?"آيات درسك ("+lessonLabel(s._range)+") من سورة ":"سورة ")+s.name+"؟ فرقع فقاعتها!",
-      options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(shown),bubble:true,
-      note:lessonOptNote(s,opts.length,3+sgLevel())}}
-  const [text]=sgShortAyah(s,12);
-  const inWords=[...new Set(text.split(" ").filter(w=>stripMarks(w).length>2))];
-  const answer=inWords[Math.floor(Math.random()*inWords.length)];
-  const wrongPool=s._range?s.a.join(" ").split(" ")
-    :AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a.join(" ").split(" "));
-  const wrongs=pick([...new Set(wrongPool)]
-    .filter(w=>stripMarks(w).length>2&&!stripMarks(text).includes(stripMarks(w))),2+sgLevel());
-  const opts=shuffle([answer,...wrongs]);
-  return {note:lessonOptNote(s,opts.length,3+sgLevel()),
-    html:'🫧 فرقع فقاعة الكلمة الموجودة في هذه الآية من سورة '+s.name+
-      ':<br><span class="quran">'+escapeHtml(text)+'</span>',
-    options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(answer),bubble:true}}
-function lastAyahQ(s){ // قل آخر جملة بالسورة (أو بآيات الدرس عند تحديدها)
-  const last=s.a[s.a.length-1];
-  const where=s._range?"آيات درسك ("+lessonLabel(s._range)+") من سورة "+s.name:"سورة "+s.name;
-  if(sgLevel()>=2&&Math.random()<.5){
-    const words=last.split(" ");
-    const answer=words[words.length-1];
-    const pool=[...new Set(s.a.flatMap(t=>t.split(" ")).filter(w=>stripMarks(w)!==stripMarks(answer)&&stripMarks(w).length>1))];
-    const opts=shuffle([answer,...pick(pool,3)]);
-    return {html:"🏁 ما آخر كلمة في "+where+"؟ قلها من ذاكرتك ثم اخترها",
-      options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(answer),
-      note:lessonOptNote(s,opts.length,4)}}
-  const pool=[...new Set(s.a.slice(0,-1).filter(t=>t!==last&&t.split(" ").length<=16))];
-  let wrongs=pick(pool,3);
-  if(!s._range&&wrongs.length<3)wrongs=wrongs.concat(pick(
-    AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a).filter(t=>t.split(" ").length<=12&&t!==last),
-    3-wrongs.length));
-  const opts=shuffle([last,...wrongs]);
-  return {html:"🏁 قل آخر جملة: ما آخر آية في "+where+"؟",
-    options:opts.map(t=>({t:escapeHtml(t),quran:true})),answer:opts.indexOf(last),
-    note:lessonOptNote(s,opts.length,4)}}
-function ayahNumberQ(s){
-  const cand=s.a.map((t,i)=>[t,i]).filter(([t])=>t.split(" ").length<=16);
-  const [text,idx]=cand.length?cand[Math.floor(Math.random()*cand.length)]:[s.a[0],0];
-  const correct=idx+(s._range?s._range.from:1);
+  const allWords=qSurahWordItems(s).filter(x=>x.id.length>2);
+  const repeated=allWords.filter(x=>freq[x.id]>=2);
+  const singles=allWords.filter(x=>freq[x.id]===1);
+  const maxF=repeated.length?Math.max(...repeated.map(x=>freq[x.id])):0;
+  /* كل الأسئلة الممكنة في رزمة واحدة: كلمة مكررة، أكثر كلمة تكراراً،
+     كلمة وردت مرة واحدة، كلمة موجودة في آية — تُسحب بلا إرجاع */
+  const items=[];
+  repeated.forEach(x=>items.push({id:"rep-"+x.id,kind:"rep",w:x.v}));
+  if(repeated.length>=2)repeated.filter(x=>freq[x.id]===maxF)
+    .forEach(x=>items.push({id:"most-"+x.id,kind:"most",w:x.v}));
+  singles.slice(0,8).forEach(x=>items.push({id:"once-"+x.id,kind:"once",w:x.v}));
+  const inCand=[];
+  s.a.forEach((t,i)=>{if(t.split(/\s+/).length>12)return;
+    const seen=new Set();
+    t.split(/\s+/).forEach(w=>{const id=stripMarks(w);
+      if(id.length>2&&!seen.has(id)){seen.add(id);
+        inCand.push({id:"in"+i+"-"+id,kind:"inayah",i:i,w:w})}})});
+  const stepIn=Math.max(1,Math.floor(inCand.length/8));
+  inCand.filter((x,i)=>i%stepIn===0).slice(0,8).forEach(x=>items.push(x));
+  if(!items.length)items.push({id:"in0",kind:"inayah",i:0,
+    w:s.a[0].split(/\s+/)[0]});
+  const it=qDraw(scope,items);
+  const where=s._range?"آيات درسك ("+lessonLabel(s._range)+") من سورة ":"سورة ";
+  const bubble=(answer,wrongs,head)=>{
+    const placed=qPlace(scope,answer,wrongs);
+    return{html:head,
+      options:placed.options.map(t=>({t:escapeHtml(t),quran:true})),
+      answer:placed.answer,bubble:true,
+      note:lessonOptNote(s,placed.options.length,3+sgLevel())}};
+  if(it.kind==="rep"||it.kind==="most")
+    return bubble(it.w,qPick(scope+":distr",singles,2+sgLevel()).map(x=>x.v),
+      it.kind==="most"
+        ?"🫧 أي كلمة تتكرر أكثر من غيرها في "+where+s.name+"؟ فرقع فقاعتها!"
+        :"🫧 أي كلمة تتكرر أكثر من مرة في "+where+s.name+"؟ فرقع فقاعتها!");
+  if(it.kind==="once")
+    return bubble(it.w,qPick(scope+":distr",repeated,2+sgLevel()).map(x=>x.v),
+      "🫧 فرقع فقاعة الكلمة التي وردت مرة واحدة فقط في "+where+s.name+"!");
+  const text=s.a[it.i];
+  const inSet=new Set(text.split(/\s+/).map(w=>stripMarks(w)));
+  const wrongPool=(s._range?qSurahWordItems(s):qAmmaWordItems())
+    .filter(x=>x.id.length>2&&!inSet.has(x.id)&&
+      !stripMarks(text).includes(x.id));
+  return bubble(it.w,
+    qPick(scope+":distr2",wrongPool,2+sgLevel()).map(x=>x.v),
+    '🫧 فرقع فقاعة الكلمة الموجودة في هذه الآية من سورة '+s.name+
+      ':<br><span class="quran">'+escapeHtml(text)+'</span>');
+}
+function lastAyahQ(s){ // آخر جملة وأخواتها: أول/آخر آية وكلمة بالدور فلا تتكرر
+  const scope="last|"+qScope(s),len=s.a.length;
+  const where=s._range?"آيات درسك ("+lessonLabel(s._range)+") من سورة "+s.name
+    :"سورة "+s.name;
+  const kinds=[{id:"lastAyah",kind:"lastAyah"},{id:"lastWord",kind:"lastWord"},
+    {id:"firstAyah",kind:"firstAyah"},{id:"firstWord",kind:"firstWord"}];
+  if(len>=3)kinds.push({id:"prevLast",kind:"prevLast"});
+  if(len>=2)kinds.push({id:"secondAyah",kind:"secondAyah"});
+  const kind=qDraw(scope+":kind",kinds).kind;
+  const wordQ=(answer,head)=>{
+    const pool=qSurahWordItems(s).filter(x=>x.id!==stripMarks(answer)&&x.id.length>1);
+    let wrongs=qPick(scope+":wdistr",pool,3).map(x=>x.v);
+    if(!s._range&&wrongs.length<3)
+      wrongs=wrongs.concat(qPick(scope+":wdistr2",
+        qAmmaWordItems().filter(x=>x.id!==stripMarks(answer)&&
+          !wrongs.some(y=>stripMarks(y)===x.id)),3-wrongs.length).map(x=>x.v));
+    const placed=qPlace(scope,answer,wrongs);
+    return{html:head,
+      options:placed.options.map(t=>({t:escapeHtml(t),quran:true})),
+      answer:placed.answer,note:lessonOptNote(s,placed.options.length,4)}};
+  const ayahQ=(answer,head)=>{
+    let pool=qAyahItems(s.a.filter(t=>t!==answer&&t.split(/\s+/).length<=16));
+    let wrongs=qPick(scope+":adistr",pool,3).map(x=>x.v);
+    if(!s._range&&wrongs.length<3){
+      const extra=qAmmaAyahItems().filter(x=>x.v!==answer&&
+        x.v.split(/\s+/).length<=12&&!wrongs.includes(x.v));
+      wrongs=wrongs.concat(
+        qPick(scope+":adistr2",extra,3-wrongs.length).map(x=>x.v))}
+    const placed=qPlace(scope,answer,wrongs);
+    return{html:head,
+      options:placed.options.map(t=>({t:escapeHtml(t),quran:true})),
+      answer:placed.answer,note:lessonOptNote(s,placed.options.length,4)}};
+  const last=s.a[len-1],first=s.a[0];
+  if(kind==="lastWord")
+    return wordQ(last.split(/\s+/).pop(),
+      "🏁 ما آخر كلمة في "+where+"؟ قلها من ذاكرتك ثم اخترها");
+  if(kind==="firstWord")
+    return wordQ(first.split(/\s+/)[0],
+      "🌅 ما أول كلمة في "+where+"؟ قلها من ذاكرتك ثم اخترها");
+  if(kind==="firstAyah")
+    return ayahQ(first,"🌅 ما أول آية في "+where+"؟");
+  if(kind==="prevLast")
+    return ayahQ(s.a[len-2],"🏁 ما الآية التي قبل الأخيرة في "+where+"؟");
+  if(kind==="secondAyah")
+    return ayahQ(s.a[1],"🌱 ما الآية الثانية في "+where+"؟");
+  return ayahQ(last,"🏁 قل آخر جملة: ما آخر آية في "+where+"؟");
+}
+function ayahNumberQ(s){ // ما رقم الآية؟ آية مختلفة كل مرة
+  const scope="number|"+qScope(s);
+  let cand=s.a.map((t,i)=>({id:"num"+i,t:t,i:i}))
+    .filter(x=>x.t.split(/\s+/).length<=16);
+  if(!cand.length)cand=s.a.map((t,i)=>({id:"num"+i,t:t,i:i}));
+  const c=qDraw(scope,cand),correct=c.i+(s._range?s._range.from:1);
   const total=s._fullCount||surahCount(s);
   const lo=s._range&&s.a.length>=4?s._range.from:1;
   const hi=s._range&&s.a.length>=4?s._range.to:total;
-  const nums=new Set([correct]);let guard=0;
-  while(nums.size<Math.min(4,hi-lo+1)&&guard++<80){
-    const d=[1,-1,2,-2,3,-3,5,-5][Math.floor(Math.random()*8)];
-    const v=correct+d;if(v>=lo&&v<=hi)nums.add(v)}
-  const opts=shuffle([...nums]);
-  return {html:'🔢 ما رقم هذه الآية في سورة '+s.name+
-      (s._range?' (من آيات درسك '+lessonLabel(s._range)+')':'')+
-      '?<br><span class="quran">'+escapeHtml(text)+'</span>',
-    options:opts.map(n=>({t:"الآية "+arNum(n)})),answer:opts.indexOf(correct),
-    note:lessonOptNote(s,opts.length,4)}}
-function branchQ(s){ // في أي فرع من الخريطة الذهنية؟
-  if(s._range){const full=surahByN(s.n),r=s._range;
-    const parts=mmParts(full);
-    let branches=[];
-    parts.forEach((part,pi)=>{branches=branches.concat(
-      mmBranchesFor(full,part,pi,parts.length).filter(b=>!b.lesson))});
-    const overlap=branches.filter(b=>b.to>=r.from&&b.from<=r.to);
-    const b=overlap.length?overlap[Math.floor(Math.random()*overlap.length)]:branches[0];
-    const lo=Math.max(b.from,r.from),hi=Math.min(b.to,r.to);
-    const ai=lo+Math.floor(Math.random()*Math.max(1,hi-lo+1));
-    const phrase=mmPhrase(full,ai-1);
-    let wrongs=pick([...new Set(branches.filter(x=>x.label!==b.label).map(x=>x.label))],3);
-    if(wrongs.length<3){
-      const extra=Object.values(MM_THEMES).flat().map(d=>d[2])
-        .filter(l=>l!==b.label&&!wrongs.includes(l));
-      wrongs=wrongs.concat(pick(extra,3-wrongs.length))}
-    const opts=shuffle([b.label,...wrongs]);
-    return {html:'🧠 في الخريطة الذهنية لسورة '+s.name+
-        '، إلى أي فرع تنتمي هذه العبارة من آيات درسك ('+lessonLabel(r)+')؟'+
-        '<br><span class="quran">'+escapeHtml(phrase)+'</span>',
-      options:opts.map(t=>({t:escapeHtml(t)})),answer:opts.indexOf(b.label)}}
-  const parts=mmParts(s);
-  const pi=Math.floor(Math.random()*parts.length);
-  const branches=mmBranchesFor(s,parts[pi],pi,parts.length).filter(b=>!b.lesson);
-  const b=branches[Math.floor(Math.random()*branches.length)];
-  const ai=b.from+Math.floor(Math.random()*(b.to-b.from+1));
-  const phrase=mmPhrase(s,ai-1);
-  let wrongs=pick(branches.filter(x=>x.label!==b.label).map(x=>x.label),3);
+  const near=[1,-1,2,-2,3,-3,5,-5,4,-4,7,-7]
+    .map(d=>correct+d).filter(v=>v>=lo&&v<=hi&&v!==correct);
+  const pool=[...new Set(near)].map(v=>({id:"n"+v,v:v}));
+  const wrongs=qPick(scope+":distr",pool,3).map(x=>x.v);
+  const placed=qPlace(scope,correct,wrongs);
+  const head=qPhrase(scope,[
+    "🔢 ما رقم هذه الآية في سورة "+s.name+
+      (s._range?" (من آيات درسك "+lessonLabel(s._range)+")":"")+"؟",
+    "🔢 هذه الآية من سورة "+s.name+" رقمها…؟",
+    "🧭 أين تقع هذه الآية في سورة "+s.name+"؟ اختر رقمها"]);
+  return{html:head+'<br><span class="quran">'+escapeHtml(c.t)+'</span>',
+    options:placed.options.map(n=>({t:"الآية "+arNum(n)})),
+    answer:placed.answer,
+    note:lessonOptNote(s,placed.options.length,4)};
+}
+function branchQ(s){ // في أي فرع من الخريطة الذهنية؟ عبارة مختلفة كل مرة
+  const scope="branch|"+qScope(s),full=surahByN(s.n);
+  const parts=mmParts(full);let branches=[];
+  parts.forEach((part,pi)=>{branches=branches.concat(
+    mmBranchesFor(full,part,pi,parts.length).filter(b=>!b.lesson))});
+  const cand=[];
+  branches.forEach((b,bi)=>{
+    const lo=s._range?Math.max(b.from,s._range.from):b.from;
+    const hi=s._range?Math.min(b.to,s._range.to):b.to;
+    for(let ai=lo;ai<=hi;ai++)
+      cand.push({id:"br"+bi+"-"+ai,bi:bi,ai:ai})});
+  if(!cand.length)branches.forEach((b,bi)=>
+    cand.push({id:"br"+bi+"-"+b.from,bi:bi,ai:b.from}));
+  const c=qDraw(scope,cand),b=branches[c.bi];
+  const phrase=mmPhrase(full,c.ai-1);
+  const labelPool=[];
+  const seen=new Set([b.label]);
+  branches.forEach(x=>{if(!seen.has(x.label)){seen.add(x.label);
+    labelPool.push({id:"lb"+qHash(x.label).toString(36),v:x.label})}});
+  let wrongs=qPick(scope+":distr",labelPool,3).map(x=>x.v);
   if(wrongs.length<3){
-    const extra=Object.values(MM_THEMES).flat().map(d=>d[2])
-      .filter(l=>l!==b.label&&!wrongs.includes(l));
-    wrongs=wrongs.concat(pick(extra,3-wrongs.length))}
-  const opts=shuffle([b.label,...wrongs]);
-  return {html:'🧠 في الخريطة الذهنية لسورة '+s.name+'، إلى أي فرع تنتمي هذه العبارة؟'+
-      '<br><span class="quran">'+escapeHtml(phrase)+'</span>',
-    options:opts.map(t=>({t:escapeHtml(t)})),answer:opts.indexOf(b.label)}}
-function tafsirQ(s){
+    const extra=[];
+    Object.values(MM_THEMES).flat().forEach(d=>{
+      if(!seen.has(d[2])){seen.add(d[2]);
+        extra.push({id:"lb"+qHash(d[2]).toString(36),v:d[2]})}});
+    wrongs=wrongs.concat(
+      qPick(scope+":distr2",extra,3-wrongs.length).map(x=>x.v))}
+  const placed=qPlace(scope,b.label,wrongs);
+  const head=qPhrase(scope,[
+    "🧠 في الخريطة الذهنية لسورة "+s.name+"، إلى أي فرع تنتمي هذه العبارة"+
+      (s._range?" من آيات درسك ("+lessonLabel(s._range)+")":"")+"؟",
+    "🌿 هذه العبارة من سورة "+s.name+" في أي فرع من خريطتها الذهنية؟",
+    "🧭 ابحث في خريطة سورة "+s.name+": أين تقع هذه العبارة؟"]);
+  return{html:head+'<br><span class="quran">'+escapeHtml(phrase)+'</span>',
+    options:placed.options.map(t=>({t:escapeHtml(t)})),
+    answer:placed.answer};
+}
+function tafsirQ(s){ // معنى من التفسير الميسّر، آية مختلفة كل مرة
   if(s.tafsir&&s.tafsir.length===s.a.length){
-    const cand=s.a.map((t,i)=>i).filter(i=>s.a[i].split(" ").length<=16&&s.tafsir[i]&&s.tafsir[i].length<=220);
+    const scope="tafsir|"+qScope(s);
+    const cand=s.a.map((t,i)=>({id:"tf"+i,i:i}))
+      .filter(x=>s.a[x.i].split(/\s+/).length<=16&&
+        s.tafsir[x.i]&&s.tafsir[x.i].length<=220);
     if(cand.length>=(s._range?2:4)){
-      const idx=cand[Math.floor(Math.random()*cand.length)];
+      const items=cand.flatMap(x=>[{id:"tf"+x.i+"-m",i:x.i,rev:false},
+        {id:"tf"+x.i+"-a",i:x.i,rev:true}]);
+      const c=qDraw(scope,items),idx=c.i;
       const trunc=t=>t.length>110?t.slice(0,110)+"…":t;
       const answer=trunc(s.tafsir[idx]);
-      const wrongs=pick(cand.filter(i=>i!==idx),3).map(i=>trunc(s.tafsir[i]));
-      const opts=shuffle([answer,...wrongs]);
-      return {html:'📖 ما تفسير هذه الآية من سورة '+s.name+
-          (s._range?' ('+lessonLabel(s._range)+')':'')+' في التفسير الميسّر؟'+
-          '<br><span class="quran">'+escapeHtml(s.a[idx])+'</span>',
-        options:opts.map(t=>({t:escapeHtml(t)})),answer:opts.indexOf(answer),
-        note:lessonOptNote(s,opts.length,4)}}}
-  return meaningQ(s)}
+      const pool=cand.filter(x=>x.i!==idx)
+        .map(x=>({id:"td"+x.i,v:trunc(s.tafsir[x.i])}))
+        .filter(x=>x.v!==answer);
+      const wrongs=qPick(scope+":distr",pool,3).map(x=>x.v);
+      const placed=qPlace(scope,answer,wrongs);
+      if(c.rev){ /* الصيغة العكسية: من التفسير إلى الآية */
+        const poolA=cand.filter(x=>x.i!==idx)
+          .map(x=>({id:"ta"+x.i,v:s.a[x.i]}))
+          .filter(x=>x.v!==s.a[idx]);
+        const wrongsA=qPick(scope+":distrA",poolA,3).map(x=>x.v);
+        const placedA=qPlace(scope,s.a[idx],wrongsA);
+        const headA=qPhrase(scope,[
+          "📖 أي آية من سورة "+s.name+
+            (s._range?" ("+lessonLabel(s._range)+")":"")+" هذا تفسيرها في التفسير الميسّر؟",
+          "🌿 اختر الآية التي يعنيها هذا التفسير من سورة "+s.name+":"]);
+        return{html:headA+"<br>«"+escapeHtml(answer)+"»",
+          options:placedA.options.map(t=>({t:escapeHtml(t),quran:true})),
+          answer:placedA.answer,
+          note:lessonOptNote(s,placedA.options.length,4)}}
+      const head=qPhrase(scope,[
+        "📖 ما تفسير هذه الآية من سورة "+s.name+
+          (s._range?" ("+lessonLabel(s._range)+")":"")+" في التفسير الميسّر؟",
+        "🌿 اختر معنى هذه الآية من سورة "+s.name+" في التفسير الميسّر:"]);
+      return{html:head+'<br><span class="quran">'+escapeHtml(s.a[idx])+'</span>',
+        options:placed.options.map(t=>({t:escapeHtml(t)})),
+        answer:placed.answer,
+        note:lessonOptNote(s,placed.options.length,4)}}}
+  return meaningQ(s);
+}
 /* ===== ألعاب الصغار المرحة ===== */
 const BALLOON_COLORS=["#ff5d8f","#ffb52e","#2dd4bf","#7c6cff","#4ade80","#38bdf8"];
 function balloonGame(box,s,label){
@@ -3242,6 +3738,7 @@ function balloonGame(box,s,label){
     box.querySelectorAll(".balloon").forEach(b=>b.addEventListener("click",()=>{
       if(done||b.disabled)return;
       if(+b.dataset.i===q.answer){done=true;b.classList.add("popped");sgSound("pop");
+        correctBurst();
         fb.textContent="💥🎉 فرقعت البالون الصحيح! أحسنت يا بطل";fb.className="feedback ok";
         if(tries===0)score++;
         sgProgress(round,total,score*2,"الجولة "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
@@ -3260,10 +3757,12 @@ function trainGame(box,s,label,gameId,wordMode){
     sgProgress(round,total,score*2,"الآية "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
     round++;
     const maxW=wordMode?(sgLevel()===1?5:sgLevel()===2?7:9):(sgLevel()===1?3:sgLevel()===2?4:5);
-    const cand=s.a.map((t,i)=>[t,i]).filter(([t])=>{const w=t.split(" ").length;
-      return w>=(s._range?2:3)&&w<=maxW});
-    const [text]=cand.length?cand[Math.floor(Math.random()*cand.length)]
-      :[[...s.a].sort((a,b)=>a.split(" ").length-b.split(" ").length)[0],0];
+    const cand=s.a.map((t,i)=>({id:"tr"+i,t:t,i:i}))
+      .filter(x=>{const w=x.t.split(/\s+/).length;
+        return w>=(s._range?2:3)&&w<=maxW});
+    const text=cand.length
+      ?qDraw((gameId||"train")+"|"+qScope(s)+"|"+maxW,cand).t
+      :[...s.a].sort((a,b)=>a.split(/\s+/).length-b.split(/\s+/).length)[0];
     const words=text.split(" ");
     let next=0,errors=0;
     box.innerHTML='<div class="q-box"><div class="q-text">'+(wordMode
@@ -3271,8 +3770,8 @@ function trainGame(box,s,label,gameId,wordMode){
         :"🚂 ركّب عربات القطار: اضغط كلمات الآية من سورة "+s.name+(s._range?" ("+lessonLabel(s._range)+")":"")+" بالترتيب حتى يتحرك القطار!")+'</div>'+
       '<div class="train-track"><span class="train-engine">🚂</span><span class="train-cars" id="trainCars"></span></div>'+
       '<div class="chip-row" style="justify-content:center;margin-top:14px">'+
-      shuffle(words.map((w,i)=>({w,i}))).map(x=>
-        '<button class="chip quran'+(wordMode?"":" car-chip")+'" data-i="'+x.i+'">'+escapeHtml(x.w)+'</button>').join("")+
+      qShuffleChips(words.map((w,i)=>({w:w,i:i})),x=>x.i).map((x,pos)=>
+        '<button class="chip quran num-chip'+(wordMode?"":" car-chip")+'" data-i="'+x.i+'" aria-label="بطاقة رقم '+arNum(pos+1)+'"><span class="cell-num small">'+arNum(pos+1)+'</span>'+escapeHtml(x.w)+'</button>').join("")+
       '</div><div class="feedback"></div></div>';
     const cars=box.querySelector("#trainCars"),fb=box.querySelector(".feedback");
     box.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
@@ -3282,6 +3781,7 @@ function trainGame(box,s,label,gameId,wordMode){
         c.className=wordMode?"chip quran picked":"train-car";
         c.textContent=words[next];cars.appendChild(c);next++;
         if(next===words.length){if(errors===0)score++;
+          correctBurst();
           fb.textContent="🎉🚂 اكتملت الآية! "+(wordMode?"ترتيب صحيح":"تحرك القطار، توت توت!");fb.className="feedback ok";
           sgProgress(round,total,score*2,"الآية "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
           sgTimers.push(setTimeout(step,1300))}
@@ -3298,37 +3798,45 @@ function twinGame(box,s,label){
   if(words.length<pairsCount){
     const extra=[...new Set(s.a.join(" ").split(/\s+/).filter(w=>stripMarks(w).length>2))];
     words=[...new Set(words.concat(extra))]}
-  const chosen=pick(words,Math.min(pairsCount,words.length));
+  const chosen=qPick("twin|"+qScope(s),
+    words.map(w=>({id:stripMarks(w),v:w})),
+    Math.min(pairsCount,words.length)).map(x=>x.v);
   if(chosen.length<2){sgRounds(box,s,sgRoundsCount(),()=>hearWordQ(s),2,label,"twin",true);return}
   const cards=shuffle(chosen.flatMap(w=>[w,w]));
   let sel=null,done=0,errors=0;
   sgProgress(0,chosen.length,0,"طابق "+arNum(chosen.length)+" أزواج من كلمات سورة "+s.name);
-  box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">🖼️ اضغط الكلمتين المتماثلتين من كلمات سورة '+s.name+' '+iconFor(s.n)+'</div>'+
+  box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">🖼️ اضغط الكلمتين المتماثلتين من كلمات سورة '+s.name+' '+iconFor(s.n)+
+    '<br><span class="muted small">البطاقات مرقّمة: قل رقم البطاقة التي تختارها 🔢</span></div>'+
     '<div class="twin-grid">'+cards.map((w,i)=>
-      '<button class="twin-card" data-i="'+i+'" style="border-color:'+BALLOON_COLORS[i%BALLOON_COLORS.length]+'">'+escapeHtml(w)+'</button>').join("")+
+      '<button class="twin-card" data-i="'+i+'" aria-label="بطاقة رقم '+arNum(i+1)+'" style="border-color:'+BALLOON_COLORS[i%BALLOON_COLORS.length]+'"><span class="cell-num">'+arNum(i+1)+'</span>'+escapeHtml(w)+'</button>').join("")+
     '</div><div class="feedback"></div></div>';
   const fb=box.querySelector(".feedback");
   box.querySelectorAll(".twin-card").forEach(b=>b.addEventListener("click",()=>{
     if(b.disabled||b===sel)return;
-    if(!sel){sel=b;b.classList.add("sel","sg-pop");sgSound("good");return}
+    if(!sel){sel=b;b.classList.add("sel","sg-pop");sgSound("good");
+      fb.textContent="اخترت بطاقة رقم "+arNum(+b.dataset.i+1)+"، اضغط الكلمة المماثلة لها 👈";
+      fb.className="feedback";return}
     if(cards[+sel.dataset.i]===cards[+b.dataset.i]){
+      const n1=+sel.dataset.i+1,n2=+b.dataset.i+1;
       [sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done","sg-pop");x.disabled=true});
-      sel=null;done++;sgSound("pop");
+      sel=null;done++;sgSound("pop");correctBurst();
       sgProgress(done,chosen.length,done*2,"طابقت "+arNum(done)+" من "+arNum(chosen.length));
       if(done===chosen.length){fb.textContent="🎉 طابقت كل الكلمات!";fb.className="feedback ok";
         sgTimers.push(setTimeout(()=>surahGameDone(box,s,Math.max(2,chosen.length*2-errors),
           "طابقت كلمات سورة "+s.name+" كلها! 🖼️",label,"twin"),900))}
-      else{fb.textContent="أحسنت! أكمل المطابقة ⭐";fb.className="feedback ok"}
+      else{fb.textContent="أحسنت! طابقت بطاقتي رقم "+arNum(n1)+" و"+arNum(n2)+"، أكمل ⭐";fb.className="feedback ok"}
     }else{errors++;sgSound("bad");
       [sel,b].forEach(x=>x.classList.add("sg-shake"));
       const a=sel;sel=null;
       setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("sg-shake","sel"))},450);
-      fb.textContent="ليستا متماثلتين، انظر جيداً 👀";fb.className="feedback no"}
+      fb.textContent="بطاقتا رقم "+arNum(+a.dataset.i+1)+" و"+arNum(+b.dataset.i+1)+" ليستا متماثلتين، انظر جيداً 👀";fb.className="feedback no"}
   }));
 }
 function colorGame(box,s,label){
-  const words=pick([...new Set(surahKeywords(s).concat(
-    s.a.join(" ").split(/\s+/).filter(w=>stripMarks(w).length>2)))],3);
+  const words=qPick("color|"+qScope(s),
+    [...new Set(surahKeywords(s).concat(
+      s.a.join(" ").split(/\s+/).filter(w=>stripMarks(w).length>2)))]
+      .map(w=>({id:stripMarks(w),v:w})),3).map(x=>x.v);
   if(!words.length){sgRounds(box,s,sgRoundsCount(),()=>hearWordQ(s),2,label,"color",true);return}
   const colors=["#ff5d8f","#ffb52e","#2dd4bf","#7c6cff","#4ade80","#38bdf8","#fb7185","#ffd75e"];
   let idx=0;
@@ -3358,15 +3866,19 @@ function matchPairs(s){
   if(meanings&&s._range){const txt=stripMarks(s.a.join(" "));
     meanings=meanings.filter(m=>txt.includes(stripMarks(m[0])))}
   if(meanings&&meanings.length)
-    return pick(meanings,Math.min(2+sgLevel(),meanings.length))
-      .map(m=>({a:m[0],b:m[1],aq:true,bq:false}));
+    return qPick("smatch|"+qScope(s),
+      meanings.map((m,i)=>({id:"mp"+i,v:m})),
+      Math.min(2+sgLevel(),meanings.length))
+      .map(x=>({a:x.v[0],b:x.v[1],aq:true,bq:false}));
   const pairs=[];
   surahKeywords(s).filter(w=>stripMarks(w).length>=3).forEach(w=>{
     const i=s.a.findIndex(tx=>stripMarks(tx).includes(stripMarks(w)));
     if(i>=0&&!pairs.some(p=>p.bIdx===i))
       pairs.push({a:w,aq:true,bq:true,bIdx:i,
         b:"الآية "+arNum(i+(s._range?s._range.from:1))+": "+s.a[i].split(" ").slice(0,5).join(" ")+"…"})});
-  return pick(pairs,Math.min(2+sgLevel(),pairs.length));
+  return qPick("smatch|"+qScope(s),
+    pairs.map((p,i)=>({id:"mp"+i+"-"+stripMarks(p.a),v:p})),
+    Math.min(2+sgLevel(),pairs.length)).map(x=>x.v);
 }
 function matchGame(box,s,label){
   const pairs=matchPairs(s);
@@ -3377,29 +3889,32 @@ function matchGame(box,s,label){
   sgProgress(0,pairs.length,0,"طابق "+arNum(pairs.length)+" كلمات من سورة "+s.name);
   box.innerHTML='<div class="q-box"><div class="q-text">'+
     ((pairs.length&&!pairs[0].bq)?"طابق كل كلمة من سورة "+s.name+" بمعناها 👇"
-                  :"طابق كل كلمة من سورة "+s.name+" بالآية التي وردت فيها 👇")+"</div>"+
+                  :"طابق كل كلمة من سورة "+s.name+" بالآية التي وردت فيها 👇")+
+    '<br><span class="muted small">كل البطاقات مرقّمة: قل رقم البطاقة التي تختارها ثم رقم ما يطابقها 🔢</span></div>'+
     '<div class="match-cols"><div class="match-col">'+
-    left.map(x=>'<button class="match-btn'+(x.q?" quran":"")+'" data-side="l" data-i="'+x.i+'">'+escapeHtml(x.t)+"</button>").join("")+
+    left.map((x,pos)=>'<button class="match-btn'+(x.q?" quran":"")+'" data-side="l" data-i="'+x.i+'" data-num="'+(pos+1)+'" aria-label="بطاقة رقم '+arNum(pos+1)+'"><span class="cell-num">'+arNum(pos+1)+'</span>'+escapeHtml(x.t)+"</button>").join("")+
     '</div><div class="match-col">'+
-    right.map(x=>'<button class="match-btn'+(x.q?" quran":"")+'" data-side="r" data-i="'+x.i+'">'+escapeHtml(x.t)+"</button>").join("")+
+    right.map((x,pos)=>'<button class="match-btn'+(x.q?" quran":"")+'" data-side="r" data-i="'+x.i+'" data-num="'+(pairs.length+pos+1)+'" aria-label="بطاقة رقم '+arNum(pairs.length+pos+1)+'"><span class="cell-num">'+arNum(pairs.length+pos+1)+'</span>'+escapeHtml(x.t)+"</button>").join("")+
     '</div></div><div class="feedback"></div></div>';
   const fb=box.querySelector(".feedback");
   box.querySelectorAll(".match-btn").forEach(b=>b.addEventListener("click",()=>{
     if(b.disabled)return;
     if(!sel){sel=b;b.classList.add("sel");sgSound("good");
-      fb.textContent="اخترت «"+b.textContent+"» الآن اضغط ما يطابقها 👈";fb.className="feedback";return}
+      fb.textContent="اخترت بطاقة رقم "+arNum(+b.dataset.num)+"، الآن اضغط ما يطابقها 👈";fb.className="feedback";return}
     if(sel===b){sel.classList.remove("sel");sel=null;return}
     if(sel.dataset.side===b.dataset.side){
       sel.classList.remove("sel");sel=b;b.classList.add("sel");return}
     if(sel.dataset.i===b.dataset.i){
+      const n1=+sel.dataset.num,n2=+b.dataset.num;
       [sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done","sg-pop");x.disabled=true});
-      sel=null;done++;sgSound("pop");
+      sel=null;done++;sgSound("pop");correctBurst();
       sgProgress(done,pairs.length,done*2,"طابقت "+arNum(done)+" من "+arNum(pairs.length));
       if(done===pairs.length){fb.textContent="🎉 طابقت كل الكلمات صح!";fb.className="feedback ok";
         sgTimers.push(setTimeout(()=>surahGameDone(box,s,Math.max(2,pairs.length*2-errors),
           "طابقت كلمات سورة "+s.name+" كلها! 🔑",label,"smatch"),900))}
-      else{fb.textContent="أحسنت! أكمل المطابقة ⭐";fb.className="feedback ok"}}
-    else{errors++;sgSound("bad");fb.textContent="ليست هذه المطابقة، حاول مرة أخرى 🌱";fb.className="feedback no";
+      else{fb.textContent="أحسنت! طابقت رقم "+arNum(n1)+" مع رقم "+arNum(n2)+"، أكمل ⭐";fb.className="feedback ok"}}
+    else{errors++;sgSound("bad");
+      fb.textContent="رقم "+arNum(+sel.dataset.num)+" لا يطابق رقم "+arNum(+b.dataset.num)+"، حاول مرة أخرى 🌱";fb.className="feedback no";
       sel.classList.remove("sel");sel=null;
       b.classList.add("sg-shake");setTimeout(()=>b.classList.remove("sg-shake"),450)}
   }));
@@ -3409,31 +3924,41 @@ function memoryWordsGame(box,s,label){
   let words=[...new Set(surahKeywords(s).filter(w=>stripMarks(w).length>=2))];
   if(words.length<pairsCount)
     words=[...new Set(words.concat(s.a.join(" ").split(/\s+/).filter(w=>stripMarks(w).length>2)))];
-  const chosen=pick(words,Math.min(pairsCount,words.length));
+  const chosen=qPick("smemory|"+qScope(s),
+    words.map(w=>({id:stripMarks(w),v:w})),
+    Math.min(pairsCount,words.length)).map(x=>x.v);
   if(chosen.length<2){sgRounds(box,s,sgRoundsCount(),()=>completeAyahQ(s),2,label,"smemory");return}
   const cards=shuffle(chosen.flatMap(w=>[w,w]));
   let open=[],matched=0,tries=0,lock=false;
   sgProgress(0,chosen.length,0,"طابق "+arNum(chosen.length)+" أزواج من كلمات سورة "+s.name);
-  box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">🧠 اقلب البطاقات وطابق كلمات سورة '+s.name+'</div>'+
+  box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">🧠 اقلب البطاقات المرقّمة وطابق كلمات سورة '+s.name+
+    '<br><span class="muted small">قل رقم البطاقة التي تقلبها، وتذكّر رقم كل كلمة 🔢</span></div>'+
     '<p class="badge gold">المحاولات: <span id="smTries">٠</span></p>'+
     '<div class="mem-grid" style="grid-template-columns:repeat(auto-fit,minmax(104px,1fr));max-width:560px;margin:10px auto">'+
-    cards.map((v,i)=>'<button class="mem-card word" data-i="'+i+'" aria-label="بطاقة مقلوبة">🌟</button>').join("")+
+    cards.map((v,i)=>'<button class="mem-card word" data-i="'+i+'" aria-label="بطاقة رقم '+arNum(i+1)+' مقلوبة"><span class="cell-num">'+arNum(i+1)+'</span><span class="mem-face">🌟</span></button>').join("")+
     '</div><div class="feedback"></div></div>';
   const fb=box.querySelector(".feedback");
   box.querySelectorAll(".mem-card").forEach(b=>b.addEventListener("click",()=>{
     if(lock||b.classList.contains("open")||b.classList.contains("matched"))return;
-    const i=+b.dataset.i;b.textContent=cards[i];b.classList.add("open","sg-pop");open.push(b);sgSound("good");
+    const i=+b.dataset.i;b.querySelector(".mem-face").textContent=cards[i];
+    b.classList.add("open","sg-pop");open.push(b);sgSound("good");
+    if(open.length===1){fb.textContent="قلبت بطاقة رقم "+arNum(i+1)+"، ابحث عن كلمتها المطابقة 👀";
+      fb.className="feedback"}
     if(open.length===2){tries++;box.querySelector("#smTries").textContent=arNum(tries);
       const[a,c]=open;
       if(cards[+a.dataset.i]===cards[+c.dataset.i]){
         a.classList.add("matched");c.classList.add("matched");open=[];matched++;sgSound("pop");
+        correctBurst();
         sgProgress(matched,chosen.length,matched*2,"طابقت "+arNum(matched)+" من "+arNum(chosen.length));
-        fb.textContent="🎉 زوج صحيح!";fb.className="feedback ok";
+        fb.textContent="🎉 زوج صحيح: بطاقتا رقم "+arNum(+a.dataset.i+1)+" و"+arNum(+c.dataset.i+1)+"!";fb.className="feedback ok";
         if(matched===chosen.length)
           sgTimers.push(setTimeout(()=>surahGameDone(box,s,tries<=chosen.length+3?10:6,
             "طابقت كلمات سورة "+s.name+" في "+arNum(tries)+" محاولة! 🧠",label,"smemory"),900))}
       else{lock=true;sgSound("bad");
-        setTimeout(()=>{a.textContent="🌟";c.textContent="🌟";
+        fb.textContent="ليستا متطابقتين: بطاقتا رقم "+arNum(+a.dataset.i+1)+" و"+arNum(+c.dataset.i+1)+"، تذكّر مكانيهما 👀";
+        fb.className="feedback no";
+        setTimeout(()=>{a.querySelector(".mem-face").textContent="🌟";
+          c.querySelector(".mem-face").textContent="🌟";
           a.classList.remove("open");c.classList.remove("open");open=[];lock=false},850)}}}));
 }
 /* ===== ألعاب ١٠+: كتابة وخطأ ووقت ===== */
@@ -3445,11 +3970,13 @@ function typeCompleteGame(box,s,label){
       "كتبت الكلمات الناقصة من ذاكرتك في "+arNum(score)+" من "+arNum(total)+" آيات من سورة "+s.name+" ⌨️",label,"typecomplete");return}
     sgProgress(round,total,score*3,"السؤال "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
     round++;
-    const cand=s.a.filter(t=>{const w=t.split(" ").length;return w>=(s._range?3:4)&&w<=16});
-    const text=cand.length?cand[Math.floor(Math.random()*cand.length)]
-      :[...s.a].sort((a,b)=>a.split(" ").length-b.split(" ").length)[0];
-    const words=text.split(" ");
-    const wi=1+Math.floor(Math.random()*(words.length-1));
+    const cand=[];
+    s.a.forEach((t,i)=>{const ws=t.split(/\s+/);
+      if(ws.length<(s._range?3:4)||ws.length>16)return;
+      ws.forEach((w,wi)=>{if(wi>0&&stripMarks(w).length>=2)
+        cand.push({id:"tc"+i+"-"+wi,i:i,wi:wi})})});
+    const c=cand.length?qDraw("typecomplete|"+qScope(s),cand):{i:0,wi:1};
+    const text=s.a[c.i],words=text.split(/\s+/),wi=Math.min(c.wi,words.length-1);
     const answer=words[wi];
     const shown=words.map((w,i)=>i===wi?"……":w).join(" ");
     let tries=0;
@@ -3462,7 +3989,7 @@ function typeCompleteGame(box,s,label){
     const input=box.querySelector("#sgTypeInput"),fb=box.querySelector(".feedback");
     input.focus();
     const check=()=>{
-      if(norm(input.value)===norm(answer)){sgSound("good");input.disabled=true;
+      if(norm(input.value)===norm(answer)){sgSound("good");correctBurst();input.disabled=true;
         fb.textContent="🎉 صحيح! الكلمة هي «"+answer+"»";fb.className="feedback ok";
         if(tries===0)score++;
         sgProgress(round,total,score*3,"السؤال "+arNum(Math.min(round+1,total))+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
@@ -3487,27 +4014,30 @@ function spotErrorGame(box,s,label){
       "اكتشفت الكلمة الغريبة في "+arNum(score)+" من "+arNum(total)+" آيات من سورة "+s.name+" 🕵️",label,"spoterror");return}
     sgProgress(round,total,score*3,"السؤال "+arNum(round+1)+" من "+arNum(total)+" · سورة "+s.name+(s._range?" · 🎯 "+lessonLabel(s._range):""));
     round++;
-    const cand=s.a.filter(t=>{const w=t.split(" ").length;return w>=(s._range?3:4)&&w<=14});
-    const text=cand.length?cand[Math.floor(Math.random()*cand.length)]
-      :[...s.a].sort((a,b)=>a.split(" ").length-b.split(" ").length)[0];
-    const words=text.split(" ");
-    const wi=1+Math.floor(Math.random()*(words.length-1));
+    const cand=[];
+    s.a.forEach((t,i)=>{const ws=t.split(/\s+/);
+      if(ws.length<(s._range?3:4)||ws.length>14)return;
+      ws.forEach((w,wi)=>{if(wi>0)cand.push({id:"se"+i+"-"+wi,i:i,wi:wi})})});
+    const c=cand.length?qDraw("spoterror|"+qScope(s),cand):{i:0,wi:1};
+    const text=s.a[c.i],words=text.split(/\s+/);
+    const wi=Math.min(c.wi,words.length-1);
     const inSet=new Set(words.map(w=>stripMarks(w)));
-    let pool=s._range?[...new Set(s.a.join(" ").split(/\s+/))]
-      .filter(w=>stripMarks(w).length>2&&!inSet.has(stripMarks(w))):[];
-    if(!pool.length)pool=[...new Set(AMMA_LIST.filter(x=>x.n!==s.n).flatMap(x=>x.a.join(" ").split(" "))) ]
-      .filter(w=>stripMarks(w).length>2&&!inSet.has(stripMarks(w)));
-    const fake=pool[Math.floor(Math.random()*pool.length)];
+    let pool=(s._range?qSurahWordItems(s):[])
+      .filter(x=>x.id.length>2&&!inSet.has(x.id));
+    if(!pool.length)pool=qAmmaWordItems()
+      .filter(x=>x.id.length>2&&!inSet.has(x.id));
+    const fake=qDraw("spoterror|"+qScope(s)+":fake",pool).v;
     const shown=words.map((w,i)=>i===wi?fake:w);
     let tries=0,done=false;
     box.innerHTML='<div class="q-box"><div class="q-text">🕵️ كلمة غريبة دخلت هذه الآية من سورة '+s.name+
       '، اضغطها:</div><div class="chip-row">'+
-      shown.map((w,i)=>'<button class="chip quran" data-i="'+i+'">'+escapeHtml(w)+'</button>').join("")+
+      shown.map((w,i)=>'<button class="chip quran num-chip" data-i="'+i+'" aria-label="بطاقة رقم '+arNum(i+1)+'"><span class="cell-num small">'+arNum(i+1)+'</span>'+escapeHtml(w)+'</button>').join("")+
       '</div><div class="feedback"></div></div>';
     const fb=box.querySelector(".feedback");
     box.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
       if(done||b.disabled)return;
       if(+b.dataset.i===wi){done=true;b.classList.add("picked","sg-pop");sgSound("good");
+        correctBurst();
         fb.innerHTML="🎉 أحسنت! «"+escapeHtml(fake)+"» ليست من الآية، والصحيحة «"+escapeHtml(words[wi])+"»";
         fb.className="feedback ok";
         if(tries===0)score++;
@@ -3521,7 +4051,11 @@ function spotErrorGame(box,s,label){
 function timedGame(box,s,label){
   const seconds=[60,45,30][sgLevel()-1];
   let left=seconds,score=0,answered=0,over=false;
-  const makers=[()=>completeAyahQ(s),()=>nextAyahQ(s),()=>surahTrueFalseQ(s),()=>lastAyahQ(s)];
+  const makers={complete:()=>completeAyahQ(s),next:()=>nextAyahQ(s),
+    tf:()=>surahTrueFalseQ(s),last:()=>lastAyahQ(s),
+    meaning:()=>meaningQ(s),number:()=>ayahNumberQ(s),
+    hear:()=>hearWordQ(s)};
+  const makerKinds=Object.keys(makers).map(k=>({id:k,v:k}));
   const finish=()=>{if(over)return;over=true;sgClearTimers();
     surahGameDone(box,s,Math.max(2,Math.min(12,score*2)),
       "انتهى الوقت! أجبت صح عن "+arNum(score)+" من "+arNum(answered)+" أسئلة عن سورة "+s.name+" ⏱️",label,"timed")};
@@ -3531,7 +4065,8 @@ function timedGame(box,s,label){
   sgTimers.push(tick);
   const step=()=>{if(over)return;
     sgProgress(seconds-left,seconds,score*2,"⏱️ بقي "+arNum(Math.max(0,left))+" ثانية · صح: "+arNum(score));
-    const q=makers[Math.floor(Math.random()*makers.length)]();
+    const q=makers[qDraw("timed|"+qScope(s)+":kind",makerKinds).v]();
+    if(q.surah===undefined&&q.ayah!==undefined)q.surah=s;
     sgMCQ(box,q,perfect=>{answered++;if(perfect)score++;step()})};
   step();
 }
@@ -3649,15 +4184,15 @@ const GAMES=[
  {id:"letters",ages:[2, 3],ic:"🏃",nm:"سباق الحروف",ds:"اضغط حروف اسم السورة بالترتيب بسرعة",isNew:true},
  {id:"diff",ages:[1, 2, 3],ic:"🔍",nm:"لعبة الاختلافات",ds:"ابحث عن الرموز المختلفة بين الشبكتين"},
  {id:"maze",ages:[1, 2, 3],ic:"🌀",nm:"متاهة النجوم",ds:"ساعد النجمة على الوصول إلى الهلال"},
- {id:"memory",ages:[1, 2, 3],ic:"🧠",nm:"لعبة الذاكرة",ds:"اقلب البطاقات وطابق كل رمزين متماثلين"},
+ {id:"memory",ages:[1, 2, 3],ic:"🧠",nm:"لعبة الذاكرة",ds:"بطاقات مرقّمة: اقلبها وطابق كل رمزين متماثلين"},
  {id:"catch",ages:[1, 2, 3],ic:"🌠",nm:"التقط النجوم",ds:"اضغط النجوم قبل أن تسقط وتجنّب الهلال"},
  {id:"decode",ages:[2, 3],ic:"🔤",nm:"فك شفرة السورة",ds:"رتّب الحروف المبعثرة لتكتشف اسم السورة"}
 ];
 let currentGame=null,gameTimers=[];
 function clearTimers(){gameTimers.forEach(t=>{clearInterval(t);clearTimeout(t)});gameTimers=[]}
 const FUN_GAMES=[
- {id:"pics",ages:[1,2,3],ic:"🖼️",nm:"الصور المتطابقة",ds:"اقلب الصور وطابق كل صورتين متماثلتين",isNew:true},
- {id:"xoxo",ages:[1,2,3],ic:"❌",nm:"إكس أو",ds:"العب ضد الحاسوب أو مع صديقك",isNew:true},
+ {id:"pics",ages:[1,2,3],ic:"🖼️",nm:"الصور المتطابقة",ds:"بطاقات مرقّمة: اقلب الصور وطابق كل صورتين متماثلتين",isNew:true},
+ {id:"xoxo",ages:[1,2,3],ic:"❌",nm:"إكس أو",ds:"مربعات مرقّمة ١–٩: العب ضد الحاسوب أو مع صديقك",isNew:true},
  {id:"balloonsFun",ages:[1,2],ic:"🎈",nm:"فرقعة البالونات",ds:"فرقع البالون المطلوب فقط",isNew:true},
  {id:"whack",ages:[1,2,3],ic:"🌟",nm:"اصطد النجمة",ds:"اضغط النجمة فور ظهورها",isNew:true},
  {id:"simon",ages:[1,2,3],ic:"🎨",nm:"تذكّر الألوان",ds:"شاهد تسلسل الألوان وكرّره",isNew:true},
@@ -3723,26 +4258,42 @@ function roundsMCQ(box,total,makeQ,starsPer){
   step();
 }
 const GAME_FN={
- order(box){const s=pick(shortSurahs(),1)[0];
+ order(box){const s=qDraw("gen-order|surah",
+   shortSurahs().map(x=>({id:"s"+x.n,v:x}))).v;
    orderGame(box,s,Math.min(s.a.length,S.age===1?3:S.age===2?4:5),
      perfect=>gameDone(box,perfect?6:4,"رتّبت آيات سورة "+s.name+" بنجاح!"))},
- complete(box){roundsMCQ(box,5,()=>completeAyahQ(pick(shortSurahs(),1)[0]),2)},
+ complete(box){roundsMCQ(box,5,()=>completeAyahQ(
+   qDraw("gen-complete|surah",shortSurahs().map(x=>({id:"s"+x.n,v:x}))).v),2)},
  truefalse(box){roundsMCQ(box,6,()=>trueFalseQ(),2)},
- matchTopic(box){roundsMCQ(box,5,()=>{const s=pick(SURAHS,1)[0];
-   const opts=shuffle([s,...pick(SURAHS.filter(x=>x.n!==s.n),optCount()-1)]);
-   return {html:'أي سورة موضوعها: «'+escapeHtml(topicFor(s.n))+'»؟ '+iconFor(s.n),
-     options:opts.map(x=>({t:"سورة "+x.name})),answer:opts.indexOf(s)}},2)},
+ matchTopic(box){roundsMCQ(box,5,()=>{
+   const s=qDraw("gen-topic|surah",SURAHS.map(x=>({id:"s"+x.n,v:x}))).v;
+   const wrongs=qPick("gen-topic|distr",
+     SURAHS.filter(x=>x.n!==s.n).map(x=>({id:"s"+x.n,v:x})),
+     optCount()-1).map(x=>x.v);
+   const placed=qPlace("gen-topic",s,wrongs);
+   const head=qPhrase("gen-topic",[
+     'أي سورة موضوعها: «'+escapeHtml(topicFor(s.n))+'»؟ '+iconFor(s.n),
+     'سورة تتحدث عن «'+escapeHtml(topicFor(s.n))+'»… ما اسمها؟ '+iconFor(s.n)]);
+   return{html:head,
+     options:placed.options.map(x=>({t:"سورة "+x.name})),
+     answer:placed.answer}},2)},
  hear(box){ // صيد الكلمة: نسمع آية ونصطد كلمة منها
    let round=0,score=0;const total=4;
    const step=()=>{if(round>=total){gameDone(box,score*3,
        "اصطدت الكلمة الصحيحة "+arNum(score)+" من "+arNum(total)+" مرات!");return}
-     round++;const s=pick(shortSurahs(),1)[0];
-     const ai=Math.floor(Math.random()*s.a.length);
-     const words=[...new Set(s.a[ai].split(" ").filter(w=>stripMarks(w).length>2))];
-     const target=words[Math.floor(Math.random()*words.length)];
-     const pool=[];AMMA_LIST.forEach(x=>x.a.forEach(t=>t.split(" ").forEach(w=>{
-       if(stripMarks(w).length>2&&w!==target)pool.push(w)})));
-     const opts=shuffle([target,...pick([...new Set(pool)],5)]);
+     round++;
+     const s=qDraw("gen-hear|surah",
+       shortSurahs().map(x=>({id:"s"+x.n,v:x}))).v;
+     const cand=[],seenW=new Set();
+     s.a.forEach((t,ai)=>t.split(/\s+/).forEach(w=>{
+       const id=stripMarks(w);
+       if(id.length>2&&!seenW.has(id)){seenW.add(id);
+         cand.push({id:"gh-"+id,ai:ai,w:w})}}));
+     const c=qDraw("gen-hear|"+s.n,cand),ai=c.ai,target=c.w;
+     const wrongs=qPick("gen-hear|distr",
+       qAmmaWordItems().filter(x=>x.id.length>2&&x.id!==stripMarks(target)),5)
+       .map(x=>x.v);
+     const opts=qPlace("gen-hear",target,wrongs).options;
      box.innerHTML='<p class="badge gold">الجولة '+arNum(round)+' من '+arNum(total)+'</p>'+
        '<div class="q-box"><div class="q-text">🎧 استمع للآية من سورة '+s.name+'، ثم اصطد كلمة: <span class="quran">«'+target+'»</span></div>'+
        '<div class="row"><button class="btn" id="hearPlay">▶️ اسمع الآية</button></div>'+
@@ -3754,7 +4305,7 @@ const GAME_FN={
        audio.play().catch(()=>toast("اضغط اسمع الآية 🎧"))};
      box.querySelector("#hearPlay").addEventListener("click",play);play();
      box.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
-       if(opts[+b.dataset.i]===target){b.classList.add("picked");
+       if(opts[+b.dataset.i]===target){b.classList.add("picked");correctBurst();
          fb.textContent="🎉 صيد موفق! هذه هي الكلمة";fb.className="feedback ok";
          if(tries===0)score++;setTimeout(step,1200)}
        else{tries++;b.classList.add("used");b.disabled=true;
@@ -3774,8 +4325,11 @@ const GAME_FN={
      const btn=box.querySelector("#spinBtn");btn.disabled=true;
      deg+=1440+Math.floor(Math.random()*360);
      box.querySelector("#wheelEl").style.transform="rotate("+deg+"deg)";
-     setTimeout(()=>{const s=pick(shortSurahs(),1)[0];
-       const ch=challenges[Math.floor(Math.random()*challenges.length)](s);
+     setTimeout(()=>{
+       const s=qDraw("gen-wheel|surah",
+         shortSurahs().map(x=>({id:"s"+x.n,v:x}))).v;
+       const ch=challenges[qDraw("gen-wheel|kind",
+         challenges.map((c,i)=>({id:"ch"+i,v:i}))).v](s);
        const qbox=box.querySelector("#wheelQ");
        qbox.innerHTML='<p class="badge gold" style="margin-top:14px">🎯 التحدي: '+ch.label+'</p>';
        const inner=document.createElement("div");qbox.appendChild(inner);
@@ -3793,19 +4347,27 @@ const GAME_FN={
      box.innerHTML='<div class="treasure-path">'+path+'</div>'+
        '<p style="text-align:center" class="muted">أجب عن السؤال لتتقدم خطوة نحو الكنز 🗝️</p>';
      const qbox=document.createElement("div");box.appendChild(qbox);
-     const makers=[()=>completeAyahQ(pick(shortSurahs(),1)[0]),
-       ()=>meaningQ(pick(shortSurahs().filter(s=>MEANINGS[s.n]),1)[0]),
-       ()=>trueFalseQ()];
-     renderMCQ(qbox,makers[stepIdx%makers.length](),perfect=>{
+     const makers={complete:()=>completeAyahQ(qDraw("gen-treasure|surah",
+         shortSurahs().map(x=>({id:"s"+x.n,v:x}))).v),
+       meaning:()=>meaningQ(qDraw("gen-treasure|msurah",
+         shortSurahs().filter(s=>MEANINGS[s.n]).map(x=>({id:"s"+x.n,v:x}))).v),
+       tf:()=>trueFalseQ(),
+       next:()=>nextAyahQ(qDraw("gen-treasure|surah",
+         shortSurahs().map(x=>({id:"s"+x.n,v:x}))).v)};
+     const makerKind=qDraw("gen-treasure|kind",
+       Object.keys(makers).map(k=>({id:k,v:k}))).v;
+     renderMCQ(qbox,makers[makerKind](),perfect=>{
        if(perfect)score++;stepIdx++;draw()})};
    draw()},
- letters(box){const s=pick(SURAHS.filter(x=>stripMarks(x.name).length>=3&&stripMarks(x.name).length<=7),1)[0];
+ letters(box){const s=qDraw("gen-letters|surah",
+   SURAHS.filter(x=>stripMarks(x.name).length>=3&&stripMarks(x.name).length<=7)
+     .map(x=>({id:"s"+x.n,v:x}))).v;
    const name=stripMarks(s.name).replace(/\s/g,"");
    const letters=name.split("");let pos=0,errors=0;const t0=Date.now();
    box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">اضغط حروف «سورة '+s.name+'» بالترتيب وبأسرع ما يمكن 🏃</div>'+
      '<div class="slot-row" id="letSlots" style="justify-content:center"></div>'+
      '<div class="chip-row" style="justify-content:center">'+
-     shuffle(letters.map((c,i)=>({c,i}))).map(x=>'<button class="chip" data-c="'+x.c+'">'+x.c+'</button>').join("")+
+     qShuffleChips(letters.map((c,i)=>({c:c,i:i})),x=>x.i).map(x=>'<button class="chip" data-c="'+x.c+'">'+x.c+'</button>').join("")+
      '</div><div class="feedback"></div></div>';
    const slots=box.querySelector("#letSlots"),fb=box.querySelector(".feedback");
    box.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
@@ -3839,6 +4401,7 @@ const GAME_FN={
    box.querySelectorAll(".diff-wrap > div:last-child .diff-cell").forEach(b=>
      b.addEventListener("click",()=>{const i=+b.dataset.i;
        if(diffIdx.includes(i)&&!b.classList.contains("found")){b.classList.add("found");found++;
+         correctBurst();
          box.querySelector("#diffFound").textContent=arNum(found);
          if(found===diffCount){clearInterval(timer);
            gameDone(box,8,"وجدت الاختلافات كلها قبل انتهاء الوقت!")}}
@@ -3874,23 +4437,39 @@ const GAME_FN={
      if(map[e.key]){e.preventDefault();move(map[e.key])}};
    draw()},
  memory(box){const pairs=S.age===1?4:S.age===2?6:8;
-   const icons=pick(["⭐","🌙","🕌","📖","🌴","🕊️","💎","🌸","🐪","🌊","🐘","💧"],pairs);
+   const icons=qPick("gen-memory|icons",
+     ["⭐","🌙","🕌","📖","🌴","🕊️","💎","🌸","🐪","🌊","🐘","💧"]
+       .map(v=>({id:v,v:v})),pairs).map(x=>x.v);
    const cards=shuffle(icons.flatMap(v=>[v,v]));
    const cols=pairs<=4?4:4;let open=[],matched=0,tries=0,lock=false;
-   box.innerHTML='<p class="badge gold">المحاولات: <span id="memTries">٠</span></p>'+
+   box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">🧠 اقلب بطاقتين مرقّمتين وطابق الرمزين المتماثلين'+
+     '<br><span class="muted small">قل رقم البطاقة التي تقلبها، وتذكّر رقم كل رمز 🔢</span></div>'+
+     '<p class="badge gold">المحاولات: <span id="memTries">٠</span></p>'+
      '<div class="mem-grid" style="grid-template-columns:repeat('+cols+',auto)">'+
-     cards.map((v,i)=>'<button class="mem-card" data-i="'+i+'" aria-label="بطاقة مقلوبة">🌟</button>').join("")+'</div>';
+     cards.map((v,i)=>'<button class="mem-card" data-i="'+i+'" aria-label="بطاقة رقم '+arNum(i+1)+' مقلوبة"><span class="cell-num">'+arNum(i+1)+'</span><span class="mem-face">🌟</span></button>').join("")+
+     '</div><div class="feedback"></div></div>';
+   const fb=box.querySelector(".feedback");
    box.querySelectorAll(".mem-card").forEach(b=>b.addEventListener("click",()=>{
      if(lock||b.classList.contains("open")||b.classList.contains("matched"))return;
-     const i=+b.dataset.i;b.textContent=cards[i];b.classList.add("open");open.push(b);
+     const i=+b.dataset.i;b.querySelector(".mem-face").textContent=cards[i];
+     b.classList.add("open");open.push(b);sgSound("good");
+     if(open.length===1){fb.textContent="قلبت بطاقة رقم "+arNum(i+1)+"، ابحث عن رمزها المطابق 👀";
+       fb.className="feedback"}
      if(open.length===2){tries++;box.querySelector("#memTries").textContent=arNum(tries);
        const[a,c]=open;
        if(cards[+a.dataset.i]===cards[+c.dataset.i]){
-         a.classList.add("matched");c.classList.add("matched");open=[];matched++;
-         if(matched===pairs)gameDone(box,tries<=pairs+3?8:5,
-           "طابقت كل البطاقات في "+arNum(tries)+" محاولة!")}
-       else{lock=true;setTimeout(()=>{a.textContent="🌟";c.textContent="🌟";
-         a.classList.remove("open");c.classList.remove("open");open=[];lock=false},800)}}}))},
+         a.classList.add("matched");c.classList.add("matched");open=[];matched++;sgSound("pop");
+         correctBurst();
+         fb.textContent="🎉 زوج صحيح: بطاقتا رقم "+arNum(+a.dataset.i+1)+" و"+arNum(+c.dataset.i+1)+"!";
+         fb.className="feedback ok";
+         if(matched===pairs)setTimeout(()=>gameDone(box,tries<=pairs+3?8:5,
+           "طابقت كل البطاقات في "+arNum(tries)+" محاولة!"),700)}
+       else{lock=true;sgSound("bad");
+         fb.textContent="ليستا متطابقتين: بطاقتا رقم "+arNum(+a.dataset.i+1)+" و"+arNum(+c.dataset.i+1)+"، تذكّر مكانيهما 👀";
+         fb.className="feedback no";
+         setTimeout(()=>{a.querySelector(".mem-face").textContent="🌟";
+           c.querySelector(".mem-face").textContent="🌟";
+           a.classList.remove("open");c.classList.remove("open");open=[];lock=false},800)}}}))},
  catch(box){let score=0,missed=0,seconds=30;
    box.innerHTML='<p class="badge gold">⭐ التقطت <span id="catchScore">٠</span> · ⏰ <span id="catchTime">'+arNum(seconds)+'</span> ثانية · تجنّب الهلال 🌙</p>'+
      '<div class="catch-area" id="catchArea"></div>';
@@ -3918,13 +4497,15 @@ const GAME_FN={
      if(seconds<=0){clearInterval(timer);clearInterval(spawner);
        gameDone(box,Math.min(12,score),"التقطت "+arNum(score)+" نجمة في ٣٠ ثانية!")}},1000);
    gameTimers.push(timer)},
- decode(box){const s=pick(SURAHS.filter(x=>stripMarks(x.name).length>=3),1)[0];
+ decode(box){const s=qDraw("gen-decode|surah",
+   SURAHS.filter(x=>stripMarks(x.name).length>=3)
+     .map(x=>({id:"s"+x.n,v:x}))).v;
    const name=stripMarks(s.name).replace(/\s/g,""),letters=name.split("");
    let pos=0,errors=0;
    box.innerHTML='<div class="q-box"><div class="q-text">فك الشفرة: رتّب الحروف لتكوّن اسم سورة '+iconFor(s.n)+
      '<br><span class="muted small">تلميح: '+escapeHtml(topicFor(s.n))+'</span></div>'+
      '<div class="slot-row" id="decSlots"></div><div class="chip-row">'+
-     shuffle(letters.map((c,i)=>({c,i}))).map(x=>'<button class="chip" data-c="'+x.c+'">'+x.c+'</button>').join("")+
+     qShuffleChips(letters.map((c,i)=>({c:c,i:i})),x=>x.i).map(x=>'<button class="chip" data-c="'+x.c+'">'+x.c+'</button>').join("")+
      '</div><div class="feedback"></div></div>';
    const slots=box.querySelector("#decSlots"),fb=box.querySelector(".feedback");
    box.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
@@ -3934,37 +4515,53 @@ const GAME_FN={
        if(pos===letters.length)gameDone(box,errors===0?7:5,"فككت الشفرة: سورة "+s.name+"!")}
      else{errors++;fb.textContent="ليس هذا الحرف التالي 🔤";fb.className="feedback no"}}))},
  pics(box){const pairs=S.age===1?4:S.age===2?6:8;
-   const pics=pick(["🦁","🐘","🦋","🌻","🚀","🐠","🍎","🚂","🦉","🐢","🌈","🍓"],pairs);
+   const pics=qPick("gen-pics|icons",
+     ["🦁","🐘","🦋","🌻","🚀","🐠","🍎","🚂","🦉","🐢","🌈","🍓"]
+       .map(v=>({id:v,v:v})),pairs).map(x=>x.v);
    const cards=shuffle(pics.flatMap(v=>[v,v]));
    let open=[],matched=0,tries=0,lock=false;
-   box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">🖼️ الصور المتطابقة: اقلب صورتين متماثلتين</div>'+
+   box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">🖼️ الصور المتطابقة: اقلب صورتين متماثلتين'+
+     '<br><span class="muted small">البطاقات مرقّمة: قل رقم البطاقة التي تقلبها، وتذكّر رقم كل صورة 🔢</span></div>'+
      '<p class="badge gold">المحاولات: <span id="picTries">٠</span></p>'+
      '<div class="mem-grid" style="grid-template-columns:repeat(4,auto)">'+
-     cards.map((v,i)=>'<button class="mem-card pic" data-i="'+i+'" aria-label="صورة مقلوبة">⭐</button>').join("")+
+     cards.map((v,i)=>'<button class="mem-card pic" data-i="'+i+'" aria-label="بطاقة رقم '+arNum(i+1)+' مقلوبة"><span class="cell-num">'+arNum(i+1)+'</span><span class="mem-face">⭐</span></button>').join("")+
      '</div><div class="feedback"></div></div>';
    const fb=box.querySelector(".feedback");
    box.querySelectorAll(".mem-card").forEach(b=>b.addEventListener("click",()=>{
      if(lock||b.classList.contains("open")||b.classList.contains("matched"))return;
-     const i=+b.dataset.i;b.textContent=cards[i];b.classList.add("open","sg-pop");open.push(b);sgSound("good");
+     const i=+b.dataset.i;b.querySelector(".mem-face").textContent=cards[i];
+     b.classList.add("open","sg-pop");open.push(b);sgSound("good");
+     if(open.length===1){fb.textContent="قلبت بطاقة رقم "+arNum(i+1)+"، ابحث عن صورتها المطابقة 👀";
+       fb.className="feedback"}
      if(open.length===2){tries++;box.querySelector("#picTries").textContent=arNum(tries);
        const[a,c]=open;
        if(cards[+a.dataset.i]===cards[+c.dataset.i]){
          a.classList.add("matched");c.classList.add("matched");open=[];matched++;sgSound("pop");
-         fb.textContent="🎉 صورتان متطابقتان!";fb.className="feedback ok";
+         correctBurst();
+         fb.textContent="🎉 صورتان متطابقتان: بطاقتا رقم "+arNum(+a.dataset.i+1)+" و"+arNum(+c.dataset.i+1)+"!";
+         fb.className="feedback ok";
          if(matched===pairs)setTimeout(()=>gameDone(box,tries<=pairs+3?10:6,
            "طابقت كل الصور في "+arNum(tries)+" محاولة! 🖼️"),700)}
-       else{lock=true;sgSound("bad");setTimeout(()=>{a.textContent="⭐";c.textContent="⭐";
-         a.classList.remove("open");c.classList.remove("open");open=[];lock=false},850)}}}))},
+       else{lock=true;sgSound("bad");
+         fb.textContent="ليستا متطابقتين: بطاقتا رقم "+arNum(+a.dataset.i+1)+" و"+arNum(+c.dataset.i+1)+"، تذكّر مكانيهما 👀";
+         fb.className="feedback no";
+         setTimeout(()=>{a.querySelector(".mem-face").textContent="⭐";
+           c.querySelector(".mem-face").textContent="⭐";
+           a.classList.remove("open");c.classList.remove("open");open=[];lock=false},850)}}}))},
  xoxo(box){let mode="cpu",board=Array(9).fill(""),turn="⭐",over=false;
    const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
    const winner=b=>{for(const l of lines)if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return b[l[0]];
      return b.every(x=>x)?"draw":""};
    const draw=msg=>{
-     box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">❌⭕ إكس أو: أنت ⭐ والحاسوب 🌙، اجمع ثلاثة في صف!</div>'+
+     box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">❌⭕ إكس أو: أنت ⭐ والحاسوب 🌙، اجمع ثلاثة في صف!'+
+       '<br><span class="muted small">المربعات مرقّمة من ١ إلى ٩: قل لمعلمتك رقم المربع الذي تختاره، مثل «أضع ⭐ في رقم ٥» 🔢</span></div>'+
        '<div class="seg" style="margin-bottom:12px"><button data-m="cpu" class="'+(mode==="cpu"?"on":"")+'">ضد الحاسوب 🤖</button>'+
        '<button data-m="two" class="'+(mode==="two"?"on":"")+'">لاعبان 👧👦</button></div>'+
        '<div class="xoxo-grid">'+board.map((v,i)=>
-         '<button class="xoxo-cell" data-i="'+i+'" '+(v||over?"disabled":"")+'>'+(v||"")+'</button>').join("")+'</div>'+
+         '<button class="xoxo-cell" data-i="'+i+'" '+(v||over?"disabled":"")+
+         ' aria-label="مربع رقم '+arNum(i+1)+(v?" فيه "+v:" فارغ")+'">'+
+         '<span class="cell-num">'+arNum(i+1)+'</span>'+
+         (v?'<span>'+v+'</span>':'<span class="xoxo-ghost">'+arNum(i+1)+'</span>')+'</button>').join("")+'</div>'+
        '<div class="feedback '+(over?"ok":"")+'">'+(msg||(mode==="two"?"دور "+turn:"دورك يا بطل ⭐"))+'</div></div>';
      box.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{
        mode=b.dataset.m;board=Array(9).fill("");turn="⭐";over=false;draw()}));
@@ -3982,14 +4579,16 @@ const GAME_FN={
      let i=find("🌙");if(i<0)i=find("⭐");
      if(i<0&&S.age===3&&board[4]==="")i=4;
      if(i<0)i=empty[Math.floor(Math.random()*empty.length)];
-     board[i]="🌙";sgSound("good")};
+     board[i]="🌙";sgSound("good");return i};
    const play=i=>{if(over||board[i])return;
      board[i]=turn;sgSound("pop");
      let w=winner(board);if(w){finish(w);return}
-     if(mode==="two"){turn=turn==="⭐"?"🌙":"⭐";draw();return}
-     draw("الحاسوب يفكر… 🤖");
-     setTimeout(()=>{cpuMove();w=winner(board);
-       if(w)finish(w);else draw()},550)};
+     if(mode==="two"){const placed=turn;turn=turn==="⭐"?"🌙":"⭐";
+       draw("وضعت "+placed+" في مربع رقم "+arNum(i+1)+"، دور "+turn);return}
+     draw("وضعت ⭐ في مربع رقم "+arNum(i+1)+"… الحاسوب يفكر 🤖");
+     setTimeout(()=>{const ci=cpuMove();w=winner(board);
+       if(w)finish(w);
+       else draw("الحاسوب وضع 🌙 في مربع رقم "+arNum(ci+1)+"، دورك يا بطل ⭐")},550)};
    draw()},
  snake(box){const n=14,cell=22;let snake=[{x:7,y:7}],dir={x:1,y:0},nextDir=dir,
      food={x:10,y:7},score=0,over=false;
@@ -4005,7 +4604,7 @@ const GAME_FN={
    const render=()=>{ctx.clearRect(0,0,cv.width,cv.height);
      ctx.font="18px serif";ctx.textAlign="center";ctx.textBaseline="middle";
      ctx.fillText("⭐",food.x*cell+cell/2,food.y*cell+cell/2);
-     snake.forEach((p,i)=>{ctx.fillStyle=i===0?"#ffd75e":"#2dd4bf";
+     snake.forEach((p,i)=>{ctx.fillStyle=i===0?"#ffd75e":"#7c6cff";
        ctx.beginPath();ctx.arc(p.x*cell+cell/2,p.y*cell+cell/2,cell/2-2,0,7);ctx.fill()})};
    const setDir=d=>{const m={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[d];
      if(m.x!==-dir.x||m.y!==-dir.y)nextDir=m};
@@ -4144,7 +4743,7 @@ const GAME_FN={
          setTimeout(()=>gameDone(box,4,"تعادلت في أربعة في صف 🤝"),900)}
        else draw()},550)};
    draw()},
- simon(box){const colors=[["#ff5d8f","وردي"],["#ffb52e","برتقالي"],["#2dd4bf","فيروزي"],["#7c6cff","بنفسجي"]];
+ simon(box){const colors=[["#ffd75e","أصفر"],["#1b0f5e","كحلي"],["#ffffff","أبيض"],["#7dd3fc","سماوي"]];
    let seq=[],input=[],level=0,lock=true;
    box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">🎨 تذكّر الألوان: شاهد تسلسل الألوان ثم كرّره بالضغط عليها</div>'+
      '<p class="badge gold">المستوى: <span id="siLevel">٠</span></p>'+
@@ -4179,8 +4778,12 @@ const GAME_FN={
        gameDone(box,Math.max(2,score*2),
          "فرقعت "+arNum(score)+" من "+arNum(total)+" بالونات صحيحة! 🎈");return}
      round++;
-     const target=names[Math.floor(Math.random()*names.length)];
-     const opts=shuffle([target,...pick(names.filter(x=>x!==target),3)]);
+     const target=qDraw("gen-balloons|target",
+       names.map(v=>({id:v,v:v}))).v;
+     const opts=qPlace("gen-balloons",target,
+       qPick("gen-balloons|distr",
+         names.filter(x=>x!==target).map(v=>({id:v,v:v})),3)
+         .map(x=>x.v)).options;
      let tries=0,done=false;
      box.innerHTML='<div class="q-box" style="text-align:center"><div class="q-text">🎈 فرقع بالون '+target+' فقط! ('+arNum(round)+' من '+arNum(total)+')</div>'+
        '<div class="balloon-sky">'+opts.map((w,i)=>
@@ -4191,6 +4794,7 @@ const GAME_FN={
      box.querySelectorAll(".balloon").forEach(b=>b.addEventListener("click",()=>{
        if(done)return;
        if(opts[+b.dataset.i]===target){done=true;b.classList.add("popped");sgSound("pop");
+         correctBurst();
          if(tries===0)score++;
          fb.textContent="💥🎉 أحسنت!";fb.className="feedback ok";
          gameTimers.push(setTimeout(step,900))}
@@ -4434,67 +5038,133 @@ function certInfo(){const name=$("#certName").value.trim()||S.name||"بطلنا 
     line1:"قد حفظ وأتقن سورة",line2:"سورة "+s.name+" "+iconFor(s.n),
     stars:Math.max(1,S.done[s.n]||3),
     share:name+" أضاء نجمة سورة "+s.name+" في «رحلة بين نجوم القرآن» ⭐"}}
+/* شعار BLEND: عقل نصف أصفر ونصف أبيض تتفرع داخله شجرة كحلية */
+function drawBlendMark(x,cx,cy,h){
+  const s=h/200;x.save();x.translate(cx,cy);x.scale(s,s);
+  const half=(dir,fill)=>{x.fillStyle=fill;x.beginPath();
+    x.moveTo(0,-86);
+    x.bezierCurveTo(dir*30,-97,dir*60,-86,dir*68,-60);
+    x.bezierCurveTo(dir*90,-54,dir*97,-27,dir*85,-9);
+    x.bezierCurveTo(dir*97,11,dir*90,39,dir*70,48);
+    x.bezierCurveTo(dir*67,72,dir*44,88,dir*22,82);
+    x.quadraticCurveTo(dir*8,90,0,94);
+    x.closePath();x.fill()};
+  half(-1,"#f3b127");half(1,"#ffffff");
+  /* جذع الشجرة وأغصانها */
+  x.strokeStyle="#032759";x.lineCap="round";
+  x.fillStyle="#032759";x.beginPath();
+  x.moveTo(-5,94);x.lineTo(5,94);x.lineTo(2,-24);x.lineTo(-2,-24);x.closePath();x.fill();
+  const branch=(dir,y1,cx1,cy1,x2,y2,w)=>{x.lineWidth=w;x.beginPath();
+    x.moveTo(0,y1);x.quadraticCurveTo(dir*cx1,cy1,dir*x2,y2);x.stroke()};
+  [-1,1].forEach(dir=>{
+    branch(dir,34,26,22,52,-4,8);
+    branch(dir,8,34,-4,62,-30,7);
+    branch(dir,-14,28,-34,44,-62,6);
+    branch(dir,-28,12,-52,20,-76,5);
+    branch(dir,52,20,44,40,26,6);
+  });
+  /* أوراق كحلية على أطراف الأغصان */
+  x.fillStyle="#032759";
+  const leaf=(lx,ly,r,rot)=>{x.save();x.translate(lx,ly);x.rotate(rot);
+    x.beginPath();x.ellipse(0,0,r,r*0.45,0,0,7);x.fill();x.restore()};
+  [-1,1].forEach(dir=>{
+    leaf(dir*58,-10,11,dir*-0.7);leaf(dir*68,-36,11,dir*-0.9);
+    leaf(dir*48,-68,10,dir*-1.1);leaf(dir*24,-82,9,dir*-1.2);
+    leaf(dir*46,20,10,dir*-0.4);leaf(dir*72,6,9,dir*-0.6);
+    leaf(dir*36,-44,9,dir*-0.8);leaf(dir*16,-58,8,dir*-1.0);
+  });
+  x.restore();
+}
 function makeCertificate(opts){const info=certInfo(),name=info.name,s=info.s;
   const c=document.createElement("canvas");c.width=1600;c.height=1130;certCanvas=c;
   const x=c.getContext("2d");
-  const g=x.createRadialGradient(800,480,90,800,560,1050);
-  g.addColorStop(0,"#43209f");g.addColorStop(.55,"#1d0d63");g.addColorStop(1,"#0a0530");
+  /* هوية BLEND: كحلي الشعار وأصفره والأبيض */
+  const NAVY="#032759",GOLD="#f3b127",INK="#dbe7f7";
+  const g=x.createRadialGradient(800,470,90,800,560,1080);
+  g.addColorStop(0,"#0b3b7a");g.addColorStop(.55,NAVY);g.addColorStop(1,"#021c40");
   x.fillStyle=g;x.fillRect(0,0,1600,1130);
-  for(let i=0;i<190;i++){x.fillStyle="rgba(255,255,255,"+(0.25+Math.random()*0.75)+")";
-    x.beginPath();x.arc(Math.random()*1600,Math.random()*1130,Math.random()*2.6+0.6,0,7);x.fill()}
-  // إطار مزدوج وزوايا مزخرفة
-  x.strokeStyle="#ffd75e";x.lineWidth=10;x.strokeRect(36,36,1528,1058);
-  x.strokeStyle="rgba(255,215,94,.55)";x.lineWidth=3;x.strokeRect(58,58,1484,1014);
-  x.strokeStyle="rgba(94,234,212,.75)";x.lineWidth=2;x.strokeRect(76,76,1448,978);
-  [[76,76],[1524,76],[76,1054],[1524,1054]].forEach(([cx,cy])=>{
+  for(let i=0;i<140;i++){const gold=Math.random()<0.35;
+    x.fillStyle=gold?"rgba(243,177,39,"+(0.2+Math.random()*0.5)+")"
+                    :"rgba(255,255,255,"+(0.15+Math.random()*0.55)+")";
+    x.beginPath();x.arc(Math.random()*1600,Math.random()*1130,Math.random()*2.2+0.6,0,7);x.fill()}
+  /* علامة الشعار مائية خفيفة خلف الاسم */
+  x.save();x.globalAlpha=0.04;drawBlendMark(x,800,565,640);x.restore();
+  /* إطار ذهبي مزدوج وزوايا مزخرفة */
+  x.strokeStyle=GOLD;x.lineWidth=9;x.strokeRect(36,36,1528,1058);
+  x.strokeStyle="rgba(243,177,39,.55)";x.lineWidth=2.5;x.strokeRect(58,58,1484,1014);
+  x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=1.5;x.strokeRect(74,74,1452,982);
+  [[74,74],[1526,74],[74,1056],[1526,1056]].forEach(([cx,cy])=>{
     x.save();x.translate(cx,cy);x.rotate(Math.PI/4);
-    x.fillStyle="#ffd75e";x.fillRect(-17,-17,34,34);
-    x.fillStyle="#1d0d63";x.fillRect(-9,-9,18,18);x.restore()});
+    x.fillStyle=GOLD;x.fillRect(-16,-16,32,32);
+    x.fillStyle=NAVY;x.fillRect(-8,-8,16,16);
+    x.fillStyle="#ffffff";x.fillRect(-2.5,-2.5,5,5);x.restore()});
   x.textAlign="center";
-  x.font="96px serif";x.fillText("🌙",800,196);
-  x.fillStyle="#ffd75e";x.font="800 82px 'Baloo Bhaijaan 2',sans-serif";
-  x.fillText(info.title,800,316);
-  x.strokeStyle="rgba(255,215,94,.7)";x.lineWidth=3;
-  x.beginPath();x.moveTo(430,352);x.lineTo(1170,352);x.stroke();
-  x.fillStyle="#ffd75e";x.font="34px serif";x.fillText("✦",800,364);
-  x.fillStyle="#cdc4f5";x.font="500 46px 'Baloo Bhaijaan 2',sans-serif";
-  x.fillText("نشهد بأن البطل/البطلة",800,432);
-  let nameSize=104;x.font="800 "+nameSize+"px 'Baloo Bhaijaan 2',sans-serif";
+  /* شعار BLEND أعلى الشهادة */
+  drawBlendMark(x,648,152,132);
+  x.textAlign="left";x.fillStyle="#ffffff";
+  try{x.letterSpacing="4px"}catch(e){}
+  x.font="400 62px Georgia,'Times New Roman',serif";
+  x.fillText("BLEND",728,154);
+  try{x.letterSpacing="3.5px"}catch(e){}
+  x.fillStyle="rgba(255,255,255,.92)";x.font="400 25px Georgia,'Times New Roman',serif";
+  x.fillText("Education platform",730,192);
+  try{x.letterSpacing="0px"}catch(e){}
+  x.strokeStyle="rgba(243,177,39,.8)";x.lineWidth=2.5;
+  x.beginPath();x.moveTo(620,238);x.lineTo(980,238);x.stroke();
+  x.save();x.translate(800,238);x.rotate(Math.PI/4);
+  x.fillStyle=GOLD;x.fillRect(-7,-7,14,14);x.restore();
+  x.textAlign="center";
+  x.fillStyle=GOLD;x.font="800 78px 'Baloo Bhaijaan 2',sans-serif";
+  x.fillText(info.title,800,332);
+  x.strokeStyle="rgba(243,177,39,.7)";x.lineWidth=3;
+  x.beginPath();x.moveTo(460,364);x.lineTo(1140,364);x.stroke();
+  x.save();x.translate(800,364);x.rotate(Math.PI/4);
+  x.fillStyle=GOLD;x.fillRect(-8,-8,16,16);x.restore();
+  x.fillStyle=INK;x.font="500 44px 'Baloo Bhaijaan 2',sans-serif";
+  x.fillText("نشهد بأن البطل/البطلة",800,430);
+  let nameSize=102;x.font="800 "+nameSize+"px 'Baloo Bhaijaan 2',sans-serif";
   while(x.measureText(name).width>1180&&nameSize>44){nameSize-=6;
     x.font="800 "+nameSize+"px 'Baloo Bhaijaan 2',sans-serif"}
-  x.fillStyle="#ffffff";x.fillText(name,800,556);
-  x.fillStyle="#cdc4f5";x.font="500 48px 'Baloo Bhaijaan 2',sans-serif";
-  x.fillText(info.line1,800,646);
-  x.fillStyle="#5eead4";
-  let line2Size=92;x.font="800 "+line2Size+"px 'Baloo Bhaijaan 2',sans-serif";
+  x.save();x.shadowColor="rgba(243,177,39,.45)";x.shadowBlur=18;x.shadowOffsetY=3;
+  x.fillStyle="#ffffff";x.fillText(name,800,542);x.restore();
+  x.fillStyle=INK;x.font="500 47px 'Baloo Bhaijaan 2',sans-serif";
+  x.fillText(info.line1,800,630);
+  x.fillStyle=GOLD;
+  let line2Size=90;x.font="800 "+line2Size+"px 'Baloo Bhaijaan 2',sans-serif";
   while(x.measureText(info.line2).width>1280&&line2Size>40){line2Size-=6;
     x.font="800 "+line2Size+"px 'Baloo Bhaijaan 2',sans-serif"}
-  x.fillText(info.line2,800,766);
-  x.font="66px serif";x.fillText("⭐".repeat(info.stars),800,862);
-  // ختم ذهبي بشرائط
-  x.save();x.translate(1330,905);
-  x.fillStyle="#db2777";
-  x.beginPath();x.moveTo(-34,38);x.lineTo(-58,128);x.lineTo(-14,102);x.lineTo(2,132);x.lineTo(10,44);x.closePath();x.fill();
-  x.fillStyle="#0ea5a4";
-  x.beginPath();x.moveTo(34,38);x.lineTo(58,128);x.lineTo(14,102);x.lineTo(-2,132);x.lineTo(-10,44);x.closePath();x.fill();
-  const sg=x.createRadialGradient(-18,-20,8,0,0,78);
-  sg.addColorStop(0,"#fff3c4");sg.addColorStop(.6,"#ffd75e");sg.addColorStop(1,"#d97706");
+  x.fillText(info.line2,800,738);
+  x.font="60px serif";x.fillText("⭐".repeat(info.stars),800,816);
+  /* ختم BLEND الذهبي في المنتصف، بعيد تماماً عن التاريخ والتوقيع */
+  x.save();x.translate(800,900);
+  x.fillStyle=NAVY;x.strokeStyle=GOLD;x.lineWidth=2.5;
+  x.beginPath();x.moveTo(-38,28);x.lineTo(-66,104);x.lineTo(-26,84);x.lineTo(-8,110);x.lineTo(-2,36);x.closePath();x.fill();x.stroke();
+  x.fillStyle=GOLD;x.strokeStyle="#b97e0e";
+  x.beginPath();x.moveTo(38,28);x.lineTo(66,104);x.lineTo(26,84);x.lineTo(8,110);x.lineTo(2,36);x.closePath();x.fill();x.stroke();
+  const sg=x.createRadialGradient(-18,-20,8,0,0,66);
+  sg.addColorStop(0,"#ffe9ad");sg.addColorStop(.55,GOLD);sg.addColorStop(1,"#c07f0a");
   x.fillStyle=sg;x.beginPath();
-  for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r=i%2?66:76;
+  for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r=i%2?56:64;
     const px=Math.cos(a)*r,py=Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py)}
   x.closePath();x.fill();
-  x.strokeStyle="#92400e";x.lineWidth=3;x.beginPath();x.arc(0,0,54,0,7);x.stroke();
-  x.font="56px serif";x.fillText("⭐",0,20);x.restore();
-  // التاريخ والتوقيع
+  x.strokeStyle="rgba(255,255,255,.65)";x.lineWidth=3;
+  x.beginPath();x.arc(0,0,52,-2.5,-1.2);x.stroke();
+  x.fillStyle=NAVY;x.beginPath();x.arc(0,0,45,0,7);x.fill();
+  x.strokeStyle="rgba(243,177,39,.9)";x.lineWidth=2;
+  x.beginPath();x.arc(0,0,45,0,7);x.stroke();
+  drawBlendMark(x,0,-2,64);
+  x.restore();
+  /* التاريخ يميناً والتوقيع يساراً، والختم بينهما دون أن يغطي أي نص */
   let dateStr="";try{dateStr=new Date().toLocaleDateString("ar-EG",
     {weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){}
-  x.textAlign="right";x.fillStyle="#cdc4f5";x.font="500 38px 'Baloo Bhaijaan 2',sans-serif";
-  x.fillText("التاريخ: "+dateStr,1440,958);
-  x.fillText("نجوم الرحلة: "+arNum(S.stars)+" ⭐",1440,1018);
+  x.textAlign="right";x.fillStyle=INK;x.font="500 37px 'Baloo Bhaijaan 2',sans-serif";
+  x.fillText("التاريخ: "+dateStr,1450,908);
+  x.fillText("نجوم الرحلة: "+arNum(S.stars)+" ⭐",1450,966);
   x.textAlign="left";
-  x.fillText("توقيع الأم/المعلمة: …………………",160,1018);
-  x.textAlign="center";x.fillStyle="#a99fe0";x.font="600 34px 'Baloo Bhaijaan 2',sans-serif";
-  x.fillText("رحلة بين نجوم القرآن · تصميم: ماجدة علي 💫",800,1072);
+  x.fillText("توقيع الأم/المعلمة: …………………",150,966);
+  x.textAlign="center";x.fillStyle="rgba(219,231,247,.85)";
+  x.font="600 32px 'Baloo Bhaijaan 2',sans-serif";
+  x.fillText("رحلة بين نجوم القرآن · تصميم: ماجدة علي 💫",800,1040);
   c.className="cert";
   $("#certArea").innerHTML="";$("#certArea").appendChild(c);
   $("#certActions").hidden=false;
@@ -4581,7 +5251,7 @@ function renderRamadan(){$("#ramadanDays").innerHTML=
 const normPin=t=>String(t||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
   .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g,"").slice(0,4);
 const kidKey=name=>name.trim().replace(/\s+/g," ");
-function snapshotState(){return JSON.parse(JSON.stringify({name:S.name,pin:S.pin,age:S.age,gameLevel:S.gameLevel,surahGames:S.surahGames,lessonRanges:S.lessonRanges||{},lessonResults:S.lessonResults||{},
+function snapshotState(){return JSON.parse(JSON.stringify({name:S.name,pin:S.pin,age:S.age,gameLevel:S.gameLevel,surahGames:S.surahGames,lessonRanges:S.lessonRanges||{},lessonResults:S.lessonResults||{},qHist:S.qHist||{},qOpen:S.qOpen||{},
   stars:S.stars,done:S.done,track:S.track,ramadan:S.ramadan,stats:S.stats,
   reciter:S.reciter,review:S.review,lastSurah:S.lastSurah,lastOpenedSurah:S.lastSurah,pinnedSurah:S.pinnedSurah,startJuz:S.startJuz,juz:currentJuz,muted:!!S.muted}))}
 function saveActiveKid(){if(!entered||!S.name)return;
@@ -4634,7 +5304,7 @@ function enterProfile(rawName,rawPin,choice){
     return{ok:false,wrongPin:true,msg:"الرقم السرّي غير صحيح يا "+name+" 🌱 تأكّد منه وحاول مرة أخرى، أو اسأل ماما"};
   const isNew=!known;
   if(known){ /* طفل معروف: نعيد تقدّمه كما تركه */
-    S=Object.assign({name:"",pin:"",age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},stars:0,done:{},track:{},ramadan:{},
+    S=Object.assign({name:"",pin:"",age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},qHist:{},qOpen:{},stars:0,done:{},track:{},ramadan:{},
       stats:{games:{},surahs:{}},reciter:"ar.minshawi",review:{},lastSurah:0,pinnedSurah:0,startJuz:30,juz:30},
       JSON.parse(JSON.stringify(known.data)));
     S.name=name;S.pin=pin;
@@ -4644,7 +5314,7 @@ function enterProfile(rawName,rawPin,choice){
   }else{ /* طفل جديد يبدأ رحلته، وتبقى آخر سورة فتحها قبل تسجيل اسمه */
     const keepReciter=S.reciter,keepLast=lastOpenedSurah()?S.lastSurah:0;
     const keepPin=pinnedSurahObj()?S.pinnedSurah:0,keepStartJuz=S.startJuz;
-    S={name:name,pin:pin,age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},stars:0,done:{},track:{},ramadan:{},
+    S={name:name,pin:pin,age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},qHist:{},qOpen:{},stars:0,done:{},track:{},ramadan:{},
       stats:{games:{},surahs:{}},reciter:keepReciter||"ar.minshawi",
       review:{},lastSurah:keepLast,pinnedSurah:keepPin,startJuz:keepStartJuz||30,juz:30};
   }
@@ -4657,7 +5327,7 @@ function enterProfile(rawName,rawPin,choice){
     S.juz=S.startJuz}
   currentJuz=pinnedSurahObj()?S.startJuz:((S.juz>=1&&S.juz<=30)?S.juz:30);
   if(!RECITERS.find(r=>r.id===S.reciter))S.reciter="ar.minshawi";
-  entered=true;saveActiveKid();refreshProfileUI();updateHomeGate();
+  entered=true;qNewSession();saveActiveKid();refreshProfileUI();updateHomeGate();
   return{ok:true,isNew:isNew,
     msg:isNew?"أهلاً "+name+"! 🌟 بدأت رحلتك، احفظ رقمك السرّي جيداً"
              :"أهلاً بعودتك يا "+name+"! 🌟 هذا تقدّمك، واصل الحفظ من حيث توقفت"}}
@@ -4802,22 +5472,167 @@ function renderCelebrations(){
    فوق الصفحة الشفافة، بلا بطاقة ولا رسالة ولا أزرار. نمط مختلف كل ضغطة:
    ألعاب نارية، قصاصات، نجوم، نافورة، بالونات، قوس قزح. يختفي وحده بعد ثوانٍ،
    والضغط في أي مكان ينهيه. ===== */
-const PARTY_STYLES=["fireworks","confetti","stars","fountain","balloons","rainbow"];
-let partyIdx=Math.floor(Math.random()*PARTY_STYLES.length),
-    partyOn=false,partyRaf=0,partyCleanup=0;
+const PARTY_STYLES=["fireworks","confetti","stars","fountain","balloons",
+  "rainbow","bubbles","flowers"];
+let partyQueue=[],partyOn=false,partyRaf=0,partyCleanup=0,partyPress=0;
+function nextPartyStyle(){if(!partyQueue.length)partyQueue=shuffle(PARTY_STYLES);
+  return partyQueue.pop()}
 function stopParty(){const cv=$("#partyCanvas");
   cancelAnimationFrame(partyRaf);clearTimeout(partyCleanup);
   partyOn=false;cv.classList.remove("on","fade");cv.hidden=true;
+  const pn=$("#partyName");
+  if(pn){pn.classList.remove("on","fade");pn.hidden=true}
   const x=cv.getContext("2d");x&&x.clearRect(0,0,cv.width,cv.height)}
+/* ===== احتفال صغير تلقائي عند كل إجابة صحيحة في الألعاب والاختبار =====
+   انفجار قصير فوق الصفحة (نجوم/قصاصات/فقاعات/ورود/بالونات/ألعاب نارية
+   بالتناوب المخلوط) لا يحجب اللعب ولا يؤخر السؤال التالي، واسم الطالبة
+   يظهر كبيراً ذهبياً في المنتصف أحياناً: مرة من كل ثلاث إجابات صحيحة.
+   الإجابة الخاطئة لا احتفال معها، فقط تشجيع لطيف كما هو. */
+const BURST_STYLES=["stars","confetti","bubbles","flowers","balloons","fireworks"];
+let burstQueue=[],burstRaf=0,burstCount=0,burstCleanup=0;
+function correctBurst(){
+  if(celebOpen)return;
+  const reducedMotion=celebReduced();
+  const cv=$("#burstCanvas");if(!cv)return;
+  if(!burstQueue.length)burstQueue=shuffle(BURST_STYLES);
+  const style=burstQueue.pop();burstCount++;
+  cancelAnimationFrame(burstRaf);clearTimeout(burstCleanup);
+  const x=cv.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
+  const W=window.innerWidth,H=window.innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  cv.hidden=false;cv.classList.remove("fade");cv.classList.add("on");
+  const bn=$("#burstName"),bName=studentName();
+  if(bName&&burstCount%3===0){
+    const span=$("#burstNameText");
+    span.textContent="أحسنت يا "+bName+"! 🎉";
+    bn.hidden=false;bn.classList.remove("fade");
+    span.style.animation="none";void span.offsetWidth;span.style.animation="";
+    bn.classList.add("on");
+  }else{bn.hidden=true;bn.classList.remove("on","fade")}
+  const cols=CELEB_COLORS.concat(["#ffffff","#fda4af","#86efac"]);
+  const pickC=()=>cols[Math.floor(Math.random()*cols.length)];
+  const parts=[];
+  const spark=(px,py)=>{const a=Math.random()*Math.PI*2,
+      sp=1.6+Math.random()*4.6;
+    parts.push({k:"s",x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.2,
+      c:Math.random()<.3?"#fff3c4":pickC(),r:1.5+Math.random()*2.6,
+      life:1,decay:.014+Math.random()*.014})};
+  if(style==="fireworks"){for(let i=0;i<70;i++)spark(W*.5,H*.34);
+    for(let i=0;i<44;i++)spark(W*(.2+Math.random()*.6),H*(.16+Math.random()*.3))}
+  else if(style==="confetti")for(let i=0;i<70;i++)parts.push({k:"c",
+    x:Math.random()*W,y:-16+Math.random()*H*.3,vx:(Math.random()-.5)*1.6,
+    vy:2.2+Math.random()*2.8,w:7+Math.random()*7,h:11+Math.random()*10,
+    rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.22,c:pickC(),
+    phase:Math.random()*Math.PI*2,life:1,decay:0});
+  else if(style==="stars")for(let i=0;i<40;i++)parts.push({k:"star",
+    x:Math.random()*W,y:-20+Math.random()*H*.32,vx:(Math.random()-.5)*.9,
+    vy:1.2+Math.random()*2.1,r:9+Math.random()*16,
+    rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.05,
+    c:Math.random()<.65?"#ffd75e":pickC(),
+    phase:Math.random()*Math.PI*2,life:1,decay:0});
+  else if(style==="bubbles")for(let i=0;i<34;i++)parts.push({k:"bub",
+    x:W*(.04+Math.random()*.92),y:H+24-Math.random()*H*.34,
+    vy:-(1.6+Math.random()*2.2),r:10+Math.random()*27,
+    popY:H*(.1+Math.random()*.42),
+    phase:Math.random()*Math.PI*2,life:1,decay:0});
+  else if(style==="flowers"){
+    const petalCols=["#fda4af","#f9a8d4","#ffffff","#ffe29a","#c4b5fd"];
+    for(let i=0;i<38;i++)parts.push({k:"flo",
+      x:Math.random()*W,y:-24+Math.random()*H*.3,vx:(Math.random()-.5)*1.1,
+      vy:1.4+Math.random()*2,r:10+Math.random()*14,
+      rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.06,
+      c:petalCols[Math.floor(Math.random()*petalCols.length)],
+      phase:Math.random()*Math.PI*2,life:1,decay:0})}
+  else for(let i=0;i<14;i++)parts.push({k:"bal",
+    x:W*(.06+Math.random()*.88),y:H+40-Math.random()*H*.3,
+    vy:-(2+Math.random()*2),r:22+Math.random()*20,c:pickC(),
+    phase:Math.random()*Math.PI*2,life:1,decay:0});
+  const drawStar=p=>{x.save();x.translate(p.x,p.y);x.rotate(p.rot);
+    x.globalAlpha=.6+.4*Math.sin(p.phase);x.fillStyle=p.c;
+    x.shadowColor=p.c;x.shadowBlur=14;x.beginPath();
+    for(let i=0;i<10;i++){const rr=i%2?p.r*.45:p.r,a=i*Math.PI/5-Math.PI/2;
+      x[i?"lineTo":"moveTo"](Math.cos(a)*rr,Math.sin(a)*rr)}
+    x.closePath();x.fill();x.restore()};
+  const drawBubble=p=>{x.save();x.translate(p.x,p.y);
+    x.globalAlpha=.9;x.fillStyle="rgba(190,220,255,.14)";
+    x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.6;
+    x.beginPath();x.arc(0,0,p.r,0,7);x.fill();x.stroke();
+    x.globalAlpha=.85;x.fillStyle="#fff";x.beginPath();
+    x.ellipse(-p.r*.36,-p.r*.42,p.r*.2,p.r*.32,-.5,0,7);x.fill();
+    x.restore()};
+  const drawFlower=p=>{x.save();x.translate(p.x,p.y);x.rotate(p.rot);
+    x.globalAlpha=.95;x.fillStyle=p.c;
+    for(let k=0;k<5;k++){x.save();x.rotate(k*Math.PI*2/5);
+      x.beginPath();x.ellipse(0,-p.r*.58,p.r*.36,p.r*.58,0,0,7);x.fill();
+      x.restore()}
+    x.fillStyle="#ffd75e";x.beginPath();x.arc(0,0,p.r*.3,0,7);x.fill();
+    x.restore()};
+  const drawBalloon=p=>{x.save();x.translate(p.x,p.y);
+    x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.6;x.beginPath();
+    x.moveTo(0,p.r*1.18);x.quadraticCurveTo(7,p.r*1.55,-4,p.r*2.05);x.stroke();
+    x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,p.r*.82,p.r,0,0,7);x.fill();
+    x.beginPath();x.moveTo(-6,p.r*.98);x.lineTo(6,p.r*.98);
+    x.lineTo(0,p.r*1.22);x.closePath();x.fill();
+    x.globalAlpha=.5;x.fillStyle="#fff";x.beginPath();
+    x.ellipse(-p.r*.3,-p.r*.38,p.r*.2,p.r*.34,-.5,0,7);x.fill();x.restore()};
+  const t0=performance.now(),endAt=1550;let fading=false;
+  const tick=now=>{
+    const el=now-t0;
+    x.clearRect(0,0,W,H);
+    for(let i=parts.length-1;i>=0;i--){const p=parts[i];
+      if(p.k==="s"){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.986;p.life-=p.decay;
+        if(p.life<=0){parts.splice(i,1);continue}
+        x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.c;
+        x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+      else if(p.k==="c"){p.phase+=.06;p.x+=p.vx+Math.sin(p.phase)*1.7;
+        p.y+=p.vy;p.rot+=p.vr;
+        x.save();x.translate(p.x,p.y);x.rotate(p.rot);
+        x.globalAlpha=.95;x.fillStyle=p.c;
+        x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.sin(p.phase))+.6);
+        x.restore()}
+      else if(p.k==="star"){p.phase+=.09;p.x+=p.vx+Math.sin(p.phase)*.8;
+        p.y+=p.vy;p.rot+=p.vr;drawStar(p)}
+      else if(p.k==="bub"){p.phase+=.05;p.x+=Math.sin(p.phase)*1.3;p.y+=p.vy;
+        if(p.y<p.popY){parts.splice(i,1);
+          for(let i2=0;i2<5;i2++)spark(p.x,p.y)}
+        else drawBubble(p)}
+      else if(p.k==="flo"){p.phase+=.055;p.x+=p.vx+Math.sin(p.phase)*1.4;
+        p.y+=p.vy;p.rot+=p.vr;drawFlower(p)}
+      else if(p.k==="bal"){p.phase+=.045;p.x+=Math.sin(p.phase)*1.5;
+        p.y+=p.vy;drawBalloon(p)}}
+    x.globalAlpha=1;
+    if(el>endAt-420&&!fading){fading=true;
+      cv.classList.add("fade");bn.classList.add("fade")}
+    if(reducedMotion){/* إطار واحد ثابت بلا حركة، ويختفي بهدوء */}
+    else if(el<endAt)burstRaf=requestAnimationFrame(tick);
+    else{cv.hidden=true;cv.classList.remove("on","fade");
+      bn.hidden=true;bn.classList.remove("on","fade");
+      x.clearRect(0,0,W,H)}};
+  tick(performance.now()); /* أول إطار فوراً مع الإجابة */
+  burstCleanup=setTimeout(()=>{cancelAnimationFrame(burstRaf);
+    cv.hidden=true;cv.classList.remove("on","fade");
+    bn.hidden=true;bn.classList.remove("on","fade")},endAt+500);
+}
 function manualCelebration(){
   if(partyOn)stopParty();
-  const style=PARTY_STYLES[partyIdx++%PARTY_STYLES.length];
+  const style=nextPartyStyle();
   const cv=$("#partyCanvas"),x=cv.getContext("2d");
   const dpr=Math.min(2,window.devicePixelRatio||1);
   const W=window.innerWidth,H=window.innerHeight;
   cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
   cv.hidden=false;partyOn=true;
   requestAnimationFrame(()=>cv.classList.add("on"));
+  const pn=$("#partyName"),pName=studentName();
+  partyPress++; /* الاسم يظهر أحياناً لا دائماً: ضغطة بالاسم وضغطة بالاحتفال وحده */
+  if(pName&&partyPress%2===1){const praises=["أحسنت يا ","ما شاء الله يا ","رائع يا ","بارك الله فيك يا "];
+    const ends=["! 🎉","! ✨","! 🌟","! 💛"];
+    const pi=Math.floor(Math.random()*praises.length);
+    const span=$("#partyNameText");
+    span.textContent=praises[pi]+pName+ends[pi];
+    pn.hidden=false;pn.classList.remove("fade");
+    span.style.animation="none";void span.offsetWidth;span.style.animation="";
+    requestAnimationFrame(()=>pn.classList.add("on"))}
+  else{pn.hidden=true;pn.classList.remove("on","fade")}
   celebSound("small"); /* صوت لطيف، يحترم زر الكتم */
   const reduced=celebReduced();
   const cols=CELEB_COLORS.concat(["#ffffff","#fda4af","#86efac"]);
@@ -4854,12 +5669,26 @@ function manualCelebration(){
     for(let i=0;i<36;i++){const a=Math.PI+Math.random()*Math.PI;
       spark(W/2,H*.96,Math.cos(a)*(2+Math.random()*4.5),
         Math.sin(a)*(2+Math.random()*4.5),pick(),1.5+Math.random()*2.4,.01,.02)}};
+  const spawnBubble=n=>{for(let i=0;i<n;i++)parts.push({k:"bub",
+    x:W*(.04+Math.random()*.92),y:H+50+Math.random()*H*.35,
+    vy:-(1+Math.random()*1.7),r:11+Math.random()*30,
+    popY:H*(.06+Math.random()*.4),
+    phase:Math.random()*Math.PI*2,life:1,decay:0})};
+  const petalCols=["#fda4af","#f9a8d4","#ffffff","#ffe29a","#fda4af","#c4b5fd"];
+  const spawnFlower=n=>{for(let i=0;i<n;i++)parts.push({k:"flo",
+    x:Math.random()*W,y:-40-Math.random()*H*.3,vx:(Math.random()-.5)*1.1,
+    vy:1+Math.random()*1.7,r:11+Math.random()*15,
+    rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.06,
+    c:petalCols[Math.floor(Math.random()*petalCols.length)],
+    phase:Math.random()*Math.PI*2,life:1,decay:0})};
   /* بذرة أولى فورية حتى يبدأ الاحتفال من أول لحظة */
   if(style==="fireworks"){burst(W*.3,H*.32);burst(W*.72,H*.24)}
   else if(style==="confetti")spawnConfetti(reduced?40:130);
   else if(style==="stars")spawnStar(reduced?22:56);
   else if(style==="fountain")fountain(reduced?8:20);
   else if(style==="balloons")spawnBalloon(reduced?7:18);
+  else if(style==="bubbles")spawnBubble(reduced?14:38);
+  else if(style==="flowers")spawnFlower(reduced?16:44);
   else rainbow();
   const t0=performance.now(),spawnUntil=reduced?900:3000,endAt=reduced?2200:4600;
   let fading=false;
@@ -4878,13 +5707,31 @@ function manualCelebration(){
     x.lineTo(0,p.r*1.22);x.closePath();x.fill();
     x.globalAlpha=.5;x.fillStyle="#fff";x.beginPath();
     x.ellipse(-p.r*.3,-p.r*.38,p.r*.2,p.r*.34,-.5,0,7);x.fill();x.restore()};
+  const drawBubble=p=>{x.save();x.translate(p.x,p.y);
+    x.globalAlpha=.9;x.fillStyle="rgba(190,220,255,.14)";
+    x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.6;
+    x.beginPath();x.arc(0,0,p.r,0,7);x.fill();x.stroke();
+    x.globalAlpha=.85;x.fillStyle="#fff";x.beginPath();
+    x.ellipse(-p.r*.36,-p.r*.42,p.r*.2,p.r*.32,-.5,0,7);x.fill();
+    x.globalAlpha=.35;x.beginPath();
+    x.ellipse(p.r*.3,p.r*.45,p.r*.13,p.r*.2,-.5,0,7);x.fill();
+    x.restore()};
+  const drawFlower=p=>{x.save();x.translate(p.x,p.y);x.rotate(p.rot);
+    x.globalAlpha=.95;x.fillStyle=p.c;
+    for(let k=0;k<5;k++){x.save();x.rotate(k*Math.PI*2/5);
+      x.beginPath();x.ellipse(0,-p.r*.58,p.r*.36,p.r*.58,0,0,7);x.fill();
+      x.restore()}
+    x.fillStyle="#ffd75e";x.beginPath();x.arc(0,0,p.r*.3,0,7);x.fill();
+    x.restore()};
   const tick=now=>{if(!partyOn)return;
     const el=now-t0;
     if(el<spawnUntil&&now-lastSpawn>90){lastSpawn=now;
       if(style==="confetti")spawnConfetti(9);
       else if(style==="stars")spawnStar(4);
       else if(style==="fountain")fountain(7);
-      else if(style==="balloons"&&Math.random()<.5)spawnBalloon(1)}
+      else if(style==="balloons"&&Math.random()<.5)spawnBalloon(1);
+      else if(style==="bubbles")spawnBubble(3);
+      else if(style==="flowers")spawnFlower(3)}
     if(style==="fireworks"&&el<spawnUntil&&now>burstAt){burstAt=now+420;
       burst(W*(.1+Math.random()*.8),H*(.1+Math.random()*.45))}
     if(style==="rainbow"&&el<spawnUntil&&now>ringAt){ringAt=now+780;rainbow()}
@@ -4902,7 +5749,7 @@ function manualCelebration(){
         x.globalAlpha=Math.max(0,p.life)*.8;x.strokeStyle=p.c;x.lineWidth=p.w;
         x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.stroke()}
       else if(p.k==="bow"){p.r+=p.vr;p.life-=p.decay;
-        ["#ff6b81","#ffb52e","#ffd75e","#4ade80","#38bdf8","#a78bfa"]
+        ["#ffd75e","#ffffff","#ffe29a","#7dd3fc","#bae6fd","#ffb52e"]
         .forEach((c,i)=>{x.globalAlpha=Math.max(0,p.life)*.85;
           x.strokeStyle=c;x.lineWidth=13;x.beginPath();
           x.arc(p.x,p.y,p.r+i*14,Math.PI,2*Math.PI);x.stroke()})}
@@ -4915,12 +5762,25 @@ function manualCelebration(){
       else if(p.k==="star"){p.phase+=.09;p.x+=p.vx+Math.sin(p.phase)*.8;
         p.y+=p.vy;p.rot+=p.vr;drawStar(p)}
       else if(p.k==="b"){p.phase+=.045;p.x+=Math.sin(p.phase)*1.5;
-        p.y+=p.vy;drawBalloon(p)}});
+        p.y+=p.vy;drawBalloon(p)}
+      else if(p.k==="bub"){p.phase+=.05;p.x+=Math.sin(p.phase)*1.3;
+        p.y+=p.vy;
+        if(p.y<p.popY){p.life=0; /* تنفجر الفقاعة بنجوم صغيرة */
+          parts.push({k:"ring",x:p.x,y:p.y,r:p.r*.7,vr:2.6,life:1,
+            decay:.05,c:"#bae6fd",w:2});
+          for(let i2=0;i2<5;i2++){const a2=Math.random()*Math.PI*2;
+            spark(p.x,p.y,Math.cos(a2)*1.8,Math.sin(a2)*1.8-0.6,
+              "#fff3c4",1.4,.03,.02)}}
+        else drawBubble(p)}
+      else if(p.k==="flo"){p.phase+=.055;p.x+=p.vx+Math.sin(p.phase)*1.4;
+        p.y+=p.vy;p.rot+=p.vr;drawFlower(p)}});
     x.globalAlpha=1;x.globalCompositeOperation="source-over";
-    if(el>spawnUntil&&!fading){fading=true;cv.classList.add("fade")}
-    if(el<endAt)partyRaf=requestAnimationFrame(tick);
+    if(el>spawnUntil&&!fading){fading=true;cv.classList.add("fade");
+      pn.classList.add("fade")}
+    if(reduced){/* إطار واحد ثابت بلا حركة */}
+    else if(el<endAt)partyRaf=requestAnimationFrame(tick);
     else stopParty()};
-  partyRaf=requestAnimationFrame(tick);
+  tick(performance.now()); /* أول إطار فوراً مع الضغطة */
   partyCleanup=setTimeout(stopParty,endAt+400);
 }
 $("#partyCanvas").addEventListener("click",stopParty);
@@ -4976,8 +5836,14 @@ async function startReview(n){const s=surahByN(n),box=$("#reviewQuiz");
   if(!s.a){inner.innerHTML='<div class="loading-box"><span class="spin">🌙</span><br>جارٍ جلب آيات سورة '+s.name+' للمراجعة…</div>';
     try{await ensureSurahLoaded(n)}catch(e){
       inner.innerHTML='<div class="loading-box">😔 تعذّر جلب الآيات، تحقق من الإنترنت وحاول مرة أخرى.</div>';return}}
-  renderMCQ(inner,completeAyahQ(s),()=>{
-    renderMCQ(inner,meaningQ(s),()=>{
+  const reviewKinds=qPick("review|"+n,
+    ["complete","meaning","next","number","tf","last"]
+      .map(k=>({id:k,v:k})),2).map(x=>x.v);
+  const reviewQ=k=>k==="meaning"?meaningQ(s):k==="next"?nextAyahQ(s)
+    :k==="number"?ayahNumberQ(s):k==="tf"?surahTrueFalseQ(s)
+    :k==="last"?lastAyahQ(s):completeAyahQ(s);
+  renderMCQ(inner,reviewQ(reviewKinds[0]),()=>{
+    renderMCQ(inner,reviewQ(reviewKinds[1]),()=>{
       const entry=S.review[n]||{stage:0};
       entry.stage=Math.min(entry.stage+1,REVIEW_STEPS.length-1);
       entry.last=Date.now();
@@ -4995,7 +5861,7 @@ async function startReview(n){const s=surahByN(n),box=$("#reviewQuiz");
 }
 
 /* ===== رمز التقدّم ولوحة الأبطال والإحصائيات ===== */
-function encodeProgress(){const payload=JSON.stringify({v:1,name:S.name,pin:S.pin,age:S.age,gameLevel:S.gameLevel,surahGames:S.surahGames,lessonRanges:S.lessonRanges||{},lessonResults:S.lessonResults||{},
+function encodeProgress(){const payload=JSON.stringify({v:1,name:S.name,pin:S.pin,age:S.age,gameLevel:S.gameLevel,surahGames:S.surahGames,lessonRanges:S.lessonRanges||{},lessonResults:S.lessonResults||{},qHist:S.qHist||{},qOpen:S.qOpen||{},
   stars:S.stars,done:S.done,track:S.track,ramadan:S.ramadan,stats:S.stats,
   reciter:S.reciter,review:S.review,lastSurah:S.lastSurah,lastOpenedSurah:S.lastSurah,pinnedSurah:S.pinnedSurah,startJuz:S.startJuz,juz:currentJuz,muted:!!S.muted});
   return "RQ1."+btoa(unescape(encodeURIComponent(payload)))}
@@ -5014,7 +5880,7 @@ $("#doImport").addEventListener("click",()=>{
   try{if(!raw.startsWith("RQ1."))throw 0;
     const data=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));
     if(data.v!==1)throw 0;
-    S=Object.assign({name:"",pin:"",age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},stars:0,done:{},track:{},ramadan:{},
+    S=Object.assign({name:"",pin:"",age:2,gameLevel:2,surahGames:{},lessonRanges:{},lessonResults:{},qHist:{},qOpen:{},stars:0,done:{},track:{},ramadan:{},
       stats:{games:{},surahs:{}},reciter:"ar.minshawi",review:{},lastSurah:0,pinnedSurah:0,startJuz:30,juz:30},data);
     currentJuz=(S.juz>=1&&S.juz<=30)?S.juz:30;
     if(!RECITERS.find(r=>r.id===S.reciter))S.reciter="ar.minshawi";
